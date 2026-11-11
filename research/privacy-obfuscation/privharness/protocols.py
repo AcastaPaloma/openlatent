@@ -67,6 +67,11 @@ def build(spec, secret, which, min_test=20, seed=0):
         note = f"{key} values {sorted(held)} held out"
     else:
         raise ValueError(which)
+    # before the size and class checks, so a protocol can never pass them and then lose its test set here
+    src_tr, src_te = {it["groups"]["source"] for it in tr}, {it["groups"]["source"] for it in te}
+    if src_tr & src_te:  # cross protocols draw from both splits; never test on footage cut from a training recording
+        te = [it for it in te if it["groups"]["source"] not in src_tr]
+        note += f"; test items sharing a recording with training removed ({len(src_tr & src_te)} recordings)"
     if secret.kind == "multiclass":
         seen_cls = {it["labels"][secret.name] for it in tr}
         dropped = sum(it["labels"][secret.name] not in seen_cls for it in te)
@@ -78,10 +83,6 @@ def build(spec, secret, which, min_test=20, seed=0):
             return dict(name=which, skip=f"{n_cls} secret classes left in test")
     if len(te) < min_test or len(tr) < min_test:
         return dict(name=which, skip=f"too few items ({len(tr)} train / {len(te)} test)")
-    src_tr, src_te = {it["groups"]["source"] for it in tr}, {it["groups"]["source"] for it in te}
-    if src_tr & src_te:  # cross protocols draw from both splits; never test on footage cut from a training recording
-        te = [it for it in te if it["groups"]["source"] not in src_tr]
-        note += f"; test items sharing a recording with training removed ({len(src_tr & src_te)} recordings)"
     return dict(name=which, train=tr, test=te, note=note)
 
 

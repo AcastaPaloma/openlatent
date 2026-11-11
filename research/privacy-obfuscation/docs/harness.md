@@ -185,7 +185,8 @@ All scores run 0–100; higher is better for privacy, utility and the trade-offs
 
 - **Bring a dataset (guided):** pick a VM and a folder on it, then click the parts of a file name that hold the task, the secret and the recording. The UI writes the description file `ingest` expects and checks it against the real file list first. CSV tables, the prepared research datasets and a pasted description also work.
 - **Run on a VM:** add a VM by `user@address` or ssh-config name. The UI checks its GPU, disk, tmux and libraries, can run `scripts/setup_vm.sh`, and starts or resumes `search` in tmux, so the run survives the laptop closing.
-- **Read the outcome:** one frame per obfuscator, with the pick circled, the evidence behind it, per-attacker scores, checks and logs.
+- **Read the outcome:** each run reads left to right as dataset → processing → decision. The decision shows the pick with its hide and keep scores, the trade-off and the checks. Per-attacker scores, protocols, the profile and the logs sit one click down under the run.
+- **Demo without a VM:** choose *Demo* as the machine, or the play button on a finished tile, to replay a saved run from `results/harness/` on the same screen in about 25 seconds. It is labelled a replay and runs nothing.
 
 **What crosses SSH:** key-based login only (`BatchMode`), and new host keys are trusted on first use (`accept-new`). Scores, plans and logs are copied to `~/.privharness/mirror/<host>/`. Frames, weights, predictions and `dataset.json` stay on the VM. The VM list lives in `~/.privharness/hosts.json`, outside the repo.
 

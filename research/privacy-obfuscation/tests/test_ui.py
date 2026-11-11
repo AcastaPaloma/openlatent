@@ -113,3 +113,17 @@ def test_generated_description_reads_through_the_real_ingest(tmp_path):
     rows = ingest.read_rows(desc, str(tmp_path))
     targets, labels = ingest.build_targets(desc, rows)
     assert len(rows) == 2 and [t.classes for t in targets] == [["boxing", "jogging"], ["person01", "person02"]] and len(labels) == 2
+
+
+def test_protocol_whose_test_items_all_share_training_recordings_is_skipped():
+    """Recording-overlap removal must happen before the min_test check, or a protocol can pass with 0 test items."""
+    from types import SimpleNamespace
+    from privharness import protocols
+    prim = SimpleNamespace(name="action", kind="multiclass", n=3, classes=["a", "b", "c"])
+    secret = SimpleNamespace(name="identity", kind="multiclass")
+    # one long recording per person holds every action, so held-out actions always share a training recording
+    items = [dict(labels=dict(action=a, identity=p), groups=dict(source=f"rec{p}"), split="train" if k % 4 else "test")
+             for p in range(4) for a in range(3) for k in range(20)]
+    spec = SimpleNamespace(primary=prim, items=items, groups=dict(source="source"))
+    out = protocols.build(spec, secret, "cross_utility")
+    assert "skip" in out, out.get("test") and len(out["test"])

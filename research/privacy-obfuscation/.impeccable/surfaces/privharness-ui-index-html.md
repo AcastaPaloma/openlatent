@@ -7,17 +7,17 @@ related_targets: []
 
 Scope: the local harness UI (`python -m privharness ui`). Mode: Operate.
 Audience: dataset owners with no ML background, and the researcher running searches on SSH VMs.
-Job: bring a dataset, start it on a VM, follow it, understand and defend the verdict.
+Job: send in a dataset, watch it process, read the decision. Also demo with no VM (replay a saved run).
 
 ## Direction contract
 
-THESIS: Choosing a disguise is a photo editor choosing a frame. Refuses the metric-card ML dashboard: results are a proof sheet you read, not KPIs.
-OWN-WORLD: Cool white photo paper, black film strips with sprocket holes and amber edge markings, red grease-pencil marks for the pick and primary action, yellow wax for alternates. Helvetica-style labels, monospace only for measurements.
-STORY: See what each disguise does to one scene, see the circled pick, open it under the loupe, read plain sentences backed by attacker scores, intervals and checks.
-FIRST VIEWPORT: Home is a stack of cut strips, one per dataset, with a plain status sentence and the primary "Test a dataset" action at top right. A dataset opens on a verdict sentence, then sheet left, loupe right.
-SIGNATURE: Frames are undeveloped while waiting and develop as their attacks finish.
-FORM: Fourth of seven grounded candidates. seed:fa64dd92a7d8440c. Code-led.
-FINISH: Unreviewed and undocumented is unfinished; ends with the finish review, the verdict, and DESIGN.md.
+THESIS: One line, three stations: dataset → processing → decision. The run page *is* that line, read left to right. Refuses the wordy proof sheet and the KPI dashboard: words live in tooltips and one step down, never on the surface.
+OWN-WORLD: White ground, near-black ink, hairline rules. Two data hues do real jobs: violet = hidden (privacy), teal = kept (utility); green/amber/red only for verdict state; the pick is ringed in ink. System sans, tabular numerals. One authored icon set, 1.6 stroke, 20px grid.
+STORY: Tile per dataset → open it → see what went in (keep/hide chips, counts), the stages lighting up and frames developing, then the pick large with hide/keep scores, the trade-off plot and the checks.
+FIRST VIEWPORT: Home: grid of dataset tiles (pick frame, two scores, three-dot pipeline), "+" at top right. Run: three columns joined by a rail.
+SIGNATURE: Frames develop from dark as their attacks finish; the rail fills toward the decision. The demo replays a real saved run on that same rail.
+FORM: User-pinned brief ("clean, minimal, no text") overrode the roll. seed:b898cfe521d5701e. Code-led.
+FINISH: Ends with a render check at desktop and phone widths.
 
 ## Unresolved
 
