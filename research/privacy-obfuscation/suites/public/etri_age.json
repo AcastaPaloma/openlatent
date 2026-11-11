@@ -1,0 +1,78 @@
+{
+ "name": "etri_age",
+ "table": "tables/etri.csv",
+ "path_column": "path",
+ "media_root": "data/etri_activity3d",
+ "targets": [
+  {
+   "name": "action",
+   "role": "utility",
+   "kind": "multiclass",
+   "column": "action"
+  },
+  {
+   "name": "age_group",
+   "role": "secret",
+   "kind": "multiclass",
+   "column": "age_group"
+  }
+ ],
+ "groups": {
+  "source": "performance",
+  "subject": "subject",
+  "place": "place"
+ },
+ "split": {
+  "mode": "group",
+  "key": "subject",
+  "test_values": [
+   "P003",
+   "P006",
+   "P009",
+   "P012",
+   "P015",
+   "P018",
+   "P021",
+   "P024",
+   "P027",
+   "P030",
+   "P033",
+   "P036",
+   "P039",
+   "P042",
+   "P045",
+   "P048",
+   "P051",
+   "P054",
+   "P057",
+   "P060",
+   "P063",
+   "P066",
+   "P069",
+   "P072",
+   "P075",
+   "P078",
+   "P081",
+   "P084",
+   "P087",
+   "P090",
+   "P093",
+   "P096",
+   "P099"
+  ]
+ },
+ "decode": {
+  "short_side": 112,
+  "max_long_side": 200,
+  "fps": 6.25,
+  "gray": "auto"
+ },
+ "meta": {
+  "source": "https://ai4robot.github.io/etri-activity3d-en (EULA: https://ai4robot.github.io/resources/EULA_ETRIActivity3D_en.pdf)",
+  "licence": "ETRI-Activity3D EULA v1.0: signed EULA uploaded before access; research only, non-commercial; no transfer to third parties; faces must be blurred in any figure; licence valid until 31 December 2026 (IRB), after which the data must be discarded.",
+  "citation": "Jang et al., ETRI-Activity3D, IROS 2020",
+  "suite": "public",
+  "regime": "demographic secret (elderly vs young) on people never seen in training",
+  "split_note": "the paper's cross-subject split (test subjects 3, 6, ..., 99: 16 elderly, 17 young), so the age attacker cannot shortcut through identity"
+ }
+}

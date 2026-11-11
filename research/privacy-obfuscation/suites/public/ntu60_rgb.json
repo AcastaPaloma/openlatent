@@ -1,0 +1,43 @@
+{
+ "name": "ntu60_rgb",
+ "table": "tables/ntu60_rgb.csv",
+ "path_column": "path",
+ "media_root": "data/ntu_rgb",
+ "targets": [
+  {
+   "name": "action",
+   "role": "utility",
+   "kind": "multiclass",
+   "column": "action"
+  },
+  {
+   "name": "identity",
+   "role": "secret",
+   "kind": "multiclass",
+   "column": "performer"
+  }
+ ],
+ "groups": {
+  "source": "performance",
+  "setup": "setup"
+ },
+ "split": {
+  "mode": "stratified",
+  "by": "identity",
+  "test_fraction": 0.25
+ },
+ "decode": {
+  "short_side": 112,
+  "max_long_side": 200,
+  "fps": 10,
+  "gray": "auto"
+ },
+ "meta": {
+  "source": "https://rose1.ntu.edu.sg/dataset/actionRecognition/",
+  "licence": "ROSE Lab release agreement: academic research only, non-commercial; no redistribution or derived datasets without ROSE Lab permission; subject images only in academic publications/presentations. Access by request (account + form).",
+  "citation": "Shahroudy et al., CVPR 2016; Liu et al., TPAMI 2019 (NTU RGB+D 120)",
+  "suite": "public",
+  "regime": "many identities (40), lab, three simultaneous views kept on one side, cross-setup",
+  "split_note": "every performer on both sides (closed-set identity); a performance (all three cameras) is one recording; cross_setup protocol holds out setups (days, backgrounds, camera heights)"
+ }
+}

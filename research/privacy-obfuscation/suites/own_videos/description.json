@@ -1,0 +1,40 @@
+{
+ "name": "own-videos",
+ "folder": {
+  "root": ".",
+  "pattern": "(?:[^/]+/)*(?P<recording>(?P<person>[A-Za-z0-9]+)_(?P<action>[A-Za-z0-9]+)_(?P<scene>[A-Za-z0-9]+)_(?P<take>[A-Za-z0-9]+))(?:_c[0-9]+)?\\.(?:mp4|mov|m4v|avi|mkv|webm|MP4|MOV|M4V|AVI|MKV|WEBM)"
+ },
+ "targets": [
+  {
+   "name": "action",
+   "role": "utility",
+   "kind": "multiclass",
+   "column": "action"
+  },
+  {
+   "name": "identity",
+   "role": "secret",
+   "kind": "multiclass",
+   "column": "person"
+  }
+ ],
+ "groups": {
+  "source": "recording",
+  "scene": "scene"
+ },
+ "split": {
+  "mode": "stratified",
+  "by": "identity",
+  "test_fraction": 0.25
+ },
+ "decode": {
+  "short_side": 112,
+  "max_long_side": 200,
+  "fps": 25,
+  "gray": "auto"
+ },
+ "meta": {
+  "licence": "private recordings of consenting people; do not redistribute",
+  "naming": "<person>_<action>_<scene>_<take>[_cNN].mp4"
+ }
+}

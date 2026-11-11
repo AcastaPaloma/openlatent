@@ -1,0 +1,46 @@
+{
+ "name": "ntu60_rgb_crossview",
+ "folder": {
+  "root": "data/ntu_rgb",
+  "pattern": "(?:.*/)?S(?P<setup>0(?:0[1-9]|1[0-7]))C(?P<camera>\\d{3})P(?P<performer>\\d{3})R(?P<replication>\\d{3})A(?P<action>0(?:[0-5]\\d|60))_rgb\\.avi"
+ },
+ "targets": [
+  {
+   "name": "action",
+   "role": "utility",
+   "kind": "multiclass",
+   "column": "action"
+  },
+  {
+   "name": "identity",
+   "role": "secret",
+   "kind": "multiclass",
+   "column": "performer"
+  }
+ ],
+ "groups": {
+  "camera": "camera",
+  "setup": "setup"
+ },
+ "split": {
+  "mode": "group",
+  "key": "camera",
+  "test_values": [
+   "001"
+  ]
+ },
+ "decode": {
+  "short_side": 112,
+  "max_long_side": 200,
+  "fps": 10,
+  "gray": "auto"
+ },
+ "meta": {
+  "source": "https://rose1.ntu.edu.sg/dataset/actionRecognition/",
+  "licence": "ROSE Lab release agreement: academic research only, non-commercial; no redistribution or derived datasets without ROSE Lab permission; subject images only in academic publications/presentations. Access by request (account + form).",
+  "citation": "Shahroudy et al., CVPR 2016; Liu et al., TPAMI 2019 (NTU RGB+D 120)",
+  "suite": "public",
+  "regime": "cross-view: attackers and utility models train on cameras 2-3 and are tested on camera 1 (NTU's cross-view benchmark)",
+  "split_note": "source = file. The same performance is seen by the training cameras, so 'within' here measures identity under a new viewpoint of footage whose other views were in training; read it next to ntu60_rgb, not alone"
+ }
+}

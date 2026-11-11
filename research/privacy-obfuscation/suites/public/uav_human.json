@@ -1,0 +1,59 @@
+{
+ "name": "uav_human",
+ "folder": {
+  "root": "data/uav_human",
+  "pattern": "(?:.*/)?P(?P<subject>\\d{3})S(?P<setup>\\d{2})G(?P<gender>\\d)\\dB(?P<backpack>\\d)\\dH(?P<hat>\\d)\\dUC(?P<upper_colour>\\d{2})(?P<upper_style>\\d)\\d{3}LC(?P<lower_colour>\\d{2})(?P<lower_style>\\d)\\d{3}A(?P<action>\\d{3})R(?P<rep>\\d)_(?P<stamp>\\d{8})\\.avi"
+ },
+ "targets": [
+  {
+   "name": "action",
+   "role": "utility",
+   "kind": "multiclass",
+   "column": "action"
+  },
+  {
+   "name": "identity",
+   "role": "secret",
+   "kind": "multiclass",
+   "column": "subject"
+  },
+  {
+   "name": "gender",
+   "role": "secret",
+   "kind": "multiclass",
+   "column": "gender",
+   "classes": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "name": "upper_colour",
+   "role": "secret",
+   "kind": "multiclass",
+   "column": "upper_colour"
+  }
+ ],
+ "groups": {
+  "setup": "setup"
+ },
+ "split": {
+  "mode": "stratified",
+  "by": "identity",
+  "test_fraction": 0.25
+ },
+ "decode": {
+  "short_side": 112,
+  "max_long_side": 200,
+  "fps": 10,
+  "gray": "auto"
+ },
+ "meta": {
+  "source": "https://github.com/sutdcv/UAV-Human (download page https://sutdcv.github.io/uav-human-web/)",
+  "licence": "SUTD terms (click-through): non-commercial scientific research only; images/videos only in academic publications or presentations; no sharing or redistribution; must not be altered to produce a new dataset without the authors' written consent. Subjects consented to release for re-identification research.",
+  "citation": "Li et al., UAV-Human, CVPR 2021",
+  "suite": "public",
+  "regime": "outdoor, moving aerial camera, small people, 119 identities whose clothing changes between setups, attribute secrets",
+  "split_note": "every subject on both sides; cross_setup holds out setups, i.e. tests identity across a change of clothes. Gender codes: 1 male, 2 female (0 = n/a dropped). Colour codes are the dataset's; UC/LC are read as 2-digit colour + 1-digit style of the main subject (inferred from the 6-digit field, check on real names)"
+ }
+}

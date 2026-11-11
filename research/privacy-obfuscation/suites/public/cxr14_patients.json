@@ -1,0 +1,60 @@
+{
+ "name": "cxr14_patients",
+ "table": "tables/cxr14_patients.csv",
+ "path_column": "path",
+ "media_root": "data/cxr14",
+ "modality": "image",
+ "targets": [
+  {
+   "name": "findings",
+   "role": "utility",
+   "kind": "multilabel",
+   "column": "findings",
+   "sep": "|",
+   "classes": [
+    "Atelectasis",
+    "Cardiomegaly",
+    "Effusion",
+    "Infiltration",
+    "Mass",
+    "Nodule",
+    "Pneumonia",
+    "Pneumothorax",
+    "Consolidation",
+    "Edema",
+    "Emphysema",
+    "Fibrosis",
+    "Pleural_Thickening",
+    "Hernia"
+   ]
+  },
+  {
+   "name": "patient",
+   "role": "secret",
+   "kind": "multiclass",
+   "column": "patient"
+  }
+ ],
+ "groups": {
+  "source": "image",
+  "view": "view"
+ },
+ "split": {
+  "mode": "stratified",
+  "by": "patient",
+  "test_fraction": 0.25
+ },
+ "decode": {
+  "short_side": 224,
+  "max_long_side": 224,
+  "gray": "auto"
+ },
+ "meta": {
+  "source": "https://nihcc.app.box.com/v/ChestXray-NIHCC",
+  "licence": "NIH Clinical Center: no restrictions on use; attribution required (link to the NIH download site, cite Wang et al. CVPR 2017, acknowledge the NIH Clinical Center as data provider). Already the programme's sanctioned dataset for re-identification work (research/adversarial data-use gate).",
+  "citation": "Wang et al., ChestX-ray8, CVPR 2017",
+  "suite": "public",
+  "regime": "closed-set patient re-identification among the 200 most-imaged patients",
+  "split_note": "each radiograph is its own recording; every patient on both sides. Frequently imaged patients are sicker than average (ICU, AP views): the subset is not representative of the archive"
+ }
+}

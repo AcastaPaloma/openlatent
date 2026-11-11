@@ -1,0 +1,43 @@
+{
+ "name": "etri_identity",
+ "table": "tables/etri.csv",
+ "path_column": "path",
+ "media_root": "data/etri_activity3d",
+ "targets": [
+  {
+   "name": "action",
+   "role": "utility",
+   "kind": "multiclass",
+   "column": "action"
+  },
+  {
+   "name": "identity",
+   "role": "secret",
+   "kind": "multiclass",
+   "column": "subject"
+  }
+ ],
+ "groups": {
+  "source": "performance",
+  "place": "place"
+ },
+ "split": {
+  "mode": "stratified",
+  "by": "identity",
+  "test_fraction": 0.25
+ },
+ "decode": {
+  "short_side": 112,
+  "max_long_side": 200,
+  "fps": 6.25,
+  "gray": "auto"
+ },
+ "meta": {
+  "source": "https://ai4robot.github.io/etri-activity3d-en (EULA: https://ai4robot.github.io/resources/EULA_ETRIActivity3D_en.pdf)",
+  "licence": "ETRI-Activity3D EULA v1.0: signed EULA uploaded before access; research only, non-commercial; no transfer to third parties; faces must be blurred in any figure; licence valid until 31 December 2026 (IRB), after which the data must be discarded.",
+  "citation": "Jang et al., ETRI-Activity3D, IROS 2020",
+  "suite": "public",
+  "regime": "100 identities (50 elderly, 50 young), home-like apartment, robot-height cameras",
+  "split_note": "every subject on both sides; one performance (all cameras kept) is a recording; cross_place holds out G values"
+ }
+}
