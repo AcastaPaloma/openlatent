@@ -1,0 +1,30 @@
+[09:47:12] profiling kimodo_subtle_full: 384 of 384 items
+[09:48:02]   features 64/384 (41s)
+[09:50:50]   action: chance 16.7, raw 87.5, cues [('person', 0.99), ('body', 0.97), ('posture', 0.91), ('motion', 0.91)]
+[09:51:33]   identity: chance 6.2, raw 100.0, cues [('person', 1.0), ('lowres', 0.92), ('colour', 0.88), ('body', 0.38)]
+[09:51:52]   screened raw: {"minutes": 0.315}
+[09:52:09]   screened black: {"minutes": 0.279, "utility": 0.0, "privacy": 1.0, "pus": 0.0}
+[09:52:27]   screened gray: {"minutes": 0.295, "utility": 0.986, "privacy": 0.045, "pus": 8.597}
+[09:52:45]   screened blur4: {"minutes": 0.307, "utility": 0.915, "privacy": 0.022, "pus": 4.387}
+[09:53:02]   screened blur8: {"minutes": 0.29, "utility": 0.831, "privacy": 0.011, "pus": 2.217}
+[09:53:17]   screened blur16: {"minutes": 0.234, "utility": 0.662, "privacy": 0.056, "pus": 10.357}
+[09:53:34]   screened down4: {"minutes": 0.284, "utility": 0.887, "privacy": 0.034, "pus": 6.495}
+[09:53:50]   screened down8: {"minutes": 0.276, "utility": 0.873, "privacy": 0.022, "pus": 4.382}
+[09:54:08]   screened down16: {"minutes": 0.293, "utility": 0.746, "privacy": 0.045, "pus": 8.478}
+[09:54:24]   screened down32: {"minutes": 0.271, "utility": 0.634, "privacy": 0.157, "pus": 25.205}
+[09:54:43]   screened down64: {"minutes": 0.324, "utility": 0.197, "privacy": 0.843, "pus": 31.959}
+[09:55:15]   screened personbox_black: {"minutes": 0.526, "utility": 0.676, "privacy": 0.899, "pus": 77.17}
+[09:55:42]   screened personbox_blur16: {"minutes": 0.45, "utility": 0.634, "privacy": 0.292, "pus": 39.993}
+[09:55:58]   screened motion_down8: {"minutes": 0.264, "utility": 0.901, "privacy": 0.326, "pus": 47.866}
+[09:56:15]   screened motion_down16: {"minutes": 0.292, "utility": 0.944, "privacy": 0.303, "pus": 45.914}
+[09:56:34]   screened motion_down32: {"minutes": 0.306, "utility": 0.915, "privacy": 0.36, "pus": 51.632}
+[09:56:49]   screened motion_down64: {"minutes": 0.259, "utility": 0.521, "privacy": 0.787, "pus": 62.689}
+[09:58:00]   screened pose: {"minutes": 1.174, "utility": 0.958, "privacy": 0.787, "pus": 86.373}
+[09:58:44]   screened pose_canon: {"minutes": 0.744, "utility": 0.732, "privacy": 0.888, "pus": 80.258}
+[09:59:25]   screened pose_canon_down4: {"minutes": 0.671, "utility": 0.662, "privacy": 0.888, "pus": 75.837}
+[10:00:09]   screened pose_canon_down8: {"minutes": 0.731, "utility": 0.648, "privacy": 0.775, "pus": 70.588}
+[10:00:43]   screened pose_canon_down16: {"minutes": 0.577, "utility": 0.592, "privacy": 0.787, "pus": 67.524}
+[10:01:32]   screened pose_canon_down32: {"minutes": 0.822, "utility": 0.465, "privacy": 0.865, "pus": 60.471}
+[10:02:12]   screened pose_canon_fixed: {"minutes": 0.659, "utility": 0.761, "privacy": 0.933, "pus": 83.784}
+[10:02:52]   screened pose_canon_fixedy: {"minutes": 0.664, "utility": 0.732, "privacy": 0.91, "pus": 81.164}
+[10:02:52] shortlist: ['raw', 'black', 'pose', 'pose_canon_fixed', 'pose_canon_fixedy', 'pose_canon', 'personbox_black', 'pose_canon_down4', 'pose_canon_down8', 'pose_canon_down16', 'bdq_down32', 'bdq_down64']

@@ -1,0 +1,280 @@
+Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+/home/ubuntu/klab/SOMA-X/soma/geometry/skeleton_transfer.py:248: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.sparse_rbf_matrix = torch.sparse_csr_tensor(
+/home/ubuntu/klab/SOMA-X/soma/geometry/skeleton_transfer.py:248: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.sparse_rbf_matrix = torch.sparse_csr_tensor(
+/home/ubuntu/klab/SOMA-X/soma/geometry/skeleton_transfer.py:248: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.sparse_rbf_matrix = torch.sparse_csr_tensor(
+/home/ubuntu/klab/SOMA-X/soma/geometry/skeleton_transfer.py:248: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.sparse_rbf_matrix = torch.sparse_csr_tensor(
+/home/ubuntu/klab/SOMA-X/soma/geometry/skeleton_transfer.py:248: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.sparse_rbf_matrix = torch.sparse_csr_tensor(
+/home/ubuntu/klab/SOMA-X/soma/geometry/skeleton_transfer.py:248: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.sparse_rbf_matrix = torch.sparse_csr_tensor(
+/home/ubuntu/klab/SOMA-X/soma/geometry/skeleton_transfer.py:248: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.sparse_rbf_matrix = torch.sparse_csr_tensor(
+/home/ubuntu/klab/SOMA-X/soma/geometry/skeleton_transfer.py:248: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.sparse_rbf_matrix = torch.sparse_csr_tensor(
+/home/ubuntu/klab/SOMA-X/soma/geometry/skeleton_transfer.py:248: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.sparse_rbf_matrix = torch.sparse_csr_tensor(
+/home/ubuntu/klab/SOMA-X/soma/geometry/skeleton_transfer.py:248: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.sparse_rbf_matrix = torch.sparse_csr_tensor(
+/home/ubuntu/klab/SOMA-X/soma/geometry/skeleton_transfer.py:248: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.sparse_rbf_matrix = torch.sparse_csr_tensor(
+/home/ubuntu/klab/SOMA-X/soma/geometry/skeleton_transfer.py:248: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.sparse_rbf_matrix = torch.sparse_csr_tensor(
+/home/ubuntu/klab/SOMA-X/soma/geometry/skeleton_transfer.py:248: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.sparse_rbf_matrix = torch.sparse_csr_tensor(
+/home/ubuntu/klab/SOMA-X/soma/geometry/skeleton_transfer.py:248: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.sparse_rbf_matrix = torch.sparse_csr_tensor(
+/home/ubuntu/klab/SOMA-X/soma/geometry/skeleton_transfer.py:248: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.sparse_rbf_matrix = torch.sparse_csr_tensor(
+/home/ubuntu/klab/SOMA-X/soma/geometry/skeleton_transfer.py:248: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.sparse_rbf_matrix = torch.sparse_csr_tensor(
+/home/ubuntu/klab/SOMA-X/soma/geometry/skeleton_transfer.py:248: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.sparse_rbf_matrix = torch.sparse_csr_tensor(
+/home/ubuntu/klab/SOMA-X/soma/geometry/skeleton_transfer.py:248: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.sparse_rbf_matrix = torch.sparse_csr_tensor(
+/home/ubuntu/klab/SOMA-X/soma/geometry/skeleton_transfer.py:248: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.sparse_rbf_matrix = torch.sparse_csr_tensor(
+/home/ubuntu/klab/SOMA-X/soma/geometry/skeleton_transfer.py:248: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.sparse_rbf_matrix = torch.sparse_csr_tensor(
+/home/ubuntu/klab/SOMA-X/soma/geometry/skeleton_transfer.py:248: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.sparse_rbf_matrix = torch.sparse_csr_tensor(
+/home/ubuntu/klab/SOMA-X/soma/geometry/skeleton_transfer.py:248: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.sparse_rbf_matrix = torch.sparse_csr_tensor(
+/home/ubuntu/klab/SOMA-X/soma/geometry/skeleton_transfer.py:248: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.sparse_rbf_matrix = torch.sparse_csr_tensor(
+/home/ubuntu/klab/SOMA-X/soma/geometry/skeleton_transfer.py:248: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.sparse_rbf_matrix = torch.sparse_csr_tensor(
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA A100-PCIE-40GB" (39 GiB, sm_80, mempool supported)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.19.0
+Module soma.geometry.align_vectors_warp 652dec6 load on device 'cpu' took 2.14 ms  (cached)
+Module soma.geometry.lbs_warp f189fdb load on device 'cpu' took 0.34 ms  (cached)
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA A100-PCIE-40GB" (39 GiB, sm_80, mempool supported)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.19.0
+Module soma.geometry.align_vectors_warp 652dec6 load on device 'cpu' took 2.18 ms  (cached)
+Module soma.geometry.lbs_warp f189fdb load on device 'cpu' took 0.41 ms  (cached)
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA A100-PCIE-40GB" (39 GiB, sm_80, mempool supported)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.19.0
+Module soma.geometry.align_vectors_warp 652dec6 load on device 'cpu' took 1.82 ms  (cached)
+Module soma.geometry.lbs_warp f189fdb load on device 'cpu' took 0.28 ms  (cached)
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA A100-PCIE-40GB" (39 GiB, sm_80, mempool supported)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.19.0
+Module soma.geometry.align_vectors_warp 652dec6 load on device 'cpu' took 2.07 ms  (cached)
+Module soma.geometry.lbs_warp f189fdb load on device 'cpu' took 0.43 ms  (cached)
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA A100-PCIE-40GB" (39 GiB, sm_80, mempool supported)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.19.0
+Module soma.geometry.align_vectors_warp 652dec6 load on device 'cpu' took 2.11 ms  (cached)
+Module soma.geometry.lbs_warp f189fdb load on device 'cpu' took 0.33 ms  (cached)
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA A100-PCIE-40GB" (39 GiB, sm_80, mempool supported)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.19.0
+Module soma.geometry.align_vectors_warp 652dec6 load on device 'cpu' took 1.91 ms  (cached)
+Module soma.geometry.lbs_warp f189fdb load on device 'cpu' took 0.30 ms  (cached)
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA A100-PCIE-40GB" (39 GiB, sm_80, mempool supported)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.19.0
+Module soma.geometry.align_vectors_warp 652dec6 load on device 'cpu' took 2.08 ms  (cached)
+Module soma.geometry.lbs_warp f189fdb load on device 'cpu' took 0.40 ms  (cached)
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA A100-PCIE-40GB" (39 GiB, sm_80, mempool supported)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.19.0
+Module soma.geometry.align_vectors_warp 652dec6 load on device 'cpu' took 2.15 ms  (cached)
+Module soma.geometry.lbs_warp f189fdb load on device 'cpu' took 0.34 ms  (cached)
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA A100-PCIE-40GB" (39 GiB, sm_80, mempool supported)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.19.0
+Module soma.geometry.align_vectors_warp 652dec6 load on device 'cpu' took 2.13 ms  (cached)
+Module soma.geometry.lbs_warp f189fdb load on device 'cpu' took 0.33 ms  (cached)
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA A100-PCIE-40GB" (39 GiB, sm_80, mempool supported)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.19.0
+Module soma.geometry.align_vectors_warp 652dec6 load on device 'cpu' took 1.97 ms  (cached)
+Module soma.geometry.lbs_warp f189fdb load on device 'cpu' took 0.43 ms  (cached)
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA A100-PCIE-40GB" (39 GiB, sm_80, mempool supported)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.19.0
+Module soma.geometry.align_vectors_warp 652dec6 load on device 'cpu' took 1.80 ms  (cached)
+Module soma.geometry.lbs_warp f189fdb load on device 'cpu' took 0.23 ms  (cached)
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA A100-PCIE-40GB" (39 GiB, sm_80, mempool supported)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.19.0
+Module soma.geometry.align_vectors_warp 652dec6 load on device 'cpu' took 2.00 ms  (cached)
+Module soma.geometry.lbs_warp f189fdb load on device 'cpu' took 0.34 ms  (cached)
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA A100-PCIE-40GB" (39 GiB, sm_80, mempool supported)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.19.0
+Module soma.geometry.align_vectors_warp 652dec6 load on device 'cpu' took 2.37 ms  (cached)
+Module soma.geometry.lbs_warp f189fdb load on device 'cpu' took 0.52 ms  (cached)
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA A100-PCIE-40GB" (39 GiB, sm_80, mempool supported)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.19.0
+Module soma.geometry.align_vectors_warp 652dec6 load on device 'cpu' took 2.06 ms  (cached)
+Module soma.geometry.lbs_warp f189fdb load on device 'cpu' took 0.40 ms  (cached)
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA A100-PCIE-40GB" (39 GiB, sm_80, mempool supported)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.19.0
+Module soma.geometry.align_vectors_warp 652dec6 load on device 'cpu' took 2.09 ms  (cached)
+Module soma.geometry.lbs_warp f189fdb load on device 'cpu' took 0.39 ms  (cached)
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA A100-PCIE-40GB" (39 GiB, sm_80, mempool supported)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.19.0
+Module soma.geometry.align_vectors_warp 652dec6 load on device 'cpu' took 1.93 ms  (cached)
+Module soma.geometry.lbs_warp f189fdb load on device 'cpu' took 0.31 ms  (cached)
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA A100-PCIE-40GB" (39 GiB, sm_80, mempool supported)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.19.0
+Module soma.geometry.align_vectors_warp 652dec6 load on device 'cpu' took 1.90 ms  (cached)
+Module soma.geometry.lbs_warp f189fdb load on device 'cpu' took 0.32 ms  (cached)
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA A100-PCIE-40GB" (39 GiB, sm_80, mempool supported)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.19.0
+Module soma.geometry.align_vectors_warp 652dec6 load on device 'cpu' took 2.13 ms  (cached)
+Module soma.geometry.lbs_warp f189fdb load on device 'cpu' took 0.40 ms  (cached)
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA A100-PCIE-40GB" (39 GiB, sm_80, mempool supported)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.19.0
+Module soma.geometry.align_vectors_warp 652dec6 load on device 'cpu' took 2.03 ms  (cached)
+Module soma.geometry.lbs_warp f189fdb load on device 'cpu' took 0.37 ms  (cached)
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA A100-PCIE-40GB" (39 GiB, sm_80, mempool supported)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.19.0
+Module soma.geometry.align_vectors_warp 652dec6 load on device 'cpu' took 2.10 ms  (cached)
+Module soma.geometry.lbs_warp f189fdb load on device 'cpu' took 0.37 ms  (cached)
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA A100-PCIE-40GB" (39 GiB, sm_80, mempool supported)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.19.0
+Module soma.geometry.align_vectors_warp 652dec6 load on device 'cpu' took 2.06 ms  (cached)
+Module soma.geometry.lbs_warp f189fdb load on device 'cpu' took 0.35 ms  (cached)
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA A100-PCIE-40GB" (39 GiB, sm_80, mempool supported)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.19.0
+Module soma.geometry.align_vectors_warp 652dec6 load on device 'cpu' took 2.00 ms  (cached)
+Module soma.geometry.lbs_warp f189fdb load on device 'cpu' took 0.33 ms  (cached)
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA A100-PCIE-40GB" (39 GiB, sm_80, mempool supported)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.19.0
+Module soma.geometry.align_vectors_warp 652dec6 load on device 'cpu' took 1.83 ms  (cached)
+Module soma.geometry.lbs_warp f189fdb load on device 'cpu' took 0.29 ms  (cached)
+1920 traces extracted, 1920 items

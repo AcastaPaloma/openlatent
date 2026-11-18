@@ -37,6 +37,9 @@ def catalogue(modality="video"):
           dict(name="pose_canon", family="canonical stick figure", config=canon, learned=False, needs=["skeleton"])]
     c += [dict(name=f"pose_canon_down{f}", family="canonical stick figure", config=_chain(canon, {"type": "down", "factor": f}),
                learned=False, needs=["skeleton"]) for f in (4, 8, 16, 32)]
+    # pelvis re-anchored (kimodo_lab H-canon): the observed mid-hip keeps leg length and camera framing
+    c += [dict(name=f"pose_canon_{a.replace('_', '')}", family="canonical stick figure, re-anchored",
+               config=dict(canon, anchor=a), learned=False, needs=["skeleton"]) for a in ("fixed", "fixed_y")]
     c += [dict(name=f"bdq_a{a}", family="BDQ (learned)", config={"type": "bdq"}, learned=True, needs=["video"],
                adv=dict(alpha=float(a))) for a in (1, 3)]
     c += [dict(name=f"bdq_down{f}", family="learned pool", config=_chain({"type": "bdq"}, {"type": "down", "factor": f}), learned=True,

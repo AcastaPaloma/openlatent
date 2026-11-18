@@ -1,0 +1,5 @@
+[12:01:30]   screened pose_canon_down16: {"minutes": 4.177, "utility": 0.687, "privacy": 0.898, "pus": 77.867}
+[12:05:32]   screened pose_canon_down32: {"minutes": 4.037, "utility": 0.609, "privacy": 0.909, "pus": 72.965}
+[12:08:38]   screened pose_canon_fixed: {"minutes": 3.102, "utility": 0.719, "privacy": 0.92, "pus": 80.719}
+[12:10:41]   screened pose_canon_fixedy: {"minutes": 2.048, "utility": 0.703, "privacy": 0.943, "pus": 80.565}
+[12:10:41] shortlist: ['raw', 'black', 'pose', 'motion_down16', 'pose_canon_fixed', 'pose_canon_fixedy', 'down64', 'gray', 'motion_down32', 'pose_canon', 'bdq_down32', 'bdq_down64']

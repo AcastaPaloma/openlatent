@@ -1,0 +1,28 @@
+Warp FutureWarning: Support for Python 3.10 is deprecated and will be removed in Warp 1.20. Please upgrade to Python 3.11 or newer.
+/home/ubuntu/klab/SOMA-X/soma/geometry/skeleton_transfer.py:248: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.sparse_rbf_matrix = torch.sparse_csr_tensor(
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA A100-PCIE-40GB" (39 GiB, sm_80, mempool supported)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.19.0
+Module soma.geometry.align_vectors_warp 652dec6 load on device 'cpu' took 1.99 ms  (cached)
+Module soma.geometry.lbs_warp f189fdb load on device 'cpu' took 0.24 ms  (cached)
+[08:58:34] rs_root: 50 clips (582s)
+[09:13:47] rs_root: 100 clips (1495s)
+[09:22:51] rs_root: 150 clips (2039s)
+[09:30:53] rs_root: 200 clips (2521s)
+[09:39:08] rs_root: 250 clips (3016s)
+[09:48:05] rs_root: 300 clips (3553s)
+[09:57:10] rs_root: 350 clips (4098s)
+[10:03:09] rs_root: dataset with 384 items
+[10:12:58] rs_hands: 50 clips (590s)
+[10:21:59] rs_hands: 100 clips (1131s)
+[10:29:41] rs_hands: 150 clips (1592s)
+[10:38:08] rs_hands: 200 clips (2099s)
+[10:47:15] rs_hands: 250 clips (2646s)
+[10:58:33] rs_hands: 300 clips (3325s)
+[11:07:41] rs_hands: 350 clips (3873s)
+[11:13:49] rs_hands: dataset with 384 items

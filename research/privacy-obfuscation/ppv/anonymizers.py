@@ -254,7 +254,8 @@ class Pose(nn.Module):
     Fixed; no learned parameters of its own."""
     learned = False
 
-    def __init__(self, every=4, score=0.7, kp_score=2.0, det_size=320, width=1, max_people=None, canonical=None):
+    def __init__(self, every=4, score=0.7, kp_score=2.0, det_size=320, width=1, max_people=None, canonical=None,
+                 anchor="observed"):
         super().__init__()
         from torchvision.models.detection import KeypointRCNN_ResNet50_FPN_Weights, keypointrcnn_resnet50_fpn
         self.det = keypointrcnn_resnet50_fpn(weights=KeypointRCNN_ResNet50_FPN_Weights.COCO_V1, min_size=det_size, max_size=int(det_size * 1.6)).eval()
@@ -264,6 +265,14 @@ class Pose(nn.Module):
         # canonical=s: redraw every person with template limb lengths at a fixed size (s x frame height), keeping joint angles
         # and the mid-hip position: removes height and body proportions, leaves posture, motion and trajectory
         self.canonical = canonical
+        # where the canonical skeleton's mid-hip goes (canonical only):
+        #   observed  the detected mid-hip (default; all results before 2026-11-17 used this). With feet on the floor the
+        #             mid-hip's height in the image still encodes leg length, and its path the camera framing
+        #             (kimodo_lab, H-canon: on synthetic people this lifted identity from 19% to 51% top-1)
+        #   fixed     the frame centre at 55% height: removes stature and trajectory, keeps joint angles only
+        #   fixed_y   the detected x, a fixed height: removes stature, keeps the horizontal path (speed)
+        assert anchor in ("observed", "fixed", "fixed_y"), anchor
+        self.anchor = anchor
         self.register_buffer("limbs", torch.tensor([(a, b) for a, b, _ in CANON_TREE] if canonical else COCO_LIMBS), persistent=False)
 
     def canonicalize(self, kp, h):
@@ -275,6 +284,11 @@ class Pose(nn.Module):
         src = torch.cat([kp[:, :2], ((kp[11, :2] + kp[12, :2]) / 2)[None], ((kp[5, :2] + kp[6, :2]) / 2)[None]])
         good = torch.cat([ok, ok[[11]] & ok[[12]], ok[[5]] & ok[[6]]])
         out[17, :2], out[17, 2] = src[17], 1e9
+        if self.anchor != "observed":
+            w = getattr(self, "_w", h * 4 / 3)
+            out[17, 1] = 0.55 * h
+            if self.anchor == "fixed":
+                out[17, 0] = w / 2
         for a, b, length in CANON_TREE:
             d = src[b] - src[a]
             if good[a] and good[b] and out[a, 2] > 0 and d.norm() > 0:
@@ -290,6 +304,7 @@ class Pose(nn.Module):
     def draw(self, people, h, w, device):
         """people: list of (17, 3) keypoints (x, y, visibility score) -> (h, w) canvas with limbs set to 1."""
         canvas = torch.zeros(h * w, device=device)
+        self._w = w
         t = torch.linspace(0, 1, 32, device=device)
         for kp in people:
             if self.canonical:

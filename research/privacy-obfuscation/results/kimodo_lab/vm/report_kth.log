@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/privharness/__main__.py", line 165, in <module>
+    main()
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/privharness/__main__.py", line 158, in main
+    print(json.dumps(build(args.root)["recommendation"], indent=1))
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/privharness/report.py", line 184, in build
+    ev = load_eval(root)
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/privharness/report.py", line 41, in load_eval
+    z = np.load(os.path.join(os.path.dirname(p), "preds.npz"))
+  File "/usr/lib/python3/dist-packages/numpy/lib/npyio.py", line 417, in load
+    fid = stack.enter_context(open(os_fspath(file), "rb"))
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/klab/datasets/kth_ilic/eval/pose_canon/preds.npz'

@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identity Lab</title>
+<style>
+:root {
+  --bg: oklch(98.6% .003 265); --surface: #fff; --sunk: oklch(96.4% .004 265);
+  --line: oklch(91.5% .005 265); --line-2: oklch(84% .006 265);
+  --ink: oklch(21% .012 265); --ink-2: oklch(42% .012 265); --ink-3: oklch(52% .01 265);
+  --hide: oklch(50% .2 292); --hide-soft: oklch(95% .03 292);
+  --keep: oklch(52% .11 192); --keep-soft: oklch(95.5% .025 192);
+  --good: oklch(60% .15 150); --mid: oklch(74% .15 72); --bad: oklch(55% .2 27); --bad-soft: oklch(96.5% .022 27);
+  --good-ink: oklch(48% .13 150); --bad-ink: oklch(50% .2 27);
+  --film: oklch(18% .006 265);
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: oklch(16.5% .008 265); --surface: oklch(20.5% .009 265); --sunk: oklch(24% .01 265);
+    --line: oklch(28% .01 265); --line-2: oklch(36% .012 265);
+    --ink: oklch(95% .005 265); --ink-2: oklch(78% .01 265); --ink-3: oklch(68% .01 265);
+    --hide: oklch(72% .15 292); --hide-soft: oklch(28% .06 292);
+    --keep: oklch(75% .1 192); --keep-soft: oklch(27% .04 192);
+    --bad-soft: oklch(27% .06 27); --film: oklch(11% .005 265);
+    --good-ink: oklch(76% .14 150); --bad-ink: oklch(72% .16 27);
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14.5px/1.5 var(--sans); }
+::selection { background: var(--hide); color: #fff; }
+:focus-visible { outline: 2px solid var(--hide); outline-offset: 2px; }
+.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.i.s { width: 16px; height: 16px; }
+.num { font-variant-numeric: tabular-nums; }
+
+header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 10px 20px;
+  background: color-mix(in oklch, var(--bg) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
+.logo svg { width: 46px; height: 18px; display: block; }
+header h1 { font-size: 1rem; font-weight: 650; letter-spacing: -.01em; margin: 0; }
+header .sp { flex: 1; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; background: var(--sunk);
+  font-size: .82rem; font-weight: 550; color: var(--ink-2); white-space: nowrap; }
+.chip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--line-2); }
+.chip.live .dot { background: var(--good); }
+
+main { max-width: 1320px; margin: 0 auto; padding: 28px 24px 96px; }
+.flow { display: grid; grid-template-columns: minmax(250px, .85fr) minmax(0, 1.35fr) minmax(300px, 1.05fr); gap: 44px; align-items: start; }
+.station { position: relative; min-width: 0; }
+.st-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.node { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--ink); background: var(--ink); color: var(--bg); flex: none; }
+.node.idle { background: var(--surface); color: var(--ink-3); border-color: var(--line-2); }
+.st-head h2 { margin: 0; font-size: 1rem; font-weight: 650; letter-spacing: -.01em; }
+.st-head small { display: block; color: var(--ink-2); font-size: .78rem; font-weight: 500; }
+.station:not(:last-child)::after { content: ""; position: absolute; top: 19px; right: -36px; width: 28px; height: 2px; border-radius: 2px; background: var(--ink); }
+
+/* person station */
+.people { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.pt { position: relative; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 0; cursor: pointer; overflow: hidden;
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease); color: inherit; font: inherit; text-align: left; }
+.pt:hover { transform: translateY(-2px); box-shadow: 0 10px 28px -16px oklch(20% .02 265 / .45); }
+.pt .ph { display: block; width: 100%; aspect-ratio: 3/4; background: var(--sunk) center / cover no-repeat; image-rendering: pixelated; transition: opacity .3s var(--ease); }
+.pt .ph:not([style*="url"]) { opacity: .6; }
+.pt span { display: block; font-size: .74rem; font-weight: 600; padding: 6px 9px 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pt[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink); }
+.who-card { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.who-card .nm { font-weight: 650; }
+.who-card dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 8px 0 0; font-size: .82rem; }
+.who-card dt { color: var(--ink-2); font-weight: 550; }
+.who-card dd { margin: 0; }
+.sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: -1px; margin-right: 3px; border: 1px solid var(--line-2); }
+.toggles { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.tg { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2);
+  background: var(--surface); color: var(--ink-2); font: 550 .82rem var(--sans); cursor: pointer; }
+.tg[aria-pressed="true"] { background: var(--hide-soft); border-color: transparent; color: var(--hide); }
+.lbl { font-size: .86rem; font-weight: 600; margin: 18px 0 2px; display: flex; align-items: center; gap: 6px; }
+.hint { color: var(--ink-2); font-size: .8rem; margin: 0; }
+
+/* motion station */
+.acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.act { height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink);
+  font: 550 .82rem var(--sans); cursor: pointer; }
+.act[aria-pressed="true"] { background: var(--keep-soft); color: var(--keep); border-color: transparent; }
+.act.extra { border-style: dashed; }
+.act:disabled { opacity: .4; cursor: not-allowed; }
+.row { display: flex; gap: 8px; margin-top: 10px; }
+input[type=text] { flex: 1; min-width: 0; height: 38px; padding: 7px 11px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); color: var(--ink); font: 400 .9rem var(--sans); }
+input[type=text]:focus { outline: 2px solid var(--hide); outline-offset: 0; border-color: var(--hide); }
+button.b { min-height: 38px; padding: 7px 16px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font: 550 14.5px var(--sans); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+button.b:hover { border-color: var(--ink-3); background: var(--sunk); }
+button.b.pri { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+button.b:disabled { opacity: .42; cursor: not-allowed; }
+.hero { position: relative; margin-top: 14px; border-radius: 12px; overflow: hidden; background: var(--film); aspect-ratio: 4/3; }
+.hero canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.hero .cap { position: absolute; left: 10px; top: 10px; display: flex; gap: 6px; }
+.hero .cap span { background: oklch(0% 0 0 / .55); color: oklch(92% 0 0); font: 600 .74rem var(--sans); padding: 3px 8px; border-radius: 999px; backdrop-filter: blur(6px); }
+.hero .pp { position: absolute; right: 10px; bottom: 10px; width: 36px; height: 36px; border-radius: 50%; border: 0; display: grid; place-items: center;
+  background: oklch(0% 0 0 / .55); color: #fff; cursor: pointer; box-shadow: 0 4px 12px -4px oklch(0% 0 0 / .45); }
+.hero .busy { position: absolute; inset: 0; display: none; place-items: center; color: oklch(90% 0 0); font-weight: 550; font-size: .86rem;
+  background: oklch(18% .006 265 / .55); }
+.hero.loading .busy { display: grid; }
+.hero.loading canvas { animation: safelight 1.6s ease-in-out infinite; }
+@keyframes safelight { 50% { opacity: .55; } }
+.prompt { margin-top: 10px; font: .8rem/1.45 var(--mono); color: var(--ink-2); background: var(--sunk); border-radius: 10px; padding: 8px 11px; overflow-wrap: anywhere; }
+.prompt b { color: var(--ink); font-weight: 600; }
+.err { display: none; margin-top: 10px; padding: 9px 12px; border-radius: 10px; background: var(--bad-soft); color: var(--bad-ink); font-size: .86rem; }
+
+/* decision station */
+.views { display: flex; flex-direction: column; gap: 8px; }
+.vw { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; padding: 8px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--surface); cursor: pointer; text-align: left; color: inherit; font: inherit; }
+.vw:hover { border-color: var(--line-2); }
+.vw[aria-current="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink-3); }
+.vw.ph { border-style: dashed; cursor: default; background: transparent; }
+.vw.ph .ph-box { width: 96px; aspect-ratio: 4/3; border-radius: 8px; border: 1.5px dashed var(--line-2); display: grid; place-items: center; color: var(--ink-3); }
+.vw.ph.busy .ph-box { animation: safelight 1.6s ease-in-out infinite; background: var(--film); }
+.vw .att { font-size: .72rem; color: var(--ink-3); margin-top: 2px; }
+.vw canvas { width: 96px; aspect-ratio: 4/3; border-radius: 8px; background: var(--film); image-rendering: pixelated; display: block; }
+.vw .t { font-weight: 600; font-size: .86rem; display: flex; align-items: center; gap: 6px; }
+.vw .fam { color: var(--ink-3); font-weight: 500; font-size: .74rem; }
+.meter { display: grid; grid-template-columns: 18px 1fr 44px; gap: 6px; align-items: center; margin-top: 4px; font-size: .78rem; }
+.meter .bar { height: 6px; border-radius: 3px; background: var(--sunk); position: relative; overflow: hidden; }
+.meter .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; }
+.meter .bar .ch { position: absolute; top: -2px; bottom: -2px; width: 1.5px; background: var(--ink-3); opacity: .6; }
+.meter.hide { color: var(--hide); } .meter.hide .bar i { background: var(--hide); }
+.meter.keep { color: var(--keep); } .meter.keep .bar i { background: var(--keep); }
+.meter .v { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.guess { font-size: .76rem; color: var(--ink-2); margin-top: 3px; display: flex; align-items: center; gap: 5px; }
+.tick { width: 15px; height: 15px; stroke-width: 2.4; }
+.tick.ok { color: var(--good-ink); } .tick.bad { color: var(--bad-ink); }
+
+/* evidence */
+.evidence { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 24px; }
+.evidence h3 { font-size: 1rem; font-weight: 650; margin: 0 0 4px; }
+.evidence p { max-width: 72ch; color: var(--ink-2); margin: 0 0 14px; font-size: .9rem; }
+table.hm { border-collapse: separate; border-spacing: 3px; font-size: .82rem; }
+table.hm th { font-weight: 600; color: var(--ink-2); padding: 4px 8px; text-align: left; white-space: nowrap; }
+table.hm td { min-width: 64px; height: 34px; border-radius: 6px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+table.hm td.keep { color: var(--keep); background: var(--keep-soft); }
+.legend { display: flex; gap: 14px; align-items: center; font-size: .78rem; color: var(--ink-2); margin-top: 10px; flex-wrap: wrap; }
+.note { margin-top: 18px; padding: 12px 14px; border-radius: 10px; background: var(--sunk); color: var(--ink-2); font-size: .84rem; max-width: 80ch; }
+[data-tip] { position: relative; }
+[data-tip]:hover::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); z-index: 20;
+  width: max-content; max-width: 260px; padding: 6px 9px; border-radius: 6px; background: var(--ink); color: var(--bg); font: 500 12px/1.35 var(--sans);
+  box-shadow: 0 4px 14px -6px oklch(0% 0 0 / .4); pointer-events: none; white-space: normal; text-align: left; }
+
+@media (max-width: 1080px) {
+  .flow { grid-template-columns: minmax(240px, .8fr) minmax(0, 1.3fr); }
+  .station:nth-child(3) { grid-column: 1 / -1; }
+  .station:nth-child(2)::after { display: none; }
+  .views { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+}
+@media (max-width: 680px) {
+  main { padding: 22px 16px 64px; }
+  .flow { grid-template-columns: 1fr; }
+  .station::after { display: none; }
+  .people { grid-template-columns: repeat(4, 1fr); }
+  .evidence { overflow-x: auto; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#" aria-label="Identity Lab"><svg viewBox="0 0 46 18" aria-hidden="true"><circle cx="5" cy="9" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 9h8M27 9h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="23" cy="9" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="41" cy="9" r="4.6" fill="currentColor"/></svg></a>
+  <h1>Identity Lab</h1>
+  <span class="chip" data-tip="Motions come from NVIDIA Kimodo (text-to-motion diffusion) on SOMA-X bodies. People are synthetic, so who is who is known exactly.">Kimodo × privharness</span>
+  <span class="sp"></span>
+  <span class="chip" id="mode"><span class="dot"></span><span>…</span></span>
+</header>
+<main>
+  <div class="flow">
+    <section class="station" aria-labelledby="s1">
+      <div class="st-head"><div class="node" id="n1"></div><div><h2 id="s1">Person</h2><small>16 synthetic people</small></div></div>
+      <div class="people" id="people"></div>
+      <div class="who-card" id="whocard"></div>
+      <div class="lbl"><svg class="i s" viewBox="0 0 24 24"><path d="M3.5 3.5l17 17M10.4 5.7A9 9 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-2.9 3.7M6.6 6.9A16 16 0 0 0 2.5 12S6 18.5 12 18.5a8.6 8.6 0 0 0 4.8-1.4M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>Identity channels</div>
+      <p class="hint">Switch one off and that cue becomes the same for everyone. Then see what the attacker still finds.</p>
+      <div class="toggles" id="toggles"></div>
+    </section>
+    <section class="station" aria-labelledby="s2">
+      <div class="st-head"><div class="node" id="n2"></div><div><h2 id="s2">Motion</h2><small id="srcline">pick an action</small></div></div>
+      <div class="acts" id="acts"></div>
+      <div class="row">
+        <input type="text" id="free" placeholder="Type a motion… (needs the text encoder on a GPU host)" disabled>
+        <button class="b" id="reroll" data-tip="New Kimodo sample of this prompt" disabled><svg class="i s" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4.5v5h5"/></svg>New sample</button>
+      </div>
+      <div class="hero" id="hero"><canvas id="heroc" width="160" height="120"></canvas>
+        <div class="cap"><span id="herolabel">Raw footage</span><span id="herotime" class="num"></span></div>
+        <button class="pp" id="pp" aria-label="Pause"><svg class="i s" viewBox="0 0 24 24" id="ppi"><path d="M8 5.5v13M16 5.5v13"/></svg></button>
+        <div class="busy" id="busy">rendering…</div>
+      </div>
+      <div class="prompt" id="prompt"></div>
+      <div class="err" id="err"></div>
+    </section>
+    <section class="station" aria-labelledby="s3">
+      <div class="st-head"><div class="node" id="n3"></div><div><h2 id="s3">Disguise</h2><small>can an attacker still tell who it is?</small></div></div>
+      <div class="legend" style="margin:0 0 10px">
+        <span style="color:var(--hide)"><svg class="i s" viewBox="0 0 24 24" style="vertical-align:-3px"><path d="M3.5 3.5l17 17M10.4 5.7A9 9 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-2.9 3.7M6.6 6.9A16 16 0 0 0 2.5 12S6 18.5 12 18.5a8.6 8.6 0 0 0 4.8-1.4M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg> who: attacker's belief in the true person</span>
+        <span style="color:var(--keep)"><svg class="i s" viewBox="0 0 24 24" style="vertical-align:-3px"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg> what: belief in the true action</span>
+      </div>
+      <div class="views" id="views"></div>
+    </section>
+  </div>
+
+  <section class="evidence" id="evidence"></section>
+</main>
+<script>
+const P = {
+  user: "M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.5 20.5c.8-3.6 3.8-6 7.5-6s6.7 2.4 7.5 6",
+  run: "M13.5 4.5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM8 21l3-6 3 2.5V21M6.5 11.5l3-3.5 4 1.5 2.5 3.5h3M11 15l1.5-5.5",
+  decision: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8.2 12.3l2.6 2.6 5-5.6",
+  check: "M5 12.5l4.5 4.5L19 7.5", x: "M6.5 6.5l11 11M17.5 6.5l-11 11",
+  play: "M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2z", pause: "M8 5.5v13M16 5.5v13",
+};
+const svg = (n, cls = "i s") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"${n === "play" ? ' fill="currentColor" stroke="none"' : ""}/></svg>`;
+const $ = id => document.getElementById(id);
+const CH = { body: ["Body", "Build, height and limb proportions (SOMA-X shape + bone lengths)"],
+  style: ["Style", "A movement manner added to every Kimodo prompt, e.g. 'stiffly, keeping the upper body rigid'"],
+  habit: ["Habit", "A kinematic signature applied after generation: lean, head pitch, arm carriage, arm-swing size, tempo"],
+  look: ["Look", "Clothing, skin and hair colours"] };
+const S = { pid: 0, action: "walking", channels: new Set(Object.keys(CH)), view: "raw", seed: null, text: null, state: null, res: null, imgs: {}, frame: 0, playing: true };
+const rgb = c => `rgb(${c[0]},${c[1]},${c[2]})`;
+const pct = v => v == null ? "–" : `${Math.round(v * 100)}`;
+
+$("n1").innerHTML = svg("user", "i"); $("n2").innerHTML = svg("run", "i"); $("n3").innerHTML = svg("decision", "i");
+
+async function boot() {
+  S.state = await (await fetch("/api/state")).json();
+  const k = S.state.kimodo;
+  $("mode").className = "chip" + (k ? " live" : "");
+  $("mode").lastElementChild.textContent = k ? (k.llm ? "Kimodo live · any prompt" : `Kimodo on ${k.device} · cached prompts`) : "offline · pre-generated motions";
+  $("mode").dataset.tip = k ? "New samples are generated by Kimodo in this session." : "Showing held-out motions generated on the GPU. Start the server with --kimodo for new samples.";
+  $("free").disabled = !(k && k.llm);
+  $("reroll").disabled = !k;
+  $("people").innerHTML = S.state.people.map(p => `<button class="pt" data-pid="${p.pid}" aria-pressed="${p.pid === S.pid}" data-tip="${p.style}"><i class="ph" data-src="/thumb/${p.pid}.png"></i><span>${p.name}</span></button>`).join("");
+  document.querySelectorAll(".pt .ph").forEach(loadThumb);
+  $("people").onclick = e => { const b = e.target.closest(".pt"); if (!b) return; S.pid = +b.dataset.pid; S.seed = null; refresh(); };
+  $("toggles").innerHTML = Object.entries(CH).map(([k, [n, t]]) => `<button class="tg" data-ch="${k}" aria-pressed="true" data-tip="${t}">${n}</button>`).join("");
+  $("toggles").onclick = e => { const b = e.target.closest(".tg"); if (!b) return; const c = b.dataset.ch; S.channels.has(c) ? S.channels.delete(c) : S.channels.add(c); refresh(); };
+  const kOK = !!k;
+  $("acts").innerHTML = S.state.actions.map(a => `<button class="act${a.kth ? "" : " extra"}" data-a="${a.key}" ${!a.kth && !kOK ? "disabled" : ""} data-tip="${a.kth ? "KTH action · held-out take" : "extra action · generated live"}: ${a.phrase}">${a.key}</button>`).join("");
+  $("acts").onclick = e => { const b = e.target.closest(".act"); if (!b || b.disabled) return; S.action = b.dataset.a; S.text = null; S.seed = null; $("free").value = ""; refresh(); };
+  $("free").onkeydown = e => { if (e.key === "Enter" && e.target.value.trim()) { S.text = e.target.value.trim(); S.action = null; S.seed = 0; refresh(); } };
+  $("reroll").onclick = () => { S.seed = (S.seed ?? 0) + 1; refresh(); };
+  $("pp").onclick = () => { S.playing = !S.playing; $("ppi").innerHTML = `<path d="${P[S.playing ? "pause" : "play"]}"${S.playing ? "" : ' fill="currentColor" stroke="none"'}/>`; };
+  $("hero").onclick = e => { if (e.target.closest(".pp")) return; S.playing = !S.playing; };
+  evidence();
+  refresh();
+  requestAnimationFrame(tick);
+}
+
+function loadThumb(img) {  // no broken-image icon: keep the sunk placeholder until the portrait exists, retry quietly
+  const probe = new Image();
+  probe.onload = () => { img.style.backgroundImage = `url("${probe.src}")`; };
+  probe.onerror = () => setTimeout(() => loadThumb(img), 5000);
+  probe.src = img.dataset.src + "?" + Date.now();
+}
+
+function card() {
+  const p = S.state.people[S.pid];
+  const sw = Object.entries(p.look).filter(([k]) => k !== "shoes").map(([k, c]) => `<span class="sw" style="background:${rgb(c)}" title="${k}"></span>`).join("");
+  $("whocard").innerHTML = `<div class="nm">${p.name} <span class="num" style="color:var(--ink-3);font-weight:500">#${String(p.pid).padStart(2, "0")}</span></div>
+    <dl><dt>Body</dt><dd class="num">build ${p.build >= 0 ? "+" : ""}${p.build.toFixed(2)} (shape PC1)</dd>
+    <dt>Style</dt><dd>“${p.style}”</dd><dt>Habit</dt><dd class="num">${p.habit}</dd><dt>Look</dt><dd>${sw}</dd></dl>`;
+}
+
+let seq = 0;
+async function refresh() {
+  document.querySelectorAll(".pt").forEach(b => b.setAttribute("aria-pressed", +b.dataset.pid === S.pid));
+  document.querySelectorAll(".tg").forEach(b => b.setAttribute("aria-pressed", S.channels.has(b.dataset.ch)));
+  document.querySelectorAll(".act").forEach(b => b.setAttribute("aria-pressed", b.dataset.a === S.action));
+  card();
+  const my = ++seq;
+  $("hero").classList.add("loading"); $("err").style.display = "none";
+  $("busy").textContent = S.seed != null || S.text ? "Kimodo is generating…" : "rendering…";
+  let res;
+  try {
+    const r = await fetch("/api/clip", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pid: S.pid, action: S.action, text: S.text, channels: [...S.channels], seed: S.seed }) });
+    res = await r.json();
+  } catch (e) { res = { error: String(e) }; }
+  if (my !== seq) return;
+  $("hero").classList.remove("loading");
+  if (res.error) { $("err").textContent = res.error; $("err").style.display = "block"; return; }
+  S.res = res;
+  const imgs = {};
+  await Promise.all(res.views.map(v => new Promise(ok => { const im = new Image(); im.onload = ok; im.onerror = ok; im.src = `/sprite/${res.key}/${v.key}.jpg`; imgs[v.key] = im; })));
+  if (my !== seq) return;
+  S.imgs = imgs; S.frame = 0;
+  const off = Object.keys(CH).filter(c => !S.channels.has(c));
+  $("prompt").innerHTML = `<b>prompt</b> ${res.prompt}<br><b>motion</b> ${res.source}${off.length ? `<br><b>off</b> ${off.join(", ")} (shared neutral value)` : ""}<br><b>time</b> ${res.timing.motion}s motion · ${res.timing.render}s render + disguise + attack`;
+  $("srcline").textContent = res.action ? `${res.action}${S.state.actions.find(a => a.key === res.action)?.kth ? " · KTH" : ""}` : "typed prompt";
+  views();
+}
+
+function meter(cls, icon, v, chance, tipTxt) {
+  const ch = chance != null ? `<span class="ch" style="left:${chance * 100}%"></span>` : "";
+  return `<div class="meter ${cls}" data-tip="${tipTxt}">${icon}<div class="bar"><i style="width:${(v ?? 0) * 100}%"></i>${ch}</div><span class="v">${pct(v)}%</span></div>`;
+}
+const eyeoff = `<svg class="i s" viewBox="0 0 24 24"><path d="M3.5 3.5l17 17M10.4 5.7A9 9 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-2.9 3.7M6.6 6.9A16 16 0 0 0 2.5 12S6 18.5 12 18.5a8.6 8.6 0 0 0 4.8-1.4M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>`;
+const eye = `<svg class="i s" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>`;
+
+function views() {
+  const r = S.res;
+  $("views").innerHTML = r.views.map(v => {
+    const top = v.who && v.who[0];
+    const named = top ? (top.pid === r.pid
+      ? `${svg("check", "i tick ok")}<span>named <b>${top.name}</b> (${pct(top.p)}%)</span>`
+      : `${svg("x", "i tick bad")}<span>guessed ${top.name} · true person ranked ${v.who_rank}/16</span>`) : `<span>attacker not trained yet</span>`;
+    const what = v.what ? v.what[0] : null;
+    return `<button class="vw" data-v="${v.key}" aria-current="${v.key === S.view}"><canvas width="160" height="120"></canvas><div>
+      <div class="t">${v.label}</div><div class="fam">${v.family}</div>
+      ${v.who ? meter("hide", eyeoff, v.who_true, r.chance.who, "Attacker's probability for the true person; tick = chance (1/16). Lower is more private.") : ""}
+      ${v.what ? meter("keep", eye, v.what_true, r.chance.what, `Action model's probability for the true action (top guess: ${what.key}). Higher keeps more use.`) : ""}
+      <div class="guess">${named}</div>${v.attacker ? `<div class="att">${v.attacker} · ${v.t_gen}s Kimodo</div>` : ""}</div></button>`;
+  }).join("") + (r.views.some(v => v.key === "resynth") ? "" : `<div class="vw ph" id="rsrow"><div class="ph-box">${svg("run")}</div><div>
+      <div class="t">Kimodo re-synthesis</div><div class="fam">keep the walking path, regenerate everything else on a neutral body</div>
+      <button class="b" id="rsbtn" style="margin-top:8px;min-height:32px;padding:4px 12px;font-size:.82rem" ${S.state.kimodo ? "" : "disabled"}
+        data-tip="${S.state.kimodo ? "Runs Kimodo with this clip's ground-plane path as the only constraint, prompted with the true action" : "Needs Kimodo: start the server with --kimodo"}">Re-synthesise</button></div></div>`);
+  const rb = $("rsbtn");
+  if (rb) rb.onclick = async e => {
+    e.stopPropagation(); const key = S.res.key; $("rsrow").classList.add("busy"); rb.disabled = true; rb.textContent = "Kimodo is generating…";
+    const v = await (await fetch("/api/resynth", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key }) })).json();
+    if (S.res.key !== key) return;
+    if (v.error) { $("err").textContent = v.error; $("err").style.display = "block"; rb.disabled = false; rb.textContent = "Re-synthesise"; return; }
+    await new Promise(ok => { const im = new Image(); im.onload = ok; im.onerror = ok; im.src = `/sprite/${key}/resynth.jpg`; S.imgs.resynth = im; });
+    S.res.views.push(v); views();
+  };
+  $("views").onclick = e => { const b = e.target.closest(".vw"); if (!b) return; S.view = b.dataset.v; document.querySelectorAll(".vw").forEach(x => x.setAttribute("aria-current", x.dataset.v === S.view)); $("herolabel").textContent = r.views.find(x => x.key === S.view).label; };
+  $("herolabel").textContent = r.views.find(x => x.key === S.view)?.label || "";
+}
+
+let last = 0;
+function tick(t) {
+  requestAnimationFrame(tick);
+  if (!S.res || !S.imgs.raw) return;
+  if (S.playing && t - last > 1000 / S.res.fps) { S.frame = (S.frame + 1) % S.res.frames; last = t; }
+  const c = S.frame % 10, r = Math.floor(S.frame / 10);
+  const draw = (cv, key) => { const im = S.imgs[key]; if (!im || !im.naturalWidth) return; const g = cv.getContext("2d"); g.imageSmoothingEnabled = false; g.drawImage(im, c * 160, r * 120, 160, 120, 0, 0, cv.width, cv.height); };
+  draw($("heroc"), S.view);
+  document.querySelectorAll(".vw").forEach(b => draw(b.querySelector("canvas"), b.dataset.v));
+  $("herotime").textContent = `${(S.frame / S.res.fps).toFixed(1)}s`;
+}
+
+function evidence() {
+  const R = S.state.results.attack_results;
+  const el = $("evidence");
+  if (!R) { el.innerHTML = `<h3>Evidence</h3><p>No attacker results on this machine yet.</p>`; return; }
+  const variants = ["full", "body", "style", "habit", "look", "none", "rs_root", "rs_hands"];
+  const vlab = { full: "all cues", body: "body only", style: "style only", habit: "habit only", look: "look only", none: "no cue (control)", rs_root: "re-synth · path", rs_hands: "re-synth · path+hands" };
+  const views = S.state.views.map(v => v.key);
+  const get = (v, view, tgt) => { const ks = Object.keys(R).filter(k => k.startsWith(`${v}/${view}/${tgt}/`)); if (!ks.length) return null; return ks.reduce((s, k) => s + R[k].acc, 0) / ks.length; };
+  const cell = (acc, chance) => {
+    if (acc == null) return `<td style="color:var(--ink-3)">·</td>`;
+    const lift = Math.max(0, Math.min(1, (acc - chance) / (1 - chance)));
+    return `<td style="background:color-mix(in oklch, var(--hide) ${Math.round(lift * 85)}%, var(--sunk));color:${lift > .45 ? "#fff" : "var(--ink)"}" class="num">${pct(acc)}</td>`;
+  };
+  const rows = views.map(view => `<tr><th>${S.state.views.find(v => v.key === view).label}</th>${variants.map(v => cell(get(v, view, "identity"), 1 / 16)).join("")}<td class="keep num">${pct(get("full", view, "action"))}</td></tr>`).join("");
+  const SC = S.state.results.screens || {};
+  const scr = (d, c) => d && d[c] && d[c].privacy != null ? d[c] : null;
+  const harnessRows = ["pose", "pose_canon", "pose_canon_fixed", "pose_canon_fixedy", "motion_down32", "personbox_black", "down64", "blur8"];
+  const hcols = [["full", "synthetic · strong"], ["subtle_full", "synthetic · subtle"], ["subtlereal_full", "subtle + camera realism"], ["subtlezoom_full", "+ zoom ±25%"], ["kth", "real KTH"]].filter(([k]) => SC[k]);
+  const hcell = x => x ? `<td class="num" style="background:color-mix(in oklch, var(--hide) ${Math.round(x.privacy * 70)}%, var(--sunk));color:${x.privacy > .6 ? "#fff" : "var(--ink)"}">${Math.round(x.privacy * 100)}<span style="font-weight:500;opacity:.75;font-size:.72rem"> · ${Math.round(x.utility * 100)}</span></td>` : `<td style="color:var(--ink-3)">·</td>`;
+  const harness = hcols.length ? `<h3 style="margin-top:36px">Reference attackers (privharness screen) next to real KTH</h3>
+    <p>Privacy 0–100 (higher hides more) · utility kept, from the harness's retrained attackers, worst case. The subtle roster matches real KTH on stick-figure disguises; re-anchoring the canonical stick figure (fixed pelvis) is the change this lab suggested for real footage.</p>
+    <table class="hm"><tr><th></th>${hcols.map(([, l]) => `<th>${l}</th>`).join("")}</tr>
+    ${harnessRows.map(c => `<tr><th>${c}</th>${hcols.map(([k]) => hcell(scr(SC[k], c))).join("")}</tr>`).join("")}</table>` : "";
+  const findings = `<div class="note" style="margin:0 0 22px;background:var(--hide-soft);color:var(--ink)"><b>What the lab found.</b>
+    <ol style="margin:6px 0 0;padding-left:20px">
+      <li>A canonical stick figure anchored at the observed pelvis (as the harness's pose_canon is) keeps body identity on synthetic people: 39% vs 5% when it is re-anchored and filmed by its own camera. <b>On real KTH it does not help</b>: a full evaluation of the re-anchored figure leaves identity where it was (34% vs 30% for the worst attacker, intervals overlapping). Whatever carries identity through KTH's stick figures, it is not where the pelvis sits.</li>
+      <li>Manner of moving (Kimodo style) survives every skeleton disguise: 42% on stick figures when only style differs.</li>
+      <li>Re-synthesising each clip with Kimodo from its walking path alone, on a neutral body, leaves identity at chance (6%) while action stays at 85–89%, but with the true action given as text, so that utility is an upper bound. Also keeping both hands every half second brings identity back to about 50%: every constraint kept is a channel.</li>
+      <li>Blur and pixelation protect nothing while clothing differs; removing the person works here but not on KTH, where the scene identifies people.</li>
+    </ol></div>`;
+  el.innerHTML = findings + `<h3>Which identity cue survives which disguise</h3>
+    <p>Each cell: top-1 accuracy of a small 3D CNN retrained on the disguised clips of 16 synthetic people (3 takes) and tested on a held-out take. Columns are datasets where people differ in one cue only. Chance is 6%; the control column should sit there. The two re-synth columns start from all-cue footage and let Kimodo regenerate the motion on a neutral body from the walking path (and hand positions) alone: what identity survives that? The last column is action accuracy (6 KTH actions, chance 17%) on the all-cues data.</p>
+    <table class="hm"><tr><th></th>${variants.map(v => `<th>${vlab[v]}</th>`).join("")}<th style="color:var(--keep)">action</th></tr>${rows}</table>
+    <div class="legend"><span>violet = identity found above chance</span><span>· = not run yet</span></div>
+    ${harness}
+    <div class="note"><b>What this does not prove.</b> One attacker family, one seed, 96 test clips: these are optimistic privacy numbers. The privharness reports (several attacker families, worst case, bootstrap intervals) are the reference. Synthetic people differ along the cues we built in and nothing else, so real people may leak through cues missing here (faces, clothing texture, context).</div>`;
+}
+boot();
+</script>
+</body>
+</html>

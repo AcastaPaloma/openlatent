@@ -1,0 +1,83 @@
+[11:28:17] profiling kimodo_subtlenarrow_full: 384 of 384 items
+[11:29:06]   features 64/384 (42s)
+[11:34:00]   action: chance 16.7, raw 88.5, cues [('person', 1.03), ('body', 0.86), ('posture', 0.81), ('motion', 0.81)]
+[11:34:42]   identity: chance 6.2, raw 99.0, cues [('person', 1.0), ('lowres', 0.76), ('colour', 0.55), ('body', 0.17)]
+[11:34:58]   screened raw: {"minutes": 0.27}
+[11:35:15]   screened black: {"minutes": 0.287, "utility": 0.0, "privacy": 1.0, "pus": 0.0}
+[11:35:34]   screened gray: {"minutes": 0.31, "utility": 1.031, "privacy": 0.148, "pus": 25.743}
+[11:35:53]   screened blur4: {"minutes": 0.316, "utility": 0.953, "privacy": 0.114, "pus": 20.306}
+[11:36:11]   screened blur8: {"minutes": 0.311, "utility": 0.687, "privacy": 0.114, "pus": 19.504}
+[11:36:29]   screened blur16: {"minutes": 0.301, "utility": 0.422, "privacy": 0.318, "pus": 36.276}
+[11:36:46]   screened down4: {"minutes": 0.279, "utility": 0.875, "privacy": 0.091, "pus": 16.471}
+[11:37:05]   screened down8: {"minutes": 0.31, "utility": 0.812, "privacy": 0.159, "pus": 26.608}
+[11:37:22]   screened down16: {"minutes": 0.289, "utility": 0.797, "privacy": 0.216, "pus": 33.976}
+[11:37:40]   screened down32: {"minutes": 0.302, "utility": 0.625, "privacy": 0.307, "pus": 41.159}
+[11:37:56]   screened down64: {"minutes": 0.27, "utility": 0.312, "privacy": 0.966, "pus": 47.222}
+[11:38:26]   screened personbox_black: {"minutes": 0.493, "utility": 0.687, "privacy": 0.92, "pus": 78.71}
+[11:39:20]   screened personbox_blur16: {"minutes": 0.907, "utility": 0.656, "privacy": 0.602, "pus": 62.81}
+[11:39:38]   screened motion_down8: {"minutes": 0.294, "utility": 0.828, "privacy": 0.739, "pus": 78.083}
+[11:39:55]   screened motion_down16: {"minutes": 0.286, "utility": 0.953, "privacy": 0.807, "pus": 87.389}
+[11:40:13]   screened motion_down32: {"minutes": 0.303, "utility": 0.875, "privacy": 0.807, "pus": 83.953}
+[11:40:31]   screened motion_down64: {"minutes": 0.292, "utility": 0.594, "privacy": 0.943, "pus": 72.874}
+[11:43:51]   screened pose: {"minutes": 3.34, "utility": 0.922, "privacy": 0.864, "pus": 89.181}
+[11:45:25]   screened pose_canon: {"minutes": 1.565, "utility": 0.797, "privacy": 0.841, "pus": 81.83}
+[11:46:46]   screened pose_canon_down4: {"minutes": 1.342, "utility": 0.672, "privacy": 0.898, "pus": 76.855}
+[11:48:01]   screened pose_canon_down8: {"minutes": 1.25, "utility": 0.734, "privacy": 0.841, "pus": 78.404}
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/privharness/__main__.py", line 165, in <module>
+    main()
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/privharness/__main__.py", line 155, in main
+    search(args.root, args.parallel, args.budget, not args.no_robustness, args.until)
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/privharness/__main__.py", line 76, in search
+    screened = screen.screen(root, p, log=log)
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/privharness/screen.py", line 100, in screen
+    feats = obfuscated_features(spec, root, items, plan["candidates"][n]["config"], log=log)
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/privharness/screen.py", line 48, in obfuscated_features
+    B.append(vid(list(out)))
+  File "/usr/lib/python3/dist-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/privharness/views.py", line 125, in __call__
+    out.append(self.net(x).float().cpu())
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torchvision/models/video/resnet.py", line 253, in forward
+    x = self.layer1(x)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/container.py", line 240, in forward
+    input = module(input)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torchvision/models/video/resnet.py", line 112, in forward
+    out = self.conv1(x)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/container.py", line 240, in forward
+    input = module(input)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/container.py", line 240, in forward
+    input = module(input)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/batchnorm.py", line 193, in forward
+    return F.batch_norm(
+  File "/usr/lib/python3/dist-packages/torch/nn/functional.py", line 2822, in batch_norm
+    return torch.batch_norm(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 676.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 108.69 MiB is free. Process 71257 has 1.07 GiB memory in use. Process 86791 has 10.70 GiB memory in use. Process 98240 has 9.58 GiB memory in use. Including non-PyTorch memory, this process has 3.33 GiB memory in use. Process 104153 has 7.01 GiB memory in use. Process 104589 has 7.66 GiB memory in use. Of the allocated memory 1.93 GiB is allocated by PyTorch, and 905.39 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

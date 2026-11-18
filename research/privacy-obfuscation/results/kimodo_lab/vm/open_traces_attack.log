@@ -1,0 +1,598 @@
+[17:31:38] raw/identity_within/s0: 0.975 [0.965, 0.984] chance 0.042 (13s)
+[17:32:08] raw/identity_cross_prompt/s0: 0.946 [0.928, 0.962] chance 0.042 (30s)
+[17:32:43] raw/prompt_within/s0: 0.868 [0.846, 0.889] chance 0.025 (35s)
+[1mLlamaBiModel LOAD REPORT[0m from: /home/ubuntu/klab/te/meta-llama/Meta-Llama-3-8B-Instruct
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+[1mLlamaBiModel LOAD REPORT[0m from: /home/ubuntu/klab/te/McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp
+Key                                                                     | Status     | 
+------------------------------------------------------------------------+------------+-
+base_model.model.layers.{0...31}.mlp.up_proj.lora_A.default.weight      | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.k_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.up_proj.lora_B.default.weight      | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.down_proj.lora_A.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.gate_proj.lora_A.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.q_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.down_proj.lora_B.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.q_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.o_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.v_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.o_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.gate_proj.lora_B.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.v_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.k_proj.lora_A.default.weight | UNEXPECTED | 
+layers.{0...31}.self_attn.k_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.k_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.q_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.down_proj.lora_B.default.weight                     | MISSING    | 
+layers.{0...31}.self_attn.q_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.up_proj.lora_B.default.weight                       | MISSING    | 
+layers.{0...31}.self_attn.v_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.o_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.gate_proj.lora_A.default.weight                     | MISSING    | 
+layers.{0...31}.mlp.up_proj.lora_A.default.weight                       | MISSING    | 
+layers.{0...31}.mlp.gate_proj.lora_B.default.weight                     | MISSING    | 
+layers.{0...31}.mlp.down_proj.lora_A.default.weight                     | MISSING    | 
+layers.{0...31}.self_attn.o_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.v_proj.lora_A.default.weight                  | MISSING    | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING[3m	:those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.[0m
+/home/ubuntu/klab/venv/lib/python3.10/site-packages/peft/tuners/tuners_utils.py:331: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/kimodo_lab/traces.py", line 253, in <module>
+    main()
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/kimodo_lab/traces.py", line 249, in main
+    attack(a.a, tuple(int(s) for s in a.seeds.split(",")))
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/kimodo_lab/traces.py", line 231, in attack
+    r = tmr_retrieval(index, data, name, f, out, dev)
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/kimodo_lab/traces.py", line 169, in tmr_retrieval
+    tmr = load_model("TMR-SOMA-RP-v1", device=dev, default_family="TMR", text_encoder=text)
+  File "/home/ubuntu/klab/kimodo/kimodo/model/load_model.py", line 209, in load_model
+    model.text_encoder = text_encoder
+  File "/home/ubuntu/klab/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1993, in __setattr__
+    raise TypeError(
+TypeError: cannot assign 'kimodo_lab.generate.CachedText' as child module 'text_encoder' (torch.nn.Module or None expected)
+[1mLlamaBiModel LOAD REPORT[0m from: /home/ubuntu/klab/te/meta-llama/Meta-Llama-3-8B-Instruct
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+[1mLlamaBiModel LOAD REPORT[0m from: /home/ubuntu/klab/te/McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp
+Key                                                                     | Status     | 
+------------------------------------------------------------------------+------------+-
+base_model.model.layers.{0...31}.mlp.down_proj.lora_B.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.k_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.v_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.o_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.k_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.up_proj.lora_B.default.weight      | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.v_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.q_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.gate_proj.lora_A.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.up_proj.lora_A.default.weight      | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.gate_proj.lora_B.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.down_proj.lora_A.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.q_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.o_proj.lora_B.default.weight | UNEXPECTED | 
+layers.{0...31}.mlp.gate_proj.lora_A.default.weight                     | MISSING    | 
+layers.{0...31}.self_attn.v_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.gate_proj.lora_B.default.weight                     | MISSING    | 
+layers.{0...31}.self_attn.k_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.k_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.down_proj.lora_B.default.weight                     | MISSING    | 
+layers.{0...31}.mlp.up_proj.lora_A.default.weight                       | MISSING    | 
+layers.{0...31}.self_attn.q_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.v_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.o_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.q_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.o_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.up_proj.lora_B.default.weight                       | MISSING    | 
+layers.{0...31}.mlp.down_proj.lora_A.default.weight                     | MISSING    | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING[3m	:those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.[0m
+/home/ubuntu/klab/venv/lib/python3.10/site-packages/peft/tuners/tuners_utils.py:331: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
+  warnings.warn(
+Traceback (most recent call last):
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/kimodo_lab/traces.py", line 246, in attack
+    r = tmr_retrieval(index, data, name, f, out, dev)
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/kimodo_lab/traces.py", line 186, in tmr_retrieval
+    temb = tmr.encode_raw_text(texts, unit_vector=True)
+  File "/home/ubuntu/klab/kimodo/kimodo/model/tmr.py", line 376, in encode_raw_text
+    latent_vectors = self._encode(
+  File "/home/ubuntu/klab/kimodo/kimodo/model/tmr.py", line 282, in _encode
+    encoded = encoder(inputs)
+  File "/home/ubuntu/klab/kimodo/kimodo/model/tmr.py", line 229, in full_text_encoder
+    text_feat, text_length = self.raw_text_encoder(texts)
+TypeError: 'NoneType' object is not callable
+[17:36:17] raw/tmr: {'error': "TypeError: 'NoneType' object is not callable"}
+[17:36:42] canon/identity_within/s0: 0.164 [0.138, 0.185] chance 0.042 (25s)
+[17:37:17] canon/identity_cross_prompt/s0: 0.101 [0.079, 0.125] chance 0.042 (35s)
+[17:37:52] canon/prompt_within/s0: 0.871 [0.849, 0.891] chance 0.025 (35s)
+[1mLlamaBiModel LOAD REPORT[0m from: /home/ubuntu/klab/te/meta-llama/Meta-Llama-3-8B-Instruct
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+[1mLlamaBiModel LOAD REPORT[0m from: /home/ubuntu/klab/te/McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp
+Key                                                                     | Status     | 
+------------------------------------------------------------------------+------------+-
+base_model.model.layers.{0...31}.mlp.down_proj.lora_B.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.k_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.v_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.o_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.k_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.up_proj.lora_B.default.weight      | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.v_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.q_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.gate_proj.lora_A.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.up_proj.lora_A.default.weight      | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.gate_proj.lora_B.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.down_proj.lora_A.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.q_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.o_proj.lora_B.default.weight | UNEXPECTED | 
+layers.{0...31}.mlp.gate_proj.lora_A.default.weight                     | MISSING    | 
+layers.{0...31}.self_attn.v_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.gate_proj.lora_B.default.weight                     | MISSING    | 
+layers.{0...31}.self_attn.k_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.k_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.down_proj.lora_B.default.weight                     | MISSING    | 
+layers.{0...31}.mlp.up_proj.lora_A.default.weight                       | MISSING    | 
+layers.{0...31}.self_attn.q_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.v_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.o_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.q_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.o_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.up_proj.lora_B.default.weight                       | MISSING    | 
+layers.{0...31}.mlp.down_proj.lora_A.default.weight                     | MISSING    | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING[3m	:those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.[0m
+Traceback (most recent call last):
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/kimodo_lab/traces.py", line 246, in attack
+    ap.add_argument("b", nargs="?")
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/kimodo_lab/traces.py", line 186, in tmr_retrieval
+    memb = tmr.encode_motion(j, unit_vector=True)
+  File "/home/ubuntu/klab/kimodo/kimodo/model/tmr.py", line 376, in encode_raw_text
+    latent_vectors = self._encode(
+  File "/home/ubuntu/klab/kimodo/kimodo/model/tmr.py", line 282, in _encode
+    encoded = encoder(inputs)
+  File "/home/ubuntu/klab/kimodo/kimodo/model/tmr.py", line 229, in full_text_encoder
+    text_feat, text_length = self.raw_text_encoder(texts)
+TypeError: 'NoneType' object is not callable
+[17:39:18] canon/tmr: {'error': "TypeError: 'NoneType' object is not callable"}
+[17:39:52] smooth/identity_within/s0: 0.971 [0.959, 0.981] chance 0.042 (32s)
+[17:40:16] smooth/identity_cross_prompt/s0: 0.886 [0.861, 0.909] chance 0.042 (24s)
+[17:40:54] smooth/prompt_within/s0: 0.859 [0.838, 0.881] chance 0.025 (38s)
+[1mLlamaBiModel LOAD REPORT[0m from: /home/ubuntu/klab/te/meta-llama/Meta-Llama-3-8B-Instruct
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+[1mLlamaBiModel LOAD REPORT[0m from: /home/ubuntu/klab/te/McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp
+Key                                                                     | Status     | 
+------------------------------------------------------------------------+------------+-
+base_model.model.layers.{0...31}.mlp.down_proj.lora_B.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.k_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.v_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.o_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.k_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.up_proj.lora_B.default.weight      | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.v_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.q_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.gate_proj.lora_A.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.up_proj.lora_A.default.weight      | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.gate_proj.lora_B.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.down_proj.lora_A.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.q_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.o_proj.lora_B.default.weight | UNEXPECTED | 
+layers.{0...31}.mlp.gate_proj.lora_A.default.weight                     | MISSING    | 
+layers.{0...31}.self_attn.v_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.gate_proj.lora_B.default.weight                     | MISSING    | 
+layers.{0...31}.self_attn.k_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.k_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.down_proj.lora_B.default.weight                     | MISSING    | 
+layers.{0...31}.mlp.up_proj.lora_A.default.weight                       | MISSING    | 
+layers.{0...31}.self_attn.q_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.v_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.o_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.q_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.o_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.up_proj.lora_B.default.weight                       | MISSING    | 
+layers.{0...31}.mlp.down_proj.lora_A.default.weight                     | MISSING    | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING[3m	:those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.[0m
+Traceback (most recent call last):
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/kimodo_lab/traces.py", line 246, in attack
+    ap.add_argument("b", nargs="?")
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/kimodo_lab/traces.py", line 186, in tmr_retrieval
+    memb = tmr.encode_motion(j, unit_vector=True)
+  File "/home/ubuntu/klab/kimodo/kimodo/model/tmr.py", line 376, in encode_raw_text
+    latent_vectors = self._encode(
+  File "/home/ubuntu/klab/kimodo/kimodo/model/tmr.py", line 282, in _encode
+    encoded = encoder(inputs)
+  File "/home/ubuntu/klab/kimodo/kimodo/model/tmr.py", line 229, in full_text_encoder
+    text_feat, text_length = self.raw_text_encoder(texts)
+TypeError: 'NoneType' object is not callable
+[17:42:23] smooth/tmr: {'error': "TypeError: 'NoneType' object is not callable"}
+[17:42:52] noise3cm/identity_within/s0: 0.926 [0.909, 0.944] chance 0.042 (27s)
+[17:43:35] noise3cm/identity_cross_prompt/s0: 0.849 [0.819, 0.878] chance 0.042 (43s)
+[17:43:53] noise3cm/prompt_within/s0: 0.865 [0.843, 0.886] chance 0.025 (19s)
+[1mLlamaBiModel LOAD REPORT[0m from: /home/ubuntu/klab/te/meta-llama/Meta-Llama-3-8B-Instruct
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+[1mLlamaBiModel LOAD REPORT[0m from: /home/ubuntu/klab/te/McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp
+Key                                                                     | Status     | 
+------------------------------------------------------------------------+------------+-
+base_model.model.layers.{0...31}.mlp.down_proj.lora_B.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.k_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.v_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.o_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.k_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.up_proj.lora_B.default.weight      | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.v_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.q_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.gate_proj.lora_A.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.up_proj.lora_A.default.weight      | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.gate_proj.lora_B.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.down_proj.lora_A.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.q_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.o_proj.lora_B.default.weight | UNEXPECTED | 
+layers.{0...31}.mlp.gate_proj.lora_A.default.weight                     | MISSING    | 
+layers.{0...31}.self_attn.v_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.gate_proj.lora_B.default.weight                     | MISSING    | 
+layers.{0...31}.self_attn.k_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.k_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.down_proj.lora_B.default.weight                     | MISSING    | 
+layers.{0...31}.mlp.up_proj.lora_A.default.weight                       | MISSING    | 
+layers.{0...31}.self_attn.q_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.v_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.o_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.q_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.o_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.up_proj.lora_B.default.weight                       | MISSING    | 
+layers.{0...31}.mlp.down_proj.lora_A.default.weight                     | MISSING    | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING[3m	:those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.[0m
+Traceback (most recent call last):
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/kimodo_lab/traces.py", line 246, in attack
+    ap.add_argument("b", nargs="?")
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/kimodo_lab/traces.py", line 186, in tmr_retrieval
+    memb = tmr.encode_motion(j, unit_vector=True)
+  File "/home/ubuntu/klab/kimodo/kimodo/model/tmr.py", line 376, in encode_raw_text
+    latent_vectors = self._encode(
+  File "/home/ubuntu/klab/kimodo/kimodo/model/tmr.py", line 282, in _encode
+    encoded = encoder(inputs)
+  File "/home/ubuntu/klab/kimodo/kimodo/model/tmr.py", line 229, in full_text_encoder
+    text_feat, text_length = self.raw_text_encoder(texts)
+TypeError: 'NoneType' object is not callable
+[17:45:07] noise3cm/tmr: {'error': "TypeError: 'NoneType' object is not callable"}
+[17:45:15] ends/identity_within/s0: 0.619 [0.587, 0.649] chance 0.042 (8s)
+[17:45:21] ends/identity_cross_prompt/s0: 0.454 [0.412, 0.490] chance 0.042 (7s)
+[17:45:26] ends/prompt_within/s0: 0.868 [0.845, 0.888] chance 0.025 (5s)
+[1mLlamaBiModel LOAD REPORT[0m from: /home/ubuntu/klab/te/meta-llama/Meta-Llama-3-8B-Instruct
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+[1mLlamaBiModel LOAD REPORT[0m from: /home/ubuntu/klab/te/McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp
+Key                                                                     | Status     | 
+------------------------------------------------------------------------+------------+-
+base_model.model.layers.{0...31}.mlp.down_proj.lora_B.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.k_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.v_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.o_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.k_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.up_proj.lora_B.default.weight      | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.v_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.q_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.gate_proj.lora_A.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.up_proj.lora_A.default.weight      | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.gate_proj.lora_B.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.down_proj.lora_A.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.q_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.o_proj.lora_B.default.weight | UNEXPECTED | 
+layers.{0...31}.mlp.gate_proj.lora_A.default.weight                     | MISSING    | 
+layers.{0...31}.self_attn.v_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.gate_proj.lora_B.default.weight                     | MISSING    | 
+layers.{0...31}.self_attn.k_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.k_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.down_proj.lora_B.default.weight                     | MISSING    | 
+layers.{0...31}.mlp.up_proj.lora_A.default.weight                       | MISSING    | 
+layers.{0...31}.self_attn.q_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.v_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.o_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.q_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.o_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.up_proj.lora_B.default.weight                       | MISSING    | 
+layers.{0...31}.mlp.down_proj.lora_A.default.weight                     | MISSING    | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING[3m	:those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.[0m
+Traceback (most recent call last):
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/kimodo_lab/traces.py", line 246, in attack
+    ap.add_argument("b", nargs="?")
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/kimodo_lab/traces.py", line 186, in tmr_retrieval
+    memb = tmr.encode_motion(j, unit_vector=True)
+  File "/home/ubuntu/klab/kimodo/kimodo/model/tmr.py", line 376, in encode_raw_text
+    latent_vectors = self._encode(
+  File "/home/ubuntu/klab/kimodo/kimodo/model/tmr.py", line 282, in _encode
+    encoded = encoder(inputs)
+  File "/home/ubuntu/klab/kimodo/kimodo/model/tmr.py", line 229, in full_text_encoder
+    text_feat, text_length = self.raw_text_encoder(texts)
+TypeError: 'NoneType' object is not callable
+[17:46:16] ends/tmr: {'error': "TypeError: 'NoneType' object is not callable"}
+[17:46:28] path/identity_within/s0: 0.058 [0.043, 0.074] chance 0.042 (12s)
+[17:46:43] path/identity_cross_prompt/s0: 0.067 [0.050, 0.087] chance 0.042 (15s)
+[17:46:53] path/prompt_within/s0: 0.591 [0.559, 0.620] chance 0.025 (10s)
+[1mLlamaBiModel LOAD REPORT[0m from: /home/ubuntu/klab/te/meta-llama/Meta-Llama-3-8B-Instruct
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+[1mLlamaBiModel LOAD REPORT[0m from: /home/ubuntu/klab/te/McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp
+Key                                                                     | Status     | 
+------------------------------------------------------------------------+------------+-
+base_model.model.layers.{0...31}.mlp.down_proj.lora_B.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.k_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.v_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.o_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.k_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.up_proj.lora_B.default.weight      | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.v_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.q_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.gate_proj.lora_A.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.up_proj.lora_A.default.weight      | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.gate_proj.lora_B.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.down_proj.lora_A.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.q_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.o_proj.lora_B.default.weight | UNEXPECTED | 
+layers.{0...31}.mlp.gate_proj.lora_A.default.weight                     | MISSING    | 
+layers.{0...31}.self_attn.v_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.gate_proj.lora_B.default.weight                     | MISSING    | 
+layers.{0...31}.self_attn.k_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.k_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.down_proj.lora_B.default.weight                     | MISSING    | 
+layers.{0...31}.mlp.up_proj.lora_A.default.weight                       | MISSING    | 
+layers.{0...31}.self_attn.q_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.v_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.o_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.q_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.o_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.up_proj.lora_B.default.weight                       | MISSING    | 
+layers.{0...31}.mlp.down_proj.lora_A.default.weight                     | MISSING    | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING[3m	:those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.[0m
+Traceback (most recent call last):
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/kimodo_lab/traces.py", line 246, in attack
+    ap.add_argument("b", nargs="?")
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/kimodo_lab/traces.py", line 186, in tmr_retrieval
+    memb = tmr.encode_motion(j, unit_vector=True)
+  File "/home/ubuntu/klab/kimodo/kimodo/model/tmr.py", line 376, in encode_raw_text
+    latent_vectors = self._encode(
+  File "/home/ubuntu/klab/kimodo/kimodo/model/tmr.py", line 282, in _encode
+    encoded = encoder(inputs)
+  File "/home/ubuntu/klab/kimodo/kimodo/model/tmr.py", line 229, in full_text_encoder
+    text_feat, text_length = self.raw_text_encoder(texts)
+TypeError: 'NoneType' object is not callable
+[17:47:46] path/tmr: {'error': "TypeError: 'NoneType' object is not callable"}
+[17:47:57] canon_smooth_ends/identity_within/s0: 0.145 [0.123, 0.166] chance 0.042 (10s)
+[17:48:11] canon_smooth_ends/identity_cross_prompt/s0: 0.085 [0.064, 0.106] chance 0.042 (14s)
+[17:48:21] canon_smooth_ends/prompt_within/s0: 0.858 [0.835, 0.880] chance 0.025 (11s)
+[1mLlamaBiModel LOAD REPORT[0m from: /home/ubuntu/klab/te/meta-llama/Meta-Llama-3-8B-Instruct
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+[1mLlamaBiModel LOAD REPORT[0m from: /home/ubuntu/klab/te/McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp
+Key                                                                     | Status     | 
+------------------------------------------------------------------------+------------+-
+base_model.model.layers.{0...31}.mlp.down_proj.lora_B.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.k_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.v_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.o_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.k_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.up_proj.lora_B.default.weight      | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.v_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.q_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.gate_proj.lora_A.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.up_proj.lora_A.default.weight      | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.gate_proj.lora_B.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.down_proj.lora_A.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.q_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.o_proj.lora_B.default.weight | UNEXPECTED | 
+layers.{0...31}.mlp.gate_proj.lora_A.default.weight                     | MISSING    | 
+layers.{0...31}.self_attn.v_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.gate_proj.lora_B.default.weight                     | MISSING    | 
+layers.{0...31}.self_attn.k_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.k_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.down_proj.lora_B.default.weight                     | MISSING    | 
+layers.{0...31}.mlp.up_proj.lora_A.default.weight                       | MISSING    | 
+layers.{0...31}.self_attn.q_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.v_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.o_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.q_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.o_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.up_proj.lora_B.default.weight                       | MISSING    | 
+layers.{0...31}.mlp.down_proj.lora_A.default.weight                     | MISSING    | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING[3m	:those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.[0m
+Traceback (most recent call last):
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/kimodo_lab/traces.py", line 246, in attack
+    ap.add_argument("b", nargs="?")
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/kimodo_lab/traces.py", line 186, in tmr_retrieval
+    memb = tmr.encode_motion(j, unit_vector=True)
+  File "/home/ubuntu/klab/kimodo/kimodo/model/tmr.py", line 376, in encode_raw_text
+    latent_vectors = self._encode(
+  File "/home/ubuntu/klab/kimodo/kimodo/model/tmr.py", line 282, in _encode
+    encoded = encoder(inputs)
+  File "/home/ubuntu/klab/kimodo/kimodo/model/tmr.py", line 229, in full_text_encoder
+    text_feat, text_length = self.raw_text_encoder(texts)
+TypeError: 'NoneType' object is not callable
+[17:49:13] canon_smooth_ends/tmr: {'error': "TypeError: 'NoneType' object is not callable"}
+[1mLlamaBiModel LOAD REPORT[0m from: /home/ubuntu/klab/te/meta-llama/Meta-Llama-3-8B-Instruct
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+[1mLlamaBiModel LOAD REPORT[0m from: /home/ubuntu/klab/te/McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp
+Key                                                                     | Status     | 
+------------------------------------------------------------------------+------------+-
+base_model.model.layers.{0...31}.self_attn.k_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.up_proj.lora_B.default.weight      | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.down_proj.lora_A.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.up_proj.lora_A.default.weight      | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.v_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.q_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.o_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.q_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.gate_proj.lora_B.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.o_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.gate_proj.lora_A.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.k_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.down_proj.lora_B.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.v_proj.lora_B.default.weight | UNEXPECTED | 
+layers.{0...31}.mlp.up_proj.lora_A.default.weight                       | MISSING    | 
+layers.{0...31}.mlp.gate_proj.lora_B.default.weight                     | MISSING    | 
+layers.{0...31}.self_attn.v_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.up_proj.lora_B.default.weight                       | MISSING    | 
+layers.{0...31}.self_attn.k_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.down_proj.lora_A.default.weight                     | MISSING    | 
+layers.{0...31}.self_attn.o_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.gate_proj.lora_A.default.weight                     | MISSING    | 
+layers.{0...31}.self_attn.v_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.q_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.q_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.k_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.o_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.down_proj.lora_B.default.weight                     | MISSING    | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING[3m	:those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.[0m
+/home/ubuntu/klab/venv/lib/python3.10/site-packages/peft/tuners/tuners_utils.py:331: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
+  warnings.warn(
+/home/ubuntu/klab/kimodo/kimodo/model/llm2vec/llm2vec_wrapper.py:94: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  encoded_text = torch.tensor(encoded_text).to(self._device)
+Traceback (most recent call last):
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/kimodo_lab/traces.py", line 231, in attack
+    r = tmr_retrieval(index, data, name, f, out, dev)
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/kimodo_lab/traces.py", line 188, in tmr_retrieval
+    rank = int((sims > sims[index["items"][i]["prompt"]]).sum())
+IndexError: invalid index of a 0-dim tensor. Use `tensor.item()` in Python or `tensor.item<T>()` in C++ to convert a 0-dim tensor to a number
+[17:50:27] raw/tmr: {'error': 'IndexError: invalid index of a 0-dim tensor. Use `tensor.item()` in Python or `tensor.item<T>()` in C++ to convert a 0-dim tensor to a number'}
+Traceback (most recent call last):
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/kimodo_lab/traces.py", line 231, in attack
+    r = tmr_retrieval(index, data, name, f, out, dev)
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/kimodo_lab/traces.py", line 188, in tmr_retrieval
+    rank = int((sims > sims[index["items"][i]["prompt"]]).sum())
+IndexError: invalid index of a 0-dim tensor. Use `tensor.item()` in Python or `tensor.item<T>()` in C++ to convert a 0-dim tensor to a number
+[17:50:27] canon/tmr: {'error': 'IndexError: invalid index of a 0-dim tensor. Use `tensor.item()` in Python or `tensor.item<T>()` in C++ to convert a 0-dim tensor to a number'}
+Traceback (most recent call last):
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/kimodo_lab/traces.py", line 231, in attack
+    r = tmr_retrieval(index, data, name, f, out, dev)
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/kimodo_lab/traces.py", line 188, in tmr_retrieval
+    rank = int((sims > sims[index["items"][i]["prompt"]]).sum())
+IndexError: invalid index of a 0-dim tensor. Use `tensor.item()` in Python or `tensor.item<T>()` in C++ to convert a 0-dim tensor to a number
+[17:50:27] smooth/tmr: {'error': 'IndexError: invalid index of a 0-dim tensor. Use `tensor.item()` in Python or `tensor.item<T>()` in C++ to convert a 0-dim tensor to a number'}
+Traceback (most recent call last):
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/kimodo_lab/traces.py", line 231, in attack
+    r = tmr_retrieval(index, data, name, f, out, dev)
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/kimodo_lab/traces.py", line 188, in tmr_retrieval
+    rank = int((sims > sims[index["items"][i]["prompt"]]).sum())
+IndexError: invalid index of a 0-dim tensor. Use `tensor.item()` in Python or `tensor.item<T>()` in C++ to convert a 0-dim tensor to a number
+[17:50:27] noise3cm/tmr: {'error': 'IndexError: invalid index of a 0-dim tensor. Use `tensor.item()` in Python or `tensor.item<T>()` in C++ to convert a 0-dim tensor to a number'}
+[17:50:27] ends/tmr: None
+[17:50:27] path/tmr: None
+[17:50:27] canon_smooth_ends/tmr: None
+[1mLlamaBiModel LOAD REPORT[0m from: /home/ubuntu/klab/te/meta-llama/Meta-Llama-3-8B-Instruct
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.weight | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+[1mLlamaBiModel LOAD REPORT[0m from: /home/ubuntu/klab/te/McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp
+Key                                                                     | Status     | 
+------------------------------------------------------------------------+------------+-
+base_model.model.layers.{0...31}.mlp.up_proj.lora_B.default.weight      | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.up_proj.lora_A.default.weight      | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.v_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.gate_proj.lora_A.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.down_proj.lora_B.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.v_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.gate_proj.lora_B.default.weight    | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.q_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.k_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.o_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.q_proj.lora_B.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.k_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.self_attn.o_proj.lora_A.default.weight | UNEXPECTED | 
+base_model.model.layers.{0...31}.mlp.down_proj.lora_A.default.weight    | UNEXPECTED | 
+layers.{0...31}.self_attn.v_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.q_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.down_proj.lora_A.default.weight                     | MISSING    | 
+layers.{0...31}.self_attn.v_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.gate_proj.lora_B.default.weight                     | MISSING    | 
+layers.{0...31}.mlp.up_proj.lora_B.default.weight                       | MISSING    | 
+layers.{0...31}.mlp.down_proj.lora_B.default.weight                     | MISSING    | 
+layers.{0...31}.mlp.gate_proj.lora_A.default.weight                     | MISSING    | 
+layers.{0...31}.self_attn.k_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.k_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.q_proj.lora_B.default.weight                  | MISSING    | 
+layers.{0...31}.mlp.up_proj.lora_A.default.weight                       | MISSING    | 
+layers.{0...31}.self_attn.o_proj.lora_A.default.weight                  | MISSING    | 
+layers.{0...31}.self_attn.o_proj.lora_B.default.weight                  | MISSING    | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING[3m	:those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.[0m
+/home/ubuntu/klab/venv/lib/python3.10/site-packages/peft/tuners/tuners_utils.py:331: UserWarning: Already found a `peft_config` attribute in the model. This will lead to having multiple adapters in the model. Make sure to know what you are doing!
+  warnings.warn(
+/home/ubuntu/klab/kimodo/kimodo/model/llm2vec/llm2vec_wrapper.py:94: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  encoded_text = torch.tensor(encoded_text).to(self._device)
+[17:51:49] raw/tmr: {'r1': 0.79375, 'r5': 0.9270833333333334, 'n': 960}
+[17:51:55] canon/tmr: {'r1': 0.825, 'r5': 0.9416666666666667, 'n': 960}
+[17:52:01] smooth/tmr: {'r1': 0.6770833333333334, 'r5': 0.86875, 'n': 960}
+[17:52:08] noise3cm/tmr: {'r1': 0.234375, 'r5': 0.525, 'n': 960}
