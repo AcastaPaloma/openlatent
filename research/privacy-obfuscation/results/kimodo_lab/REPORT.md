@@ -2,6 +2,7 @@
 
 Branch `kimodo-synthetic`. Code in `research/privacy-obfuscation/kimodo_lab/`, journal in
 `kimodo_lab/JOURNAL.md`, tables in `results/kimodo_lab/SUMMARY.md` (regenerate with `python3 kimodo_lab/collect.py`).
+75-second explainer film of the nine experiments: [`kimodo_explainer.mp4`](kimodo_explainer.mp4).
 
 ## What exists now
 

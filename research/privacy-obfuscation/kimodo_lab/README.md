@@ -31,7 +31,8 @@ control: identity must score at chance).
 | results tables | laptop | `collect.py` -> `results/kimodo_lab/SUMMARY.md` |
 | demo | laptop or GPU host | `demo/server.py` |
 
-VM setup: `bash kimodo_lab/vm_setup.sh` (Kimodo + SOMA-X venv, text-encoder tree), code via `bash kimodo_lab/sync.sh`,
+VM setup: `bash kimodo_lab/vm_setup.sh` (Kimodo + SOMA-X venv, text-encoder tree), code via `bash kimodo_lab/sync.sh user@gpu-host`
+(or `KLAB_HOST=user@gpu-host`),
 then `tmux new -d -s pipe "bash ~/openlatent/research/privacy-obfuscation/kimodo_lab/pipeline.sh"`.
 
 The Llama-3-8B-Instruct base weights for Kimodo's LLM2Vec text encoder come from an ungated mirror whose four shards
@@ -55,6 +56,20 @@ pixelate, motion map, oracle silhouette, stick figure, canonical stick figure on
 figure on the true hips) and each disguise is attacked by a small retrained 3D CNN that names who it thinks it is.
 Toggling a channel off re-renders the person without it. With `--kimodo`, "Re-synthesise" regenerates the clip
 from its walking path alone on a neutral body (Kimodo as the anonymiser) and attacks that too.
+
+## Explainer film
+
+`results/kimodo_lab/kimodo_explainer.mp4` (75 s, 1080p): the nine experiments as one continuous 3D shot list, with
+real Kimodo motions on SOMA-X bodies. Rebuild it (frames go to a scratch folder, ~25 min on an M-series laptop):
+
+```bash
+python -m kimodo_lab.film.bake kimodo_lab/demo/data <open_motions_dir> <cache>      # kimodo_lab env, ~10 s
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python kimodo_lab/film/film.py -- <cache> <frames> anim
+ffmpeg -framerate 30 -i <frames>/f_%04d.jpg -c:v libx264 -crf 20 -pix_fmt yuv420p -movflags +faststart out.mp4
+```
+
+`<open_motions_dir>` holds `00_cartwheel_0`, `01_pushups_0`, `02_salsa_0`, `03_jumpturn_0` from the open-prompt
+generation and its `personas.json` (as `personas_open.json`). `film.py ... stills [frames]` renders half-res previews.
 
 ## Limits
 
