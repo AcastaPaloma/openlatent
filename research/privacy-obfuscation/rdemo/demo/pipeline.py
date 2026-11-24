@@ -80,7 +80,7 @@ class Recogniser:
 
 class Obfuscator:
     def __init__(self, gen=os.path.expanduser("~/klab/gen"), recogniser=os.environ.get("RDEMO_RECOGNISER", os.path.expanduser("~/klab/rd/kth/recogniser_kthrec.pt")),
-                 steps=30):
+                 steps=int(os.environ.get("RDEMO_STEPS", 15))):
         from kimodo_lab import body as B
         from kimodo_lab import personas as P
         from kimodo_lab.generate import ACTIONS as PHRASES
@@ -149,7 +149,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("inp")
     ap.add_argument("out")
-    ap.add_argument("--steps", type=int, default=30)
+    ap.add_argument("--steps", type=int, default=15)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     t0 = time.time()

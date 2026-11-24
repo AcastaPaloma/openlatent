@@ -496,3 +496,13 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - Demo attack table: KTH real-footage block added at the top.
 - Charades perception 7,144/9,848, no crashes since the fix. KTH queue: synthetic-recogniser re-performance and the 2D
   stick evaluating, KTH-trained re-performance finishing its protocols.
+
+## 2026-11-24 15:00: KTH re-performance final; demo timing
+- KTH resynth_pred_kthrec final (all attackers, all protocols): action 82.9 (U 85), worst identity 5.6 (R3D-18;
+  chance 4.0), P 98; 3D-joint attacker 3.2. Demo table: "interim" removed.
+- Demo speed, KTH boxing 12 s, Kimodo 30 / 15 / 8 denoising steps: re-performance 2.2 / 1.6 / 1.2 s per 4 s window
+  (most of it is not denoising: skinning, foot clean-up). Measured end to end 0.68 / 0.77 / 0.84x real time, but the
+  A100 was running two KTH evaluations (2D pose 2.2 s per window vs 0.8 s on a free GPU). Free-GPU budget per window:
+  0.8 pose + 0.55 depth + ~1.5 Kimodo + 0.1 drawing = ~3 s, i.e. ~1.4x real time. Demo default now 15 steps
+  (RDEMO_STEPS). Next for speed: overlap perception of window k+1 with re-performance of window k.
+- Charades perception 7,882/9,848.
