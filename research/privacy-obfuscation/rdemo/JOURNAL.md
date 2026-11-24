@@ -447,3 +447,14 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - No new results, no failures. KTH evaluations past the skeleton attacker on two arms and into the extra protocols
   (cross_utility, hardest), which retrain attackers; logs advancing. 3D-joint attack: second arm's joints exporting
   (319/2,171). Charades perception 5,275/9,848.
+
+## 2026-11-24 14:15: KTH view-free stick of the perceived motion, final
+| kth canon3d_lift, identity top-1 (chance 4.0) | frame ResNet-50 | R3D-18 | skeleton (keypoints read off the stick) |
+|---|---:|---:|---:|
+| within (Ilic split) | 26.4 | **32.8** | 8.4 |
+| cross_utility (held-out actions) | 13.4 | 15.8 | 6.1 |
+| hardest | 12.1 | 5.5 | 6.0 |
+- Action 90.3 (raw 94.4). Worst case 32.8 (R3D-18, within). Identity mostly does not transfer to actions the attacker
+  never saw (15.8): it is "how this person does this action". The skeleton attacker reads the stick poorly (8.4).
+- KTH queue: raw and the KTH-trained re-performance still running; the synthetic-recogniser re-performance started.
+  3D-joint attack exporting joints. Charades perception 5,820/9,848. No failures.
