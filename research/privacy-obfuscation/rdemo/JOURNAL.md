@@ -671,3 +671,6 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 
 ## 2026-11-24 19:45: check-in
 - No new results, no failures. Last two Charades evaluations (BDQ, 2D stick) in their cross_scene protocol.
+
+## 2026-11-24 19:55: check-in
+- No new results, no failures. Charades BDQ and 2D stick finishing cross_scene.
