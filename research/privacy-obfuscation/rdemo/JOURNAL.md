@@ -653,3 +653,6 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - charades raw final: action mAP 10.8, identity 90.0 (R3D-18). View-free stick: U 34, P 89.
 - BDQ x32 interim: action mAP 4.3 (U ~19, below the stick's 34); its identity attackers still running. 2D stick
   final protocols running. No failures.
+
+## 2026-11-24 19:05: check-in
+- No new results, no failures. Charades BDQ attackers and 2D stick protocols running.
