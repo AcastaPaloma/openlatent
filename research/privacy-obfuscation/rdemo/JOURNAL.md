@@ -656,3 +656,8 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 
 ## 2026-11-24 19:05: check-in
 - No new results, no failures. Charades BDQ attackers and 2D stick protocols running.
+
+## 2026-11-24 19:15: BDQ leaks real homes (Charades, interim)
+- Charades bdq_down32 interim: action mAP 4.3 (U ~19), identity 42.0 (frame ResNet-50; R3D-18 running), against the
+  view-free stick's 10.7 at action 5.2. The own-room synthetic result (BDQ 83.7 vs stick 59.9) holds on real homes:
+  a coarse pixel release still carries the room, and in home video the room is the person.

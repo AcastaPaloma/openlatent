@@ -49,6 +49,7 @@ Identity = top-1 of the strongest attacker retrained on the release (higher is w
 | raw video | 10.8 | 90.0 | 20.5 |
 | view-free stick of the real motion | 5.2 (U 34) | 10.7 (P 89) | 14.1 |
 | 2D stick (interim) | 6.1 | 25.7 | - |
+| learned BDQ x32 (interim) | 4.3 | 42.0 (frames) | - |
 
 ## What the demo can claim
 
