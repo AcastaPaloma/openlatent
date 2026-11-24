@@ -539,3 +539,8 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 ## 2026-11-24 15:55: check-in
 - No new results, no failures. Charades: 4 evaluations 12 min in. KTH 2D stick still on the A100 (99%), so the demo
   real-time check waits for it.
+
+## 2026-11-24 16:05: check-in
+- No new results, no failures; all logs advancing. KTH 2D stick in its later protocols. Charades: raw and stick
+  training action models (epoch 8/12, 162 s per epoch on 9,115 clips); BDQ x32 adversarial training (epoch 1/10,
+  15 min per epoch); 2D stick drawing its output.
