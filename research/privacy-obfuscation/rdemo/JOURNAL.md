@@ -480,3 +480,19 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
   Fixed: short decodes use their last 4 s, under 1 s is skipped, the Perceiver refuses empty clips. Partial merge
   deleted, chain relaunched (resumes; 6,421 of 9,848 perceived).
 - (A `pkill -f` on the VM matched its own ssh command and dropped the session; nothing else was affected.)
+
+## 2026-11-24 14:45: real footage: re-performance at chance against the strongest attacker
+### KTH, 3D-joint attacker (25 real people, 3 seeds; chance identity 4.0, action 16.7)
+| release | identity top-1 | action top-1 |
+|---|---:|---:|
+| perceived world joints | 47.2 | 93.4 |
+| canonical perceived joints (view-free stick of the real motion) | 45.4 | 92.3 |
+| **re-performance, KTH-trained recogniser** | **3.2** (2.2-4.3) | **83.1** |
+| re-performance, synthetic-trained recogniser | 3.2 (3.0-3.7) | 58.2 |
+- The strongest attacker we have names 3.2% of real people from the re-performed motion: chance (4.0). Video attackers
+  (interim) 5.6 / 1.5. Action recognition from the release 83.1 (raw video 94.4).
+- The recogniser does not affect privacy (both arms 3.2) but decides utility: 83.1 with a recogniser trained on real
+  perceived joints vs 58.2 with the synthetic one (it labels 31.8% of real clips right).
+- Demo attack table: KTH real-footage block added at the top.
+- Charades perception 7,144/9,848, no crashes since the fix. KTH queue: synthetic-recogniser re-performance and the 2D
+  stick evaluating, KTH-trained re-performance finishing its protocols.

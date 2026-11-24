@@ -1,6 +1,32 @@
 {
- "note": "Measured on held-out clips of known people with attackers retrained on each release (rdemo/JOURNAL.md). Higher identity = worse privacy. Synthetic Kimodo people; real-footage (KTH) numbers are added when that run finishes.",
+ "note": "Measured on held-out clips of known people with attackers retrained on each release (rdemo/JOURNAL.md). Higher identity = worse privacy. KTH: real people, joints perceived from video (the 'original video' 3D-joint number attacks the perceived joints); release video-attacker numbers are interim (skeleton attacker pending). The two other tables are synthetic Kimodo people.",
  "sets": [
+  {
+   "name": "REAL footage: KTH, 25 people, perceived from video",
+   "chance_identity": 4.0,
+   "chance_action": 16.7,
+   "metric": "top-1 %",
+   "rows": [
+    {
+     "release": "Original video",
+     "action": 94.4,
+     "video_attacker": 99.3,
+     "joint_attacker": 47.2
+    },
+    {
+     "release": "Stick figure of the real motion (view-free)",
+     "action": 90.3,
+     "video_attacker": 32.8,
+     "joint_attacker": 45.4
+    },
+    {
+     "release": "Release: Kimodo re-performance (recognised action)",
+     "action": 82.9,
+     "video_attacker": 5.6,
+     "joint_attacker": 3.2
+    }
+   ]
+  },
   {
    "name": "16 people, any camera angle, random rooms",
    "chance_identity": 6.2,
