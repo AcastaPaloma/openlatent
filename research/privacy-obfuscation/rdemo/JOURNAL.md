@@ -560,3 +560,15 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - Free A100: 14.4 s of KTH video in 9.9 s, 1.45x real time (overlapped windows, 15 Kimodo steps; steady state per
   4 s window ~1.8 s perception, ~1.3 s re-performance). The goal's "near real time on one GPU" is met for one person.
 - The demo server had not restarted at ~12:00 (old process still held the port); restarted, answering.
+
+## 2026-11-24 16:25: demo on 3-person scenes
+- Three mp test scenes (3 people each, synthetic, 12 s) through the demo: all 3 people found in every window;
+  recognised actions mostly right (KTH-trained recogniser on synthetic people: 'handwaving, running, boxing' for
+  handwaving, handwaving, walking; 'walking, jogging, jogging' for running, jogging, jogging; 'jogging,
+  handclapping, jogging' for handclapping, walking, handclapping). 0.92x real time: re-performance ~0.7 s per person
+  per window (sequential Kimodo calls). Batch the people of a window in one Kimodo call next.
+- Visual check: the comparison panel (stick of the real motion) shows some people lying flat / cut off at the tile
+  edge on high synthetic cameras: gravity from the body axis alone (poster floors) fails there, the known limit.
+  The release panel stays upright (re-performance keeps only the ground path and re-levels the body). On KTH's real
+  floor the comparison panel was upright.
+- Charades evaluations still running (4 on the A6000 GPUs). No failures.
