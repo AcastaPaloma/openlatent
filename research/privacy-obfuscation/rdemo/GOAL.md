@@ -23,6 +23,20 @@ have tries to say who is in it, and none does better than guessing, while the ac
 6. **Real footage**: KTH and Charades with the deployable arm, compared with earlier results in `results/harness/`.
 7. **Demo** (`rdemo/demo/`): upload -> perception -> obfuscation -> attack panel, near real time on one GPU.
 
+## Status (2026-11-24 12:25 UTC; numbers in JOURNAL.md)
+
+| item | state |
+|---|---|
+| 1 multi-view benchmark | done: mv_random / mv_cross / mv_ownroom / mv_none rendered and evaluated (raw, 3D stick, baselines); control at chance |
+| 2 multi-person benchmark | done: mp, 7 arms + re-performance (oracle and predicted actions) |
+| 3 view-free 3D stick | done; angle- and room-robust for the task (cross-view action 90.6 vs 2D stick 38.7) but NOT private: movement style (3D-joint attacker 86.6%) |
+| 3b release = Kimodo re-performance (`resynth.py`) | done on synthetic sets: identity 10.6-12.5% (chance 6.2), action 91.7 (above raw 84.9); predicted actions 11.8% / 86.3 |
+| 4 real perception (`perceive.py`) | done: 99.6% of people found from any angle, 1.3 s per 4 s clip; fused gravity (body axis + DepthPro2 floor); 20 cm canonical error on synthetic, gravity worst from high cameras |
+| 5 attacks incl. 3D-joint attacker (`traceattack.py`) | done for mv_random; KTH running |
+| 6 real footage (KTH) | running: 2,171 perceived clips; re-performance with a synthetic-trained (31.8% transfer) and a KTH-trained recogniser (92.4%) |
+| 7 demo (`demo/server.py`) | v1 running on the A100 (localhost only): upload -> original / real-motion stick / release + measured attack table; ~0.9x real time |
+| open | open-vocabulary actions (TMR needs the Llama-3 text encoder: user decision); KTH running clips lose the person (window not centred); Charades |
+
 ## Arms (round 1)
 
 | arm | what | role |

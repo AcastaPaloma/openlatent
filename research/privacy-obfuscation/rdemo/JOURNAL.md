@@ -365,3 +365,9 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - No new results, no failures. KTH re-performance 700/2,171 per arm (~35 min left). The mv_random predicted-action
   re-performance video evaluation is alive, now in its skeleton attacker (1,000/1,664 keypoint sequences). mv queue
   16/23.
+
+## 2026-11-24 12:25: check-in
+- mv_cross bdq_down32: action 49.8 (U 62 of the cross-view raw 70.1), identity 11.3 (P 94). Cross-view hurts BDQ's
+  action as it hurts every pixel-domain method; the view-free stick keeps 90.6.
+- KTH re-performance 1,100/2,171 per arm (~30 min). mv queue 17/23; mv_random predicted-action re-performance video
+  evaluation still in its skeleton attacker. No failures. GOAL.md status table updated.
