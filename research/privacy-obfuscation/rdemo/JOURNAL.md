@@ -458,3 +458,7 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
   never saw (15.8): it is "how this person does this action". The skeleton attacker reads the stick poorly (8.4).
 - KTH queue: raw and the KTH-trained re-performance still running; the synthetic-recogniser re-performance started.
   3D-joint attack exporting joints. Charades perception 5,820/9,848. No failures.
+
+## 2026-11-24 14:25: check-in
+- No new results, no failures. KTH raw and both re-performance arms evaluating; 3D-joint attack exporting the second
+  arm's joints. Charades perception 6,116/9,848 (slowed to ~0.5 videos/s: longer decode of 480p sources).
