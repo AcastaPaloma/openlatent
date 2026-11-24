@@ -141,3 +141,13 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
   evaluation (+ 3D-joint attack on mv_random). tmux `pred` on both hosts.
 - Open vocabulary (arbitrary uploads) needs TMR text-motion retrieval, which needs Kimodo's LLM2Vec / Llama-3 text
   encoder. Not used yet: GOAL constraint says to ask before using the ungated Llama mirror.
+
+## 2026-11-24 09:45: recogniser accuracy; mv_none raw
+- Action recogniser on canonical 3D joints (cross-fitted), people correctly labelled:
+  mv_random test 91.7% (576), train 85.9% (1,152; half-size folds); mp test 90.2% (560), train 99.5% (1,693).
+  The mp train figure is optimistic: mp scenes reuse a motion take across scenes, and folds split scenes, not takes,
+  so a take can be in both folds. Test predictions (the ones attackers and utility are scored on) are clean.
+  So predicted-action re-performance should lose ~8-10% of people's actions vs the oracle.
+- mv_none raw: action 87.5, identity 6.8 (chance 6.2). The no-identity control passes on raw video too.
+  canon3d_gt on the same set reads the action better than raw (93.8 vs 87.5).
+- Re-performance: mv_random 1,600/1,728, mp 600/900. mv queue 6/23 done.
