@@ -626,3 +626,6 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 ## 2026-11-24 17:55: check-in
 - No new results, no failures. Wrote rdemo/SUMMARY.md: method, results across synthetic / KTH / Charades (interim),
   what the demo can and cannot claim, open items.
+
+## 2026-11-24 18:05: check-in
+- No new results, no failures. Charades evaluations ~2h25 in.
