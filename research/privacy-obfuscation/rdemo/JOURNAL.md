@@ -79,3 +79,10 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
   (`rdemo/resynth_then_eval.sh`).
 - Perception benchmark (240 mv_random test clips, fused gravity) relaunched on A6000 GPU 3 (the first launch ran old
   code without `fused`).
+
+## 2026-11-24 08:55: check-in
+- No failures. mp: blur8 done (action mAP 47.8, U 28; identity 71.1, P 32: blur loses the task and keeps the people);
+  pose_canon running. mv queue: first 4 evaluations (canon3d_gt on all four mv sets) running since 08:42.
+- Re-performance generating at ~4 s per person: mv_random 41/576 takes, mp 54/~2,250 people (ETA ~40 min / ~2.5 h).
+- Started the trace attacker (`rdemo.traceattack`, 3 seeds) on mv_random: world_gt vs canon_gt 3D joints.
+- Perception benchmark on A6000 GPU 3: models downloaded, no clip finished yet.
