@@ -62,6 +62,8 @@ def main():
     ap.add_argument("--source", default="gt", choices=["gt"])
     ap.add_argument("--steps", type=int, default=50)
     ap.add_argument("--gen", default=os.path.expanduser("~/klab/gen"))
+    ap.add_argument("--joints-only", action="store_true",
+                    help="no generation: save each item's re-performed canonical joints to <arm>/joints/ (for rdemo.traceattack)")
     a = ap.parse_args()
     root = a.root.rstrip("/")
     out = f"{root}__resynth_{a.source}"
@@ -69,6 +71,9 @@ def main():
         os.makedirs(os.path.join(out, d), exist_ok=True)
     spec = json.load(open(os.path.join(root, "dataset.json")))
     scenes = {j["id"]: j for j in json.load(open(os.path.join(root, "scenes.json")))}
+    if a.joints_only:
+        save_joints(out, spec, scenes, a.gen)
+        return
     model, _ = load_kimodo(os.path.join(a.gen, "text"), with_llm=False)  # plain action prompts are cached
     body = B.Body()
     neutral = P.load(os.path.join(a.gen, "personas.json"))[0].only()
@@ -111,6 +116,31 @@ def main():
     spec.setdefault("meta", {}).update(arm=f"resynth_{a.source}", note="Kimodo re-performance, oracle action text")
     json.dump(spec, open(os.path.join(out, "dataset.json"), "w"), indent=1)
     log(f"done: {len(spec['items'])} items -> {out}")
+
+
+def save_joints(out, spec, scenes, gen):
+    from kimodo_lab import body as B
+    from kimodo_lab import personas as P
+    body = B.Body()
+    neutral = P.load(os.path.join(gen, "personas.json"))[0].only()
+    os.makedirs(os.path.join(out, "joints"), exist_ok=True)
+    done = 0
+    for it in spec["items"]:
+        sc = scenes[it["id"]]
+        dst = os.path.join(out, "joints", it["id"] + ".npz")
+        keys = [f"{sc['source']}_m{k}" for k in range(len(sc["members"]))]
+        mps = [os.path.join(out, "motions", k + ".npz") for k in keys]
+        if os.path.exists(dst) or not all(os.path.exists(m) for m in mps):
+            continue
+        people = []
+        for mp in mps:
+            m = B.load_motion(mp)
+            loc, rt = body.retime(m["local"], m["root"], m["fps"], FPS_IN, SECONDS, 1.0)
+            _, jj = body.skin(loc, rt, neutral)
+            people.append(skel.canonicalize([skel.from_soma(jj, body.joint_names)])[0])
+        np.savez_compressed(dst, people=np.stack(people))
+        done += 1
+    print(f"saved re-performed joints for {done} items -> {out}/joints", flush=True)
 
 
 if __name__ == "__main__":
