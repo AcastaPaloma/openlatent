@@ -428,3 +428,9 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
   synthetic-recogniser arm (resynth_pred) and the 2D stick (pose) are queued next.
 - mv round 1 complete: mv_ownroom blur8 identity 100.0 (P 0), action 69.1: blur keeps the room.
 - Charades perception 1,902/9,848.
+
+## 2026-11-24 13:35: check-in
+- No new final results, no failures. KTH: three evaluations still in the skeleton attacker (Keypoint R-CNN over
+  2,107 clips, three jobs sharing the A100). Started the KTH 3D-joint attack early (tmux `ktrace`): exports the
+  re-performed joints of both re-performance arms, then attacks perceived world joints, their canonical form and both
+  re-performance arms (`trace_kth_early.log`). Charades perception 3,092/9,848.
