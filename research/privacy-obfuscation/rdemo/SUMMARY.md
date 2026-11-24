@@ -43,13 +43,13 @@ Identity = top-1 of the strongest attacker retrained on the release (higher is w
 | view-free stick of the real motion | 90.3 | 32.8 | 45.4 |
 | **re-performance (KTH-trained recogniser)** | **82.9** | **5.6** | **3.2** |
 
-### Real people at home, Charades (134, 157 object actions; chance 0.7) (interim)
+### Real people at home, Charades (134, 157 object actions; chance 0.7)
 | release | action mAP (chance ~2.8) | identity, video attackers | identity, 3D-joint attacker |
 |---|---:|---:|---:|
 | raw video | 10.8 | 90.0 | 20.5 |
 | view-free stick of the real motion | 5.2 (U 34) | 10.7 (P 89) | 14.1 |
-| 2D stick (interim) | 6.1 | 25.7 | - |
-| learned BDQ x32 (interim) | 4.3 | 58.7 | - |
+| 2D stick | 6.1 (U 44) | 25.7 (P 72) | - |
+| learned BDQ x32 | 4.3 (U 23) | 58.7 (P 35) | - |
 
 ## What the demo can claim
 
@@ -72,6 +72,6 @@ Identity = top-1 of the strongest attacker retrained on the release (higher is w
 
 ## Open
 
-Open-vocabulary actions (decision), Charades final numbers (running), KTH windows centred on the person, other
+Open-vocabulary actions (decision), Charades re-performance (needs prompts for object actions), KTH windows centred on the person, other
 attacker families (gait recognition networks), and a held-out-person test in the demo (two uploads of the same
 person).

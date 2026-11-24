@@ -683,3 +683,15 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 
 ## 2026-11-24 20:25: check-in
 - No new results, no failures. Last two Charades evaluations on their second cross_scene attacker.
+
+## 2026-11-24 20:35: Charades complete; every planned evaluation done
+| Charades (134 actors, 157 object actions) | action mAP | U | worst identity | P |
+|---|---:|---:|---:|---:|
+| raw video | 10.8 | 100 | 90.0 | 0 |
+| 2D stick | 6.1 | 44 | 25.7 | 72 |
+| view-free stick of perceived motion | 5.2 | 34 | 10.7 | 89 |
+| learned BDQ x32 | 4.3 | 23 | 58.7 | 35 |
+(chance identity 0.7; action mAP chance ~2.8)
+- In real homes the view-free stick is the most private release measured (P 89) and BDQ the least (P 35, lower
+  utility too). Skeleton releases lose most of Charades' object-centric action signal (U 34-44).
+- Nothing is running now except the demo server (A100, tmux `demo`). Both hosts' GPUs are free.

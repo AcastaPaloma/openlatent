@@ -33,7 +33,7 @@ have tries to say who is in it, and none does better than guessing, while the ac
 | 3b release = Kimodo re-performance (`resynth.py`) | done on synthetic sets: identity 10.6-12.5% (chance 6.2), action 91.7 (above raw 84.9); predicted actions 11.8% / 86.3 |
 | 4 real perception (`perceive.py`) | done: 99.6% of people found from any angle, 1.3 s per 4 s clip; fused gravity (body axis + DepthPro2 floor); 20 cm canonical error on synthetic, gravity worst from high cameras |
 | 5 attacks incl. 3D-joint attacker (`traceattack.py`) | done: mv_random and KTH |
-| 6 real footage | KTH done: release at chance for every attacker (video 5.6, joints 3.2; chance 4.0) with action 82.9 (raw 94.4); Charades evaluating |
+| 6 real footage | KTH done: release at chance for every attacker (video 5.6, joints 3.2; chance 4.0) with action 82.9 (raw 94.4); Charades done: stick U 34 / P 89 (room removed; object actions lost), BDQ leaks homes (P 35) |
 | 7 demo (`demo/server.py`) | running on the A100 (localhost only): upload -> original / real-motion stick / release + measured attack table (KTH block first); 1.45x real time on a free A100 |
 | open | open-vocabulary actions (TMR needs the Llama-3 text encoder: user decision); KTH running clips lose the person (window not centred); Charades |
 
