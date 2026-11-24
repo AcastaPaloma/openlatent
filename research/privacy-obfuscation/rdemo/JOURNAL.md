@@ -591,3 +591,15 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - Charades 3D-joint attack crashed: Charades actions are multilabel and the TCN head is single-label. Fixed
   (traceattack scores only multiclass targets; for Charades that is identity) and relaunched.
 - Charades video evaluations still running. No other failures.
+
+## 2026-11-24 17:15: Charades 3D-joint attacker
+| Charades, 134 actors, 3D-joint attacker (3 seeds) | identity top-1 |
+|---|---:|
+| perceived world joints | 20.5 (20.0-21.4) |
+| canonical perceived joints (content of the view-free stick) | 14.1 (13.7-14.7) |
+(chance 0.7 = 1/134; 4 s windows of everyday home activity, mostly slow movements)
+- In real homes the person's motion alone still names them at ~20x chance (14.1%), lower in absolute terms than KTH
+  (45.4 of 25 people) because the movements are slower and the actor pool is 5x larger. Canonicalisation removes
+  about a third (20.5 -> 14.1): more than on KTH, likely because Charades camera placement varies per home and is
+  itself identifying.
+- Charades video evaluations (raw, view-free stick, 2D stick, BDQ) still running (~1.5 h in). No failures.
