@@ -28,12 +28,20 @@ DEV = "cuda" if torch.cuda.is_available() else "cpu"
 
 # ------------------------------------------------------------------------------------------------ 2D keypoints
 class Pose2D:
-    def __init__(self, mode="balanced"):
-        from rtmlib import Body
-        self.m = Body(mode=mode, backend="onnxruntime", device="cuda" if DEV == "cuda" else "cpu")
+    """rtmlib YOLOX + RTMPose. The person detector runs every `det_every` frames (rtmlib.PoseTracker reuses the last
+    frame's keypoint boxes in between), which is most of the speed-up; identities are assigned by `track` below."""
+
+    def __init__(self, mode="balanced", det_every=5):
+        from rtmlib import Body, PoseTracker
+        self.mode, self.det_every = mode, det_every
+        self.make = lambda: PoseTracker(Body, det_frequency=det_every, tracking=False, mode=mode, backend="onnxruntime",
+                                        device="cuda" if DEV == "cuda" else "cpu")
+        self.m = self.make()
 
     def __call__(self, frames_rgb, score_min=0.3):
         """(T,H,W,3) RGB uint8 -> per frame (kp (N,17,2), sc (N,17)) of people with mean score >= score_min."""
+        self.m.reset() if hasattr(self.m, "reset") else None  # a new video: detect on its first frame
+        self.m.frame_cnt = 0
         out = []
         for f in frames_rgb:
             kp, sc = self.m(np.ascontiguousarray(f[..., ::-1]))

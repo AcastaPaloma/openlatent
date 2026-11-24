@@ -196,3 +196,18 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - mp predicted-action re-performance generated in 12 min (most motions reused from the oracle run); evaluating.
 - mv_random: joint export 1,274/1,728 for the 3D-joint attack; predicted re-performance 900/1,728. mv queue 10/23;
   perception 92/240.
+
+## 2026-11-24 10:25: re-performance holds with predicted actions; real-footage check started
+| mp arm | action mAP | U | who-is-present mAP | P |
+|---|---:|---:|---:|---:|
+| canon3d_gt (real motion) | 96.5 | 145 | 73.8 | 29 |
+| resynth_gt (oracle action) | 94.7 | 141 | 22.4 | 92 |
+| **resynth_pred** (cross-fitted recogniser, ~90% of people right) | **91.7** | **134** | **22.2** | **92** |
+- A real recogniser instead of the true label costs 3 action points and no privacy.
+- mv_random: the 3D-joint attack on re-performed joints is running (export done, 1,728 items); the video evaluation
+  of resynth_gt is running; predicted re-performance 1,300/1,728.
+- Perception speed: rtmlib PoseTracker (detector every 5th frame) halves the time per 4 s clip, 33 s -> 16 s, same
+  accuracy (canonical error 17.7 cm, up error 7.2 deg median on the smoke clips).
+- Real footage: KTH downloaded and decoding on the A100 (idle otherwise). Plan: KTH clips -> perception (fused
+  gravity) -> canon3d_lift and resynth_lift (recogniser trained on synthetic canonical joints) -> privharness
+  evaluation (25 people, 6 actions, Ilic split) + 3D-joint attacker, compared with results/harness/kth_ilic.
