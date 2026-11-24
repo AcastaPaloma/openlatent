@@ -254,3 +254,11 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
   perceived joints (KTH train split, or perceived synthetic clips), or open-vocabulary retrieval (TMR, needs the
   Llama text encoder: waiting on the user). The KTH chain (restarted from scratch with the 40 deg rule) will report
   the recogniser's accuracy on all 2,391 clips.
+
+## 2026-11-24 10:55: check-in
+- mv_random `pose` (2D stick, real detector, true camera): action 75.0 (U 86), identity 44.1 (P 60). Below the
+  view-free stick for the task (91.1) and above it for privacy (58.9 identity), the same nuisance effect as on mp.
+- KTH perception 300/2,391 at 1.35 s per clip (~50 min total), nobody missed so far.
+- A6000 host is oversubscribed (4 queue evaluations + re-performance evaluation + predicted-action chain + perception
+  benchmark on 4 GPUs): the mv_random re-performance video evaluation is only at its action model; perception
+  benchmark 60/240 at ~9 s per clip. No failures.
