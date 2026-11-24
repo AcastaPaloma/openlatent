@@ -398,3 +398,13 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
   with Kimodo cannot reproduce object interactions, so its utility there will show that limit; the view-free stick of
   the real motion and the room-free property are what it tests. Earlier privharness profile of Charades (results/
   harness/charades): identity cues scene 0.90, person 0.89.
+
+## 2026-11-24 13:10: blur fails; Charades perception started
+- blur8: mv_random action 53.6 (U 54), identity 90.1 (P 10); mv_cross action 59.0, identity 59.0. Blur keeps the
+  person and loses the task, as before. All mv baselines except mv_ownroom blur8 are done.
+- KTH: KTH-trained re-performance generated (13:01), evaluating; raw and view-free stick evaluations still running
+  (3 evaluations share the A100).
+- Charades downloaded (16 GB, 9,848 videos). `rdemo/charades_real.py` + `rdemo/charades_chain.sh`: one 4 s window per
+  video (seconds 4-8), perception in 4 shards on the A6000 GPUs (~1.2 videos/s together, ~2 h), then merge
+  (actors with >= 6 usable videos, per-actor ~70/30 split), profile, view-free stick arm, evaluations (raw, stick,
+  2D stick, BDQ x32). Re-performance on Charades needs prompts for its 157 object actions (Llama decision).
