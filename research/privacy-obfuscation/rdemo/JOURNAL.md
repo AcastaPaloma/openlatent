@@ -177,3 +177,22 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - mp oracle re-performance done (10:00); evaluation running on the A100. mp predicted-action re-performance started.
   mv_random: re-performance video evaluation running; joint export 800/1,728 for the 3D-joint attack;
   predicted-action re-performance 600/1,728. mv queue 10/23; perception 83/240.
+
+## 2026-11-24 10:15: Kimodo re-performance removes the movement-style leak on mp (oracle action text)
+| mp arm | action mAP | U | who-is-present mAP (worst video attacker) | P |
+|---|---:|---:|---:|---:|
+| raw | 77.9 | 100 | 97.8 | 0 |
+| canon3d_gt (view-free stick of the real motion) | 96.5 | 145 | 73.8 | 29 |
+| **resynth_gt (Kimodo re-performance, same renderer)** | **94.7** | **141** | **22.4** (ResNet-50 frames) | **92** |
+| bdq_down32 | 52.8 | 40 | 21.4 | 93 |
+| pose_canon | 66.1 | 72 | 21.6 | 93 |
+(chance: who-is-present 15.6)
+- Same renderer, same tiles, same paths: replacing each person's real motion by a Kimodo performance of the same
+  action along the same path cuts who-is-present from 73.8 to 22.4 (chance 15.6) and costs 1.8 points of action.
+  It is the only arm with both high utility (U 141, above raw) and high privacy (P 92).
+- Caveats: action text is the true label (predicted-action run being evaluated now); 22.4 is still 6.8 above chance
+  (the path, speed or Kimodo's sampling may carry a little identity; the 3D-joint attacker will say more); and the
+  video attackers here are retrained but not lifted to 3D.
+- mp predicted-action re-performance generated in 12 min (most motions reused from the oracle run); evaluating.
+- mv_random: joint export 1,274/1,728 for the 3D-joint attack; predicted re-performance 900/1,728. mv queue 10/23;
+  perception 92/240.
