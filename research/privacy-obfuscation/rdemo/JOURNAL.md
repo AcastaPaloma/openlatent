@@ -516,3 +516,7 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 ## 2026-11-24 15:15: check-in
 - No new results, no failures. KTH: synthetic-recogniser re-performance and 2D stick evaluating. Charades perception
   9,060/9,848 (the 14:28 'merged: 5790' lines in pipeline.log are the deleted partial run).
+
+## 2026-11-24 15:25: check-in
+- No new results, no failures. Charades perception 9,644/9,848 (merge, profile and evaluations follow). KTH 2D stick
+  and synthetic-recogniser re-performance still evaluating.
