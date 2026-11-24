@@ -388,3 +388,13 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
   attacker within 8.4 points of chance. Demo attack table now shows this row instead of the oracle one.
 - A6000 mv queue is empty except mv_cross blur8 (last baseline). KTH: raw and view-free stick evaluations running;
   KTH-trained re-performance 1,700/2,171. No failures.
+
+## 2026-11-24 12:55: check-in; Charades download started
+- No new results, no failures. KTH: raw and view-free stick evaluations running on the A100 (~25 min in);
+  KTH-trained re-performance 1,900/2,171. A6000: last mv baselines (blur8) running, GPU 1 idle.
+- Started the Charades download on the A6000 host (annotations + 480p videos, public AI2 bucket; licence:
+  non-commercial research). Charades is the hard real case: in-home, the person films in their own home (room =
+  identity, as in mv_ownroom), 157 multilabel actions, most with objects (open a door, hold a cup). Re-performance
+  with Kimodo cannot reproduce object interactions, so its utility there will show that limit; the view-free stick of
+  the real motion and the room-free property are what it tests. Earlier privharness profile of Charades (results/
+  harness/charades): identity cues scene 0.90, person 0.89.
