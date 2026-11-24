@@ -664,3 +664,7 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 
 ## 2026-11-24 19:25: check-in
 - No new results, no failures. Charades BDQ video attacker and 2D stick protocols running.
+
+## 2026-11-24 19:35: Charades BDQ video attacker
+- charades bdq_down32 within: R3D-18 58.7, frame ResNet-50 42.0 (chance 0.7), action mAP 4.3. 5.5x the view-free
+  stick's 10.7, with less action. Remaining: both arms' extra protocols (cross_scene), then final.

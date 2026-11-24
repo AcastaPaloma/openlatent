@@ -31,7 +31,7 @@ Identity = top-1 of the strongest attacker retrained on the release (higher is w
 - Angle: trained on KTH-like cameras, tested from ceiling corners and behind, raw video falls 84.9 -> 70.1, a 2D stick
   falls to 38.7, the view-free stick keeps 90.6.
 - Room: when each person films in their own room, raw video and blur identify 100%, BDQ 83.7; the stick and the
-  re-performance are unchanged (no room pixels).
+  re-performance are unchanged (no room pixels). Confirmed on real homes (Charades): BDQ 58.7 vs stick 10.7.
 - Multi-person (2-3 per scene, who is present, mAP, chance 15.6): raw 97.8, view-free stick 73.8, re-performance 22.2
   at action mAP 91.7 (raw 77.9).
 
@@ -49,7 +49,7 @@ Identity = top-1 of the strongest attacker retrained on the release (higher is w
 | raw video | 10.8 | 90.0 | 20.5 |
 | view-free stick of the real motion | 5.2 (U 34) | 10.7 (P 89) | 14.1 |
 | 2D stick (interim) | 6.1 | 25.7 | - |
-| learned BDQ x32 (interim) | 4.3 | 42.0 (frames) | - |
+| learned BDQ x32 (interim) | 4.3 | 58.7 | - |
 
 ## What the demo can claim
 
