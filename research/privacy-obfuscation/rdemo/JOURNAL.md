@@ -58,3 +58,24 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 | body axis (`body`) / fused | 3.3 / 6.5 deg low cams, 19 deg high cams | 19.2 cm |
 - onnxruntime-gpu pinned to 1.22 (CUDA 12). 2D pose still dominates time (7-23 s per 4 s clip) on the shared A100.
 - Full benchmark (240 mv_random test clips, fused) queued on A6000 GPU 0 after its perception venv installs.
+
+## 2026-11-24 08:55: mp round 1 nearly complete; canonicalisation helps the attacker too; re-performance started
+| mp arm | action mAP | U | who-is-present mAP (worst) | P |
+|---|---:|---:|---:|---:|
+| raw | 77.9 | 100 | 97.8 | 0 |
+| pose (2D stick, real detector, true camera) | 75.9 | 95 | 26.7 | 86 |
+| canon3d_gt_trueview (template bones, true camera, true positions) | 85.5 | 118 | 28.1 | 85 |
+| canon3d_gt (template bones, canonical camera, one tile per person) | 96.5 | 145 | 73.8 | 29 |
+| bdq_down32 | 52.8 | 40 | 21.4 | 93 |
+(chance: identity 15.6, mAP over 16 people; pose_canon and blur8 still running)
+- The same skeletons drawn from the true camera (small, random angle) hide people far better (28.1) than drawn
+  canonically (73.8). Removing camera nuisance makes motion style easy to learn for the attacker as well as the
+  action model. The trueview / 2D-stick privacy therefore rests on nuisance an attacker can remove (lift the sticks
+  to 3D and canonicalise them itself): treat 29 as the honest privacy of any release that keeps the real motion.
+  The trace attacker on canonical 3D joints (rdemo/traceattack.py) is the check; not yet run.
+- So the demo needs a release that does not keep the person's own motion. Started `rdemo/resynth.py`: Kimodo
+  re-performs each person from the canonical path + action text (oracle) on a neutral body, same renderer.
+  mp on the A100 (~2,250 people), mv_random on A6000 GPU 3 (576 takes); each is evaluated automatically after
+  (`rdemo/resynth_then_eval.sh`).
+- Perception benchmark (240 mv_random test clips, fused gravity) relaunched on A6000 GPU 3 (the first launch ran old
+  code without `fused`).
