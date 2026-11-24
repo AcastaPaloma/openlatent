@@ -603,3 +603,6 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
   about a third (20.5 -> 14.1): more than on KTH, likely because Charades camera placement varies per home and is
   itself identifying.
 - Charades video evaluations (raw, view-free stick, 2D stick, BDQ) still running (~1.5 h in). No failures.
+
+## 2026-11-24 17:25: check-in
+- No new results, no failures. Charades video evaluations ~1h45 in.
