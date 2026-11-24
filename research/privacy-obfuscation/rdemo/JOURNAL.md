@@ -412,3 +412,19 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 ## 2026-11-24 13:15: check-in
 - No new results, no failures. KTH: 3 evaluations sharing the A100 (raw and view-free stick 45 min in). Charades
   perception 782/9,848 (~2 h left). mv_ownroom pose_canon done; mv_ownroom blur8 last mv baseline running.
+
+## 2026-11-24 13:25: first real-footage numbers (KTH, interim: video attackers done, skeleton attacker running)
+| KTH, 25 real people, perceived motion | action top-1 | identity top-1, retrained ResNet-50 frames / R3D-18 |
+|---|---:|---:|
+| raw video | 94.4 | 99.3 / 98.9 |
+| view-free stick of the perceived real motion (canon3d_lift) | 90.3 | 26.4 / 32.8 |
+| **re-performance, KTH-trained recogniser (resynth_pred_kthrec)** | **82.9** | **1.5 / 5.6** |
+(chance: identity 4.0 (25 people), action 16.7; Ilic split; 2,171 clips, KTH running clips mostly left out)
+- On real people, re-performance brings both video attackers to chance (5.6 vs 4.0) while 82.9% of actions are still
+  recognised (88% of raw). The synthetic result holds on real footage.
+- The stick of the perceived real motion leaks less on KTH (32.8) than the ground-truth stick on synthetic people
+  (58.9): perception noise hides some style. Still far from chance; the 3D-joint attacker will be stronger.
+- Pending for these three: skeleton attacker (running), then the 3D-joint attacker on each release; the
+  synthetic-recogniser arm (resynth_pred) and the 2D stick (pose) are queued next.
+- mv round 1 complete: mv_ownroom blur8 identity 100.0 (P 0), action 69.1: blur keeps the room.
+- Charades perception 1,902/9,848.
