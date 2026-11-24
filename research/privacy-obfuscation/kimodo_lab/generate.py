@@ -163,6 +163,7 @@ def main():
     ap.add_argument("--plain-from", default=None, help="reuse plain motions of another run (identical prompts/seeds)")
     ap.add_argument("--actions", default="kth", choices=["kth", "open"], help="KTH's six actions or open_prompts.OPEN")
     ap.add_argument("--no-plain", action="store_true", help="styled motions only")
+    ap.add_argument("--no-llm", action="store_true", help="use only the cached text embeddings in <out>/text (no Llama)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     people = P.roster(a.people, strength=a.strength)
@@ -178,7 +179,7 @@ def main():
         print(line, flush=True)
         open(os.path.join(a.out, "generate.log"), "a").write(line + "\n")
 
-    model, text = load_kimodo(os.path.join(a.out, "text"))
+    model, text = load_kimodo(os.path.join(a.out, "text"), with_llm=not a.no_llm)
     if a.actions == "open":
         from .open_prompts import OPEN
         actions = OPEN

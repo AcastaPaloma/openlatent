@@ -22,7 +22,9 @@ pip install -q warp-lang trimesh usd-core scipy "imageio[ffmpeg]" Pillow rtree c
 pip install -q -e kimodo
 python -c "import torch, kimodo, soma; print('kimodo env ok', torch.__version__, torch.cuda.is_available())"
 
-# text encoder tree: $TE/McGill-NLP/<adapters> with base_model_name_or_path rewritten to the local base
+# text encoder tree: $TE/McGill-NLP/<adapters> with base_model_name_or_path rewritten to the local base.
+# KLAB_TE=0 skips it: Kimodo then runs only on prompts already in a text-embedding cache (generate.CachedText).
+if [ "${KLAB_TE:-1}" = 0 ]; then echo "klab setup done (no text encoder): $(hostname)"; exit 0; fi
 TE=$W/te
 python - <<PY
 import json, os, hashlib
