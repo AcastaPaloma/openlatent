@@ -408,3 +408,7 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
   video (seconds 4-8), perception in 4 shards on the A6000 GPUs (~1.2 videos/s together, ~2 h), then merge
   (actors with >= 6 usable videos, per-actor ~70/30 split), profile, view-free stick arm, evaluations (raw, stick,
   2D stick, BDQ x32). Re-performance on Charades needs prompts for its 157 object actions (Llama decision).
+
+## 2026-11-24 13:15: check-in
+- No new results, no failures. KTH: 3 evaluations sharing the A100 (raw and view-free stick 45 min in). Charades
+  perception 782/9,848 (~2 h left). mv_ownroom pose_canon done; mv_ownroom blur8 last mv baseline running.
