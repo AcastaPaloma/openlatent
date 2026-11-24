@@ -139,7 +139,7 @@ def smooth(j, sigma=0.0, root_sigma=0.0):
     return j.astype(np.float32)
 
 
-def bench(root, n_max=400, joints="extras", sigma=0.0, root_sigma=0.0):
+def bench(root, n_max=400, joints="extras", sigma=0.0, root_sigma=0.0, refiner=None):
     """Zero-shot TMR recognition on an rd set with KTH-style labels: accuracy among the 6 KTH prompts and rank of the
     true KTH prompt among the whole bank."""
     from kimodo_lab.generate import ACTIONS
@@ -148,6 +148,10 @@ def bench(root, n_max=400, joints="extras", sigma=0.0, root_sigma=0.0):
     items = [it for it in spec["items"] if it["split"] == "test"]
     items = [items[i] for i in np.random.default_rng(0).permutation(len(items))[:n_max]]
     R = TMRRecogniser()
+    ref = None
+    if refiner:
+        from .refiner import load, refine
+        ref = load(refiner)
     hit6 = hit1 = hit5 = n = 0
     conf = np.zeros((6, 6), int)
     for it in items:
@@ -164,6 +168,8 @@ def bench(root, n_max=400, joints="extras", sigma=0.0, root_sigma=0.0):
         if not np.isfinite(J).all():
             continue
         J = smooth(skel.canonicalize([J])[0], sigma, root_sigma)
+        if ref is not None:
+            J = refine(ref, J)
         true = f"kth:{acts[it['labels']['action']]}"
         r6 = R(J, subset=["kth:"])
         rk = R(J)
@@ -178,8 +184,9 @@ def bench(root, n_max=400, joints="extras", sigma=0.0, root_sigma=0.0):
                actions=list(ACTIONS))
     print(json.dumps({k: (round(v, 3) if isinstance(v, float) else v) for k, v in res.items() if k != "confusion"}))
     print("confusion (rows true, cols predicted among KTH 6):\n", conf)
-    res["sigma"], res["root_sigma"] = sigma, root_sigma
-    json.dump(res, open(os.path.join(root, f"openvocab_bench_{joints}_s{sigma:g}_r{root_sigma:g}.json"), "w"), indent=1)
+    res["sigma"], res["root_sigma"], res["refiner"] = sigma, root_sigma, refiner
+    tag = f"_s{sigma:g}_r{root_sigma:g}" + ("_ref" if refiner else "")
+    json.dump(res, open(os.path.join(root, f"openvocab_bench_{joints}{tag}.json"), "w"), indent=1)
 
 
 def main():
@@ -192,8 +199,9 @@ def main():
     a.add_argument("--joints", default="extras")
     a.add_argument("--sigma", type=float, default=0.0)
     a.add_argument("--root-sigma", type=float, default=0.0)
+    a.add_argument("--refiner", default=None, help="rdemo.refiner checkpoint applied to the canonical joints first")
     x = ap.parse_args()
-    embed() if x.cmd == "embed" else bench(x.root, x.max, x.joints, x.sigma, x.root_sigma)
+    embed() if x.cmd == "embed" else bench(x.root, x.max, x.joints, x.sigma, x.root_sigma, x.refiner)
 
 
 if __name__ == "__main__":
