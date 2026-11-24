@@ -211,3 +211,24 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - Real footage: KTH downloaded and decoding on the A100 (idle otherwise). Plan: KTH clips -> perception (fused
   gravity) -> canon3d_lift and resynth_lift (recogniser trained on synthetic canonical joints) -> privharness
   evaluation (25 people, 6 actions, Ilic split) + 3D-joint attacker, compared with results/harness/kth_ilic.
+
+## 2026-11-24 10:37: decisive: re-performance defeats the 3D-joint attacker
+### 3D-joint attacker, mv_random (16 people, 3 seeds, TCN on joint traces)
+| release | identity top-1 | action top-1 |
+|---|---:|---:|
+| true world joints | 99.0 | 92.0 |
+| canonical real motion (canon3d_gt) | 86.6 | 91.7 |
+| **Kimodo re-performance (resynth_gt, oracle action)** | **10.6** (10.4-10.9) | **92.4** |
+(chance: identity 6.2, action 16.7)
+- The strongest attacker we have (reads 3D joints directly, so it also covers anyone lifting our stick videos back to
+  3D) falls from 86.6% to 10.6%, 4.4 points above chance, while the action is fully kept (92.4 vs 91.7).
+- Together with mp (video attackers: 73.8 -> 22.4 mAP, chance 15.6), re-performance is the method for the demo.
+- mv_random predicted-action re-performance generated (10:31); its evaluation and 3D-joint attack not yet queued on
+  the A6000 host (pred_chain runs them: tmux `pred`).
+### Real footage: KTH chain launched on the A100 (`rdemo/kth_real.py`, `rdemo/kth_chain.sh`)
+- KTH decoded (2,391 subsequences). Each subsequence -> one 4 s clip -> perception (rtmlib tracker, VideoPose3D,
+  DepthPro2 fused gravity) -> perceived world joints written in the rd layout -> view-free stick of the perceived
+  motion (`canon3d_lift`) and re-performance with the recogniser trained on SYNTHETIC people only (no KTH labels
+  used for the release) -> privharness evaluations (25 people, Ilic split) + 3D-joint attacker.
+- Perception steady state on the smoke clips: ~1 s of 2D pose per 4 s clip; the 16 s average was DepthPro2's first
+  call. KTH throughput being measured.

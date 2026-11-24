@@ -165,7 +165,7 @@ def _arm(args):
     ex = np.load(os.path.join(root, "extras", item["id"] + ".npz"))
     people = list(ex["joints3d"])
     H, W = 120, 160
-    if arm == "canon3d_gt":
+    if arm in ("canon3d_gt", "canon3d_lift"):  # same renderer; on KTH the extras hold perceived joints
         fr, _ = skel.render_canonical(people, H, W)
     elif arm == "canon3d_gt_trueview":
         # retarget only (no yaw/translation change) so the true camera still frames it, drawn from the true camera

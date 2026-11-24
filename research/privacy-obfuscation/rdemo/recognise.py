@@ -61,6 +61,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("root")
     ap.add_argument("--source", default="gt", choices=["gt"])
+    ap.add_argument("--model", default=None, help="apply this saved recogniser to every item (no training), e.g. the one "
+                                                   "trained on synthetic people, applied to real footage")
     a = ap.parse_args()
     spec = json.load(open(os.path.join(a.root, "dataset.json")))
     scenes = {j["id"]: j for j in json.load(open(os.path.join(a.root, "scenes.json")))}
@@ -76,6 +78,20 @@ def main():
     fold = np.array([int(hashlib.sha256(r[2].encode()).hexdigest(), 16) % 2 for r in rows])
     pred = np.full(len(rows), -1)
     tr = split == "train"
+    if a.model:
+        ck = torch.load(a.model, map_location="cpu", weights_only=False)
+        net = _net(ck["cin"], len(ACTIONS)).to(DEV)
+        net.load_state_dict(ck["state"])
+        net.eval()
+        pred = predict((net, ck["mu"], ck["sd"]), X)
+        out = {}
+        for r, p_ in zip(rows, pred):
+            out.setdefault(r[0], []).append(ACTIONS[int(p_)])
+        json.dump(out, open(os.path.join(a.root, f"actions_pred_{a.source}.json"), "w"))
+        for s_ in ("train", "test"):
+            k = split == s_
+            print(f"{os.path.basename(a.root)} recogniser from {a.model} ({s_}): {100 * (pred[k] == y[k]).mean():.1f}% of {k.sum()} people")
+        return
     for f in (0, 1):
         m = fit(X[tr & (fold != f)], y[tr & (fold != f)])
         pred[tr & (fold == f)] = predict(m, X[tr & (fold == f)])
