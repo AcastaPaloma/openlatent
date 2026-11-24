@@ -130,3 +130,14 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - Identity is still read at ~59% by video attackers and 86.6% by the 3D-joint attacker: same conclusion as mp,
   movement style leaks. Re-performance is the fix being tested.
 - Re-performance: mv_random 1,000/1,728 items, mp 300/900 scenes. Perception benchmark 37/240 clips.
+
+## 2026-11-24 09:40: from oracle to predicted actions
+- No failures, no new results (mv raw/baselines running). Re-performance: mv_random 1,300/1,728, mp 500/900.
+- Re-performance so far uses the TRUE action text. Added `rdemo/recognise.py`: a TCN on canonical 3D joints (6 KTH
+  actions), cross-fitted (train sources in 2 hash folds, test by the full-train model) so no item is labelled by a
+  model that saw its take. `rdemo.resynth --action pred` re-performs from those labels (arm `__resynth_pred`),
+  reusing the oracle motion wherever the prediction is right (same path, same prompt, same seed).
+- `rdemo/pred_chain.sh` runs recogniser -> waits for the oracle re-performance -> predicted re-performance -> video
+  evaluation (+ 3D-joint attack on mv_random). tmux `pred` on both hosts.
+- Open vocabulary (arbitrary uploads) needs TMR text-motion retrieval, which needs Kimodo's LLM2Vec / Llama-3 text
+  encoder. Not used yet: GOAL constraint says to ask before using the ungated Llama mirror.
