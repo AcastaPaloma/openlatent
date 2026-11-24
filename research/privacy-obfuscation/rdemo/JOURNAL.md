@@ -279,3 +279,21 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - Demo drawing: OpenCV antialiased lines (Pillow fallback where cv2 is missing): 0.16 s for 2 people x 100 frames
   (was ~1.2 s for two videos). End-to-end on the 12 s KTH clip 0.87x real time while the KTH chain shares the A100.
 - KTH perception 700/2,391; mv_random perception benchmark 180/240.
+
+## 2026-11-24 11:15: perception benchmark (real pipeline vs ground truth), 240 mv_random test clips
+| camera elevation | clips | people found | PA-MPJPE | canonical error | up (gravity) error, median |
+|---|---:|---:|---:|---:|---:|
+| low (< 15 deg) | 99 | 100% | 10.5 cm | 18.0 cm | 16.3 deg |
+| mid (15-35) | 75 | 100% | 12.0 cm | 18.2 cm | 15.5 deg |
+| high (>= 35, ceiling corner) | 66 | 98.5% | 15.2 cm | 23.2 cm | 26.0 deg |
+| all | 240 | 99.6% | 12.9 cm | 20.3 cm | 17.4 deg |
+- Detection is not the problem (99.6% found, from any angle). Pose shape (PA-MPJPE 13 cm) is typical for a
+  VideoPose3D-class lifter. The canonical error (20 cm) is dominated by gravity, worst from high cameras.
+- Caveat: on these renders the floor is image-space texture, so the DepthPro2 floor is rejected and gravity comes from
+  the lifted body axis alone; on real floors (KTH grass) the floor agreed within ~25 deg and is used. These numbers
+  are therefore a pessimistic bound for gravity.
+- For re-performance the gravity error matters less than for the stick of the real motion: only the ground-plane path
+  and the action label are kept, and canonicalisation re-levels the regenerated body.
+- mv_ownroom pose: action 75.5 (U 85), identity 46.0 (P 58), the same as mv_random pose: the 2D stick also drops the
+  room.
+- KTH perception 1,200/2,391 (nobody missed so far).
