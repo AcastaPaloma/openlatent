@@ -61,8 +61,9 @@ Identity = top-1 of the strongest attacker retrained on the release (higher is w
 
 - **Not "anonymous"**: privacy is measured against the attackers tried (retrained frame, video, skeleton and 3D-joint
   networks). An attacker family we did not try could do better.
-- **Actions outside the recogniser's vocabulary**: the demo recognises KTH's 6 actions. Arbitrary uploads need
-  open-vocabulary recognition and prompts (Kimodo's TMR + text encoder; the Llama-3 mirror is pending a decision).
+- **Actions outside the recogniser's vocabulary**: the demo recognises KTH's 6 actions reliably (92% on real KTH).
+  Open-vocabulary recognition (TMR over 203 prompts) works on clean motion (80% / top-5 80%) but not yet on perceived
+  motion (~30% on KTH's 6): perception noise; experimental switch RDEMO_OPEN=1.
 - **Object-centric activity** (Charades): a skeleton keeps ~30% of the action signal; no skeleton release, including
   re-performance, shows the cup or the door.
 - **Coverage gaps**: KTH running clips where the runner crosses the frame are left out (210 of 2,391); gravity from
@@ -72,6 +73,6 @@ Identity = top-1 of the strongest attacker retrained on the release (higher is w
 
 ## Open
 
-Open-vocabulary actions (decision), Charades re-performance (needs prompts for object actions), KTH windows centred on the person, other
+Open-vocabulary on perceived motion (motion refiner or stronger 3D pose), Charades re-performance (needs prompts for object actions), KTH windows centred on the person, other
 attacker families (gait recognition networks), and a held-out-person test in the demo (two uploads of the same
 person).

@@ -88,6 +88,13 @@ class Obfuscator:
         self.B, self.phrases, self.steps = B, dict(PHRASES), steps
         self.perceiver = Pc.Perceiver(depth="b")
         self.rec = Recogniser(recogniser)
+        # RDEMO_OPEN=1: open-vocabulary actions via TMR over the 203-prompt bank (rdemo.openvocab). Experimental: 80% on
+        # ground-truth motion but ~30% on perceived motion (JOURNAL 2026-11-24 22:00); the closed 6-action recogniser
+        # (92% on real KTH) stays the default.
+        self.open = None
+        if os.environ.get("RDEMO_OPEN") == "1":
+            from ..openvocab import TMRRecogniser
+            self.open = TMRRecogniser()
         self.kimodo, _ = load_kimodo(os.path.join(gen, "text"), with_llm=False)
         self.body = B.Body()
         self.neutral = P.load(os.path.join(gen, "personas.json"))[0].only()
@@ -100,7 +107,8 @@ class Obfuscator:
         from ..resynth import path30, root_constraints
         paths = [path30(c) for c in canons]
         torch.manual_seed(seed)
-        o = self.kimodo([f"A person {self.phrases[a]}." for a in actions], len(paths[0]),
+        prompts = [a if a.startswith("A person") else f"A person {self.phrases[a]}." for a in actions]
+        o = self.kimodo(prompts, len(paths[0]),
                         constraint_lst=[root_constraints(self.kimodo, r) for r in paths], num_denoising_steps=self.steps,
                         num_samples=len(paths), post_processing=postprocess_available(), return_numpy=True)
         out = []
@@ -155,7 +163,13 @@ class Obfuscator:
                 probs = [self.rec(c) for c in canon]
                 tm["recognise"] = time.time() - t
                 t = time.time()
-                re = self.reperform_many(canon, [max(pr, key=pr.get) for pr in probs], seed=w0 * 31)
+                if self.open is not None:  # the recognised prompt itself is the text Kimodo performs
+                    tops = [self.open(c)[0] for c in canon]
+                    acts = [t[1] for t in tops]
+                    probs = [{t[1]: t[2]} for t in tops]
+                else:
+                    acts = [max(pr, key=pr.get) for pr in probs]
+                re = self.reperform_many(canon, acts, seed=w0 * 31)
                 tm["reperform"] = time.time() - t
                 t = time.time()
                 real, _ = skel.render_canonical(people, H, W)

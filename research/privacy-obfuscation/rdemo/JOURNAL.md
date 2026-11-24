@@ -695,3 +695,26 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - In real homes the view-free stick is the most private release measured (P 89) and BDQ the least (P 35, lower
   utility too). Skeleton releases lose most of Charades' object-centric action signal (U 34-44).
 - Nothing is running now except the demo server (A100, tmux `demo`). Both hosts' GPUs are free.
+
+## 2026-11-24 22:00: open-vocabulary actions with TMR (user approved the Llama-3 mirror)
+- Kimodo's text-encoder tree installed on the A100 from the ungated Llama-3-8B-Instruct mirror (vm_setup.sh checks
+  every shard's SHA-256 against meta-llama's; Llama 3 Community License). 203-prompt bank (`rdemo/openvocab.py`):
+  KTH 6 + kimodo_lab's 40 open prompts + Charades' 157 classes, embedded for Kimodo generation and for TMR.
+- TMR reads SOMA-30 joint positions at 30 fps; `to_soma30` maps our H36M-17 (copy, interpolate along bones, extend
+  hands/toes) and resamples 25 -> 30 fps.
+| TMR input (KTH actions) | top-1 among KTH's 6 (chance 16.7) | top-1 / top-5 among 203 prompts |
+|---|---:|---:|
+| synthetic ground-truth joints (via H36M-17 -> SOMA-30) | **80.2%** | 49.5% / 79.7% |
+| synthetic, perceived (same pipeline as real) | 30.1% | 0.0% / 2.9% |
+| real KTH, perceived | 27.5% | 2.5% / 12.0% |
+- The mapping is not the problem (80% zero-shot on clean motion, mostly jogging<->running confusion). Perceived 3D
+  motion is: 13 cm PA-MPJPE and gravity error move it off TMR's mocap distribution. Tried and ruled out: temporal
+  smoothing (sigma 2/4: no change), root-path smoothing (no change), body tilt (median 6.8 deg), wrist positions
+  (match GT); wrist speeds are inflated on perceived motion (jitter in depth), smoothing did not recover TMR.
+- A recogniser TRAINED on perceived joints reads them fine (92.4% on KTH), so the information is there; zero-shot TMR
+  just cannot see it through perception noise.
+- Demo: `RDEMO_OPEN=1` switches to TMR prompts (experimental; KTH boxing -> 'A person is holding a blanket.' in every
+  window); default stays the closed 6-action recogniser. Speed unchanged (1.45x real time).
+- Fix options: (a) a motion refiner trained on synthetic pairs (perceived -> ground truth joints; no action labels,
+  so open vocabulary is kept), applied before TMR; (b) a stronger 3D pose model (e.g. rtmlib RTMPose3d, or a body-mesh
+  model) to shrink the perception gap.
