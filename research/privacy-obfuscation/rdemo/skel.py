@@ -125,6 +125,11 @@ def project(points, cams, f, H, W):
 def draw(j2d, H, W, width=None, depth=None):
     """list of (T,17,2) pixel skeletons -> (T,H,W,3) uint8 white sticks on black (antialiased). With `depth` (list of
     (T,17)) nearer people are drawn last so occlusion order is right."""
+    try:  # OpenCV's antialiased lines: ~20x faster than supersampled Pillow (the demo's drawing budget)
+        import cv2
+        return _draw_cv2(cv2, j2d, H, W, width, depth)
+    except ImportError:
+        pass
     from PIL import Image, ImageDraw
     T = j2d[0].shape[0]
     ss = 3  # draw at 3x and box-filter down: antialiased lines with only Pillow
@@ -141,6 +146,23 @@ def draw(j2d, H, W, width=None, depth=None):
             for a, b in LIMBS:
                 dr.line([tuple(pts[a]), tuple(pts[b])], fill=255, width=width * ss)
         out[t] = np.asarray(im, np.float32).reshape(H, ss, W, ss).mean((1, 3)).astype(np.uint8)
+    return np.repeat(out[..., None], 3, -1)
+
+
+def _draw_cv2(cv2, j2d, H, W, width, depth):
+    T = j2d[0].shape[0]
+    width = width or max(1, int(round(H / 80)))
+    out = np.zeros((T, H, W), np.uint8)
+    sh = 4
+    for t in range(T):
+        order = range(len(j2d)) if depth is None else np.argsort([-np.mean(d[t]) for d in depth])
+        for p in order:
+            pts = j2d[p][t]
+            if not np.isfinite(pts).all():
+                continue
+            q = np.round(pts * (1 << sh)).astype(np.int64)
+            for a, b in LIMBS:
+                cv2.line(out[t], (int(q[a, 0]), int(q[a, 1])), (int(q[b, 0]), int(q[b, 1])), 255, width, cv2.LINE_AA, sh)
     return np.repeat(out[..., None], 3, -1)
 
 

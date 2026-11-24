@@ -262,3 +262,20 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - A6000 host is oversubscribed (4 queue evaluations + re-performance evaluation + predicted-action chain + perception
   benchmark on 4 GPUs): the mv_random re-performance video evaluation is only at its action model; perception
   benchmark 60/240 at ~9 s per clip. No failures.
+
+## 2026-11-24 11:05: re-performance confirmed by video attackers on mv_random; demo drawing 7x faster
+| mv_random arm | action | U | identity (worst video attacker) | P | 3D-joint attacker identity / action |
+|---|---:|---:|---:|---:|---:|
+| raw | 84.9 | 100 | 99.8 | 0 | 99.0 / 92.0 (true joints) |
+| pose (2D stick) | 75.0 | 86 | 44.1 | 60 | - |
+| canon3d_gt (real motion) | 91.1 | 109 | 58.9 | 44 | 86.6 / 91.7 |
+| bdq_down32 | 58.0 | 61 | 12.0 | 94 | - |
+| **resynth_gt** (oracle action) | **91.7** | **110** | **12.5** | **93** | **10.6 / 92.4** |
+| resynth_pred (cross-fitted recogniser) | (evaluating) | | | | **11.8 / 86.3** |
+(chance: identity 6.2, action 16.7)
+- Video attackers agree with the 3D-joint attacker: re-performance hides people as well as the best learned pool
+  (BDQ x32: 12.0) while keeping the action better than raw video (91.7 vs 84.9; BDQ keeps 58.0).
+- With predicted actions the 3D-joint attacker still finds 11.8% (chance 6.2) and the action drops 6 points.
+- Demo drawing: OpenCV antialiased lines (Pillow fallback where cv2 is missing): 0.16 s for 2 people x 100 frames
+  (was ~1.2 s for two videos). End-to-end on the 12 s KTH clip 0.87x real time while the KTH chain shares the A100.
+- KTH perception 700/2,391; mv_random perception benchmark 180/240.
