@@ -91,10 +91,14 @@ class Obfuscator:
         # RDEMO_OPEN=1: open-vocabulary actions via TMR over the 203-prompt bank (rdemo.openvocab). Experimental: 80% on
         # ground-truth motion but ~30% on perceived motion (JOURNAL 2026-11-24 22:00); the closed 6-action recogniser
         # (92% on real KTH) stays the default.
-        self.open = None
+        self.open = self.refiner = None
         if os.environ.get("RDEMO_OPEN") == "1":
             from ..openvocab import TMRRecogniser
             self.open = TMRRecogniser()
+            ref = os.environ.get("RDEMO_REFINER", os.path.expanduser("~/klab/rd/refiner.pt"))
+            if os.path.exists(ref):  # perceived -> clean motion before TMR (recognition only; the released path is unchanged)
+                from ..refiner import load
+                self.refiner = load(ref)
         self.kimodo, _ = load_kimodo(os.path.join(gen, "text"), with_llm=False)
         self.body = B.Body()
         self.neutral = P.load(os.path.join(gen, "personas.json"))[0].only()
@@ -164,7 +168,11 @@ class Obfuscator:
                 tm["recognise"] = time.time() - t
                 t = time.time()
                 if self.open is not None:  # the recognised prompt itself is the text Kimodo performs
-                    tops = [self.open(c)[0] for c in canon]
+                    if self.refiner is not None:
+                        from ..refiner import refine
+                        tops = [self.open(refine(self.refiner, c))[0] for c in canon]
+                    else:
+                        tops = [self.open(c)[0] for c in canon]
                     acts = [t[1] for t in tops]
                     probs = [{t[1]: t[2]} for t in tops]
                 else:

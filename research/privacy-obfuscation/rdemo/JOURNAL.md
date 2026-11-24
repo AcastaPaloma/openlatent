@@ -733,3 +733,21 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
   203 prompts 2.9 -> 17.6% (synthetic perceived), 12.0 -> 24.2% (KTH); 6-way unchanged (27-32%).
 - Full run chained: perception done -> 60-epoch training on all three sets (tmux `refiner`, A6000) -> copied to the
   A100 -> TMR benchmark (laptop relay).
+
+## 2026-11-24 22:35: full motion refiner: real gain, not yet enough for open vocabulary on real footage
+- Perception over all 5,184 mv clips finished faster than estimated (22:20); refiner trained 60 epochs on the three
+  sets' train splits (2 min). Held-out synthetic test: body error 33.3 -> 9.4 cm, root path 173.5 -> 79.3 cm.
+| TMR input | among KTH's 6 | top-1 of 203 | top-5 of 203 |
+|---|---:|---:|---:|
+| synthetic perceived, before -> after refiner | 30.1 -> **37.2** | 0.0 -> 13.0 | 2.9 -> **27.6** |
+| real KTH perceived, before -> after | 27.5 -> **31.5** | 2.5 -> 6.5 | 12.0 -> **33.8** |
+| clean ground truth (check), before -> after | 80.2 -> 69.8 | 49.5 -> 40.7 | 79.7 -> 76.5 |
+- Clear gains in ranking (top-5 x3 to x10), small in the 6-way pick; the refiner costs some accuracy on clean input it
+  never saw. On KTH the remaining errors are boxing -> handwaving and walking -> running: the synthetic-to-real gap
+  again (the refiner only saw synthetic perception errors).
+- Demo: RDEMO_OPEN=1 now refines before TMR (recognition only; the released path is unchanged, so privacy numbers
+  hold). KTH boxing 24 s: 'opening a laptop', 'waves both arms above their head' x2, 'opening a book' (was 'holding a
+  blanket' x4). Still experimental; the closed 6-action recogniser (92.4%) stays the default.
+- Next lever for real footage: real training data with 3D ground truth from varied cameras (refiner) and with
+  identities (privacy evaluation). User asked for open datasets with varied camera placement, people count and video
+  type.
