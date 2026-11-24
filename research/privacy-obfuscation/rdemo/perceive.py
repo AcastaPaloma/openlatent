@@ -226,6 +226,33 @@ def floor_plane(depth, f, person_boxes, iters=300, tol=0.04, seed=0):
     return n.astype(np.float32), float(abs(d)), float(inl.mean())
 
 
+def _depth_at(d, xy, r=1):
+    H, W = d.shape
+    x, y = int(round(float(xy[0]))), int(round(float(xy[1])))
+    patch = d[max(0, y - r):min(H, y + r + 1), max(0, x - r):min(W, x + r + 1)]
+    return float(np.nanmedian(patch)) if patch.size else np.nan
+
+
+def body_up(tracks, rels, depths):
+    """World up in camera coords from the people themselves: the mean thorax-minus-ankles direction of the lifted poses
+    (2D->3D lifting gets the tilt but often mirrors it toward/away from the camera), with that sign settled by metric
+    depth: seen from above the head is nearer than the feet. -> (unit vector or None, n votes for the sign)."""
+    if not rels:
+        return None, 0
+    v = np.mean([(r[:, 8] - (r[:, 3] + r[:, 6]) / 2).mean(0) for r in rels], 0)
+    u = v / (np.linalg.norm(v) + 1e-9)
+    votes = []
+    for tr in tracks:
+        for t, d in depths.items():
+            dh = _depth_at(d, tr["kp"][t, 0], 2)
+            da = np.nanmean([_depth_at(d, tr["kp"][t, 15], 2), _depth_at(d, tr["kp"][t, 16], 2)])
+            if np.isfinite(dh) and np.isfinite(da) and abs(dh - da) > 0.05:
+                votes.append(np.sign(dh - da))  # head farther than feet -> camera below -> up has +z
+    if votes and np.sign(np.sum(votes)) != np.sign(u[2]) and abs(u[2]) > 0.05:
+        u[2] = -u[2]
+    return u.astype(np.float32), len(votes)
+
+
 def cam_to_world(up):
     """Rotation whose rows are world x, y (up), z (toward the camera) in camera coords."""
     up = up / np.linalg.norm(up)
@@ -241,10 +268,13 @@ class Perceiver:
         self.pose2d, self.lifter = Pose2D(), Lifter()
         self.depth = Depth(depth) if depth else None
 
-    def __call__(self, frames, gravity="depth", f_px=None, up_gt=None, every=10):
+    def __call__(self, frames, gravity="fused", f_px=None, up_gt=None, every=10):
         """frames (T,H,W,3) RGB -> dict(people [(T,17,3) world], tracks, up, f, timing). f_px None = estimated.
 
-        gravity  depth  floor normal from DepthPro2 (fallback: level camera when no floor is found)
+        gravity  fused  body axis of the lifted people (sign from DepthPro2 depth), replaced by the DepthPro2 floor
+                        normal when the two agree within 20 deg (default)
+                 depth  floor normal from DepthPro2 only (fallback: level camera when no floor is found)
+                 body   body axis only
                  level  assume a level camera (what a 2D pipeline implicitly does)
                  gt     `up_gt` given (synthetic oracle, for ablation)"""
         T, H, W = frames.shape[:3]
@@ -262,15 +292,25 @@ class Perceiver:
             d, fd = self.depth(frames[keys], f_px=f_px)
             f = f or fd
             depths = dict(zip(keys, d))
-            if gravity == "depth":
-                ups = []
-                for t in keys:
-                    fp = floor_plane(depths[t], f, [_box(tr["kp"][t]) for tr in tracks])
-                    if fp is not None and fp[2] > 0.05:
-                        ups.append(fp[0])  # the floor normal, oriented to image-up (-y), is world up in camera coords
-                if ups:
-                    u = np.median(np.stack(ups), 0)
-                    up = (u / np.linalg.norm(u)).astype(np.float32)
+            ups = []
+            for t in keys:
+                fp = floor_plane(depths[t], f, [_box(tr["kp"][t]) for tr in tracks])
+                if fp is not None and fp[2] > 0.05:
+                    ups.append(fp[0])  # the floor normal, oriented to image-up (-y), is world up in camera coords
+            floor_up = None
+            if ups:
+                u = np.median(np.stack(ups), 0)
+                floor_up = (u / np.linalg.norm(u)).astype(np.float32)
+            bup, _ = body_up(tracks, rel, depths)
+            ang = lambda a, b: float(np.degrees(np.arccos(np.clip(a @ b, -1, 1))))  # noqa: E731
+            if gravity == "depth" and floor_up is not None:
+                up = floor_up
+            elif gravity == "body" and bup is not None:
+                up = bup
+            elif gravity == "fused":
+                # the floor plane is precise when it is a real floor; trust it only where the people agree with it
+                up = floor_up if (floor_up is not None and bup is not None and ang(floor_up, bup) < 20) else (bup if bup is not None else up)
+            tm["floor_vs_body_deg"] = None if floor_up is None or bup is None else ang(floor_up, bup)
         if gravity == "gt" and up_gt is not None:
             up = np.asarray(up_gt, np.float32)
         tm["depth"] = time.time() - t0
@@ -345,7 +385,7 @@ def _yaw_aligned_err(a, b):
     return best
 
 
-def bench(root, n_max=240, gravity="depth", depth_size="b", save=True, known_f=False):
+def bench(root, n_max=240, gravity="fused", depth_size="b", save=True, known_f=False):
     from . import skel
     spec = json.load(open(os.path.join(root, "dataset.json")))
     items = [it for it in spec["items"] if it["split"] == "test"]
@@ -421,7 +461,7 @@ def main():
     a = sub.add_parser("bench")
     a.add_argument("root")
     a.add_argument("--max", type=int, default=240)
-    a.add_argument("--gravity", default="depth", choices=["depth", "level", "gt"])
+    a.add_argument("--gravity", default="fused", choices=["fused", "depth", "body", "level", "gt"])
     a.add_argument("--depth-size", default="b")
     a.add_argument("--known-f", action="store_true", help="give the true focal length (default: DepthPro2 estimates it)")
     a = sub.add_parser("video")

@@ -21,3 +21,40 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - OPEN BUG 2: onnxruntime-gpu wants CUDA 13, so rtmlib runs on CPU (~40 s per clip). Fix: pin onnxruntime-gpu 1.22
   (CUDA 12) or use torchvision Keypoint R-CNN.
 - `rdemo/traceattack.py` written (3D-joint attacker on canonical releases), not run yet.
+
+## 2026-11-24 08:45: round 1 running; first multi-person numbers; gravity fixed on the smoke clips
+- Kimodo finished all 1,152 motions at 07:36. Rendering: mp (900 scenes) in 15 min on the A100; mv_random, mv_cross,
+  mv_ownroom, mv_none (5,760 clips) in 53 min on the A6000 host. Profiles done; mp queue 3/7 done, mv queue 0/23
+  started 08:42.
+- `rdemo.run status` crashed on multilabel results (utility dicts carry `test_ids`); fixed.
+
+### mp (2-3 people per scene; secret = who is present, mAP over 16, chance 15.6; utility = which actions, mAP over 6)
+| arm | action mAP | U | identity mAP (worst attacker) | P |
+|---|---:|---:|---:|---:|
+| raw | 77.9 | 100 | 97.8 (retrained R3D-18) | 0 |
+| canon3d_gt (view-free 3D sticks, one tile per person) | 96.5 | 145 | 73.8 (retrained R3D-18) | 29 |
+| bdq_down32 (learned BDQ, x32 pool) | 52.8 | 40 | 21.4 (retrained R3D-18) | 93 |
+- The view-free stick figure is the best for the task, better than raw video (96.5 vs 77.9 mAP): one clean,
+  same-sized, same-angle tile per person is easier to read than three small people in a random room.
+- It is NOT private: who is present is still read at 73.8 mAP (chance 15.6). Body shape, clothes, room and camera
+  are gone, so what is left is how people move (style, habit, tempo), as kimodo_lab found for single people (~42%).
+  This is the main problem for the demo.
+- BDQ hides people (21.4, near chance) but loses 60% of the action signal: the old trade-off.
+- Next arm to test: Kimodo re-performance (kimodo_lab finding 5: identity at chance, action kept), i.e. recognise
+  the action and root path from the canonical skeleton and regenerate the motion on a neutral body; plus cheaper
+  style filters (temporal smoothing, tempo normalisation, per-joint posture offsets removed).
+
+### perception (rdemo/perceive.py), smoke clips (4 clips, 5 people)
+- The DepthPro2 floor plane fails on the synthetic renders for a renderer reason: the floor texture is pasted in
+  image space without perspective, so DepthPro2 sees a flat wall (constant depth top to bottom). On the level
+  camera, where the floor has shading perspective, it is accurate (6.5 deg).
+- The lifted body axis gets the tilt magnitude right but mirrors it toward/away from the camera (2D->3D depth
+  ambiguity). New default gravity `fused`: body axis, sign from DepthPro2 depth (head vs feet), replaced by the floor
+  normal when the two agree within 20 deg.
+| gravity | up error (median) | canonical joint error |
+|---|---:|---:|
+| floor plane only (`depth`) | 62 deg | 37.8 cm |
+| assume level camera | 25.7 deg | 15.8 cm |
+| body axis (`body`) / fused | 3.3 / 6.5 deg low cams, 19 deg high cams | 19.2 cm |
+- onnxruntime-gpu pinned to 1.22 (CUDA 12). 2D pose still dominates time (7-23 s per 4 s clip) on the shared A100.
+- Full benchmark (240 mv_random test clips, fused) queued on A6000 GPU 0 after its perception venv installs.

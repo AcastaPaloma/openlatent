@@ -101,13 +101,15 @@ def _worst(res, secret="identity", protocol="within"):
     best, who = None, None
     for kind in ("retrained", "frozen"):
         for arch, v in r.get(kind, {}).items():
+            if not (isinstance(v, dict) and "score" in v):
+                continue
             if best is None or v["score"] > best:
                 best, who = v["score"], f"{kind}/{arch}"
     return best, who
 
 
 def _util(res):
-    u = res.get("utility", {}).get("action", {})
+    u = {k: v for k, v in res.get("utility", {}).get("action", {}).items() if isinstance(v, dict) and "score" in v}
     if not u:
         return None, None
     arch = max(u, key=lambda k: u[k]["score"])
