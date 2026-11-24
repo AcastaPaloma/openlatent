@@ -151,3 +151,12 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - mv_none raw: action 87.5, identity 6.8 (chance 6.2). The no-identity control passes on raw video too.
   canon3d_gt on the same set reads the action better than raw (93.8 vs 87.5).
 - Re-performance: mv_random 1,600/1,728, mp 600/900. mv queue 6/23 done.
+
+## 2026-11-24 09:55: mv_random re-performance done; evaluation + joint attack under way
+- Oracle re-performance of mv_random finished 09:45 (576 takes, ~4 s each, 56 min). Video evaluation started on
+  A6000 GPU 3; joint export for the 3D-joint attack at 346/1,728 items, attack follows automatically.
+- Predicted-action re-performance of mv_random started (200/1,728). mp oracle re-performance 700/900.
+- Visual check (raw | canonical real motion | re-performed, 4 takes x 3 times): actions read correctly (walk, box,
+  wave above head, run) with a different, neutral manner; facing differs from the original but the renderer's yaw
+  normalisation absorbs it.
+- No failures. mv queue 7/23; perception benchmark 77/240 clips.
