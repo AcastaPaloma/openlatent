@@ -280,7 +280,7 @@ class Perceiver:
         """frames (T,H,W,3) RGB -> dict(people [(T,17,3) world], tracks, up, f, timing). f_px None = estimated.
 
         gravity  fused  body axis of the lifted people (sign from DepthPro2 depth), replaced by the DepthPro2 floor
-                        normal when the two agree within 20 deg (default)
+                        normal when the two agree within 40 deg (default)
                  depth  floor normal from DepthPro2 only (fallback: level camera when no floor is found)
                  body   body axis only
                  level  assume a level camera (what a 2D pipeline implicitly does)
@@ -317,7 +317,9 @@ class Perceiver:
                 up = bup
             elif gravity == "fused":
                 # the floor plane is precise when it is a real floor; trust it only where the people agree with it
-                up = floor_up if (floor_up is not None and bup is not None and ang(floor_up, bup) < 20) else (bup if bup is not None else up)
+                # (40 deg: real floors agree with lifted bodies within ~25 deg, e.g. KTH grass; the synthetic renders'
+                # image-space floor texture gives 50-120 deg; lifted bodies lean with the action, so 20 deg was too tight)
+                up = floor_up if (floor_up is not None and bup is not None and ang(floor_up, bup) < 40) else (bup if bup is not None else up)
             tm["floor_vs_body_deg"] = None if floor_up is None or bup is None else ang(floor_up, bup)
         if gravity == "gt" and up_gt is not None:
             up = np.asarray(up_gt, np.float32)

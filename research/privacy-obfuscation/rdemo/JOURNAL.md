@@ -239,3 +239,18 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
   eigen solve: 37.4 s -> 1.34 s per 4 s clip (2D pose 0.78 s, depth 0.55 s, lifting <0.1 s) on the A100, i.e.
   ~3x faster than real time, identical accuracy on the smoke clips (canonical error 17.7 cm, up error 7.2 deg).
 - KTH chain restarted (resumes), expected ~1 h for 2,391 clips; mv_random perception benchmark restarted.
+
+## 2026-11-24 11:00: first end-to-end demo run on real video
+- `rdemo/demo/pipeline.py`: video -> 25 fps, short side 240 -> 4 s windows -> perception -> view-free canonical
+  motion -> action recogniser -> Kimodo re-performance (30 steps) -> one tile per person. Kimodo + SOMA-X installed
+  into ~/percep/venv311 so the whole chain runs in one process.
+- KTH person01 boxing, 12 s: 12.7 s to process (0.94x real time; per 4 s window ~1.6 s perception, ~2.0 s Kimodo,
+  ~1.2 s drawing two videos). Real time needs a faster drawer and fewer Kimodo steps.
+- Bug on real footage: the view-free stick leaned ~20 deg. On KTH grass the DepthPro2 floor and the lifted body axis
+  disagree by 24-27 deg, over the fused rule's 20 deg, so the leaning body axis was used. Threshold now 40 deg (the
+  synthetic poster floors disagree by 50-120 deg, still rejected). After the fix the figure is upright.
+- New problem: with upright input the recogniser trained on SYNTHETIC ground-truth joints gets 1 of 3 windows right
+  (boxing; then 'walking', 'handclapping'). Synthetic-GT -> perceived-real transfer is weak. Options: train it on
+  perceived joints (KTH train split, or perceived synthetic clips), or open-vocabulary retrieval (TMR, needs the
+  Llama text encoder: waiting on the user). The KTH chain (restarted from scratch with the 40 deg rule) will report
+  the recogniser's accuracy on all 2,391 clips.
