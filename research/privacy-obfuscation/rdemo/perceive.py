@@ -228,8 +228,8 @@ def floor_plane(depth, f, person_boxes, iters=300, tol=0.04, seed=0):
     # least-squares refit on inliers
     Q = P[inl]
     c = Q.mean(0)
-    _, _, vt = np.linalg.svd(Q - c)
-    n = vt[2] if vt[2][1] < 0 else -vt[2]
+    w, v = np.linalg.eigh((Q - c).T @ (Q - c))  # 3x3: the plane normal is the smallest-variance direction
+    n = v[:, 0] if v[1, 0] < 0 else -v[:, 0]
     d = -n @ c
     return n.astype(np.float32), float(abs(d)), float(inl.mean())
 
