@@ -520,3 +520,9 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 ## 2026-11-24 15:25: check-in
 - No new results, no failures. Charades perception 9,644/9,848 (merge, profile and evaluations follow). KTH 2D stick
   and synthetic-recogniser re-performance still evaluating.
+
+## 2026-11-24 15:35: Charades perceived and merged
+- Charades perception done (15:26): 9,715 videos usable or tried; 128 without a person. Merged: 9,115 items from 134
+  actors with >= 6 usable videos (~70/30 split per actor). Profiling now; then the view-free stick arm and the
+  evaluations (raw, stick, 2D stick, BDQ x32) on the 4 A6000 GPUs.
+- KTH 2D stick and synthetic-recogniser re-performance still evaluating on the A100. No failures.
