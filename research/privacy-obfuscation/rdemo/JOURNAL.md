@@ -312,3 +312,11 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - Known weak spot visible on the page: the synthetic-trained recogniser mislabels real windows (boxing -> walking ->
   handclapping); waiting on the user's choice (train on real KTH vs TMR with the Llama mirror).
 - KTH perception 1,500+/2,391.
+
+## 2026-11-24 11:35: KTH perception: running clips lose the person
+- KTH perception 2,100/2,391; 218 clips without a usable track: running 210, jogging 8, every other action 0.
+  In KTH 'running' the person crosses the 160-px frame in about a second, so a 4 s window from the subsequence start
+  sees them for less than the tracker's 30% coverage floor. Those clips are left out of every arm (raw included), so
+  comparisons stay paired, but running is under-represented in the KTH results; report it next to them.
+  Fix for later: centre the window on the frames where a person is detected.
+- No failures; A6000 evaluations still running (oversubscribed).
