@@ -526,3 +526,12 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
   actors with >= 6 usable videos (~70/30 split per actor). Profiling now; then the view-free stick arm and the
   evaluations (raw, stick, 2D stick, BDQ x32) on the 4 A6000 GPUs.
 - KTH 2D stick and synthetic-recogniser re-performance still evaluating on the A100. No failures.
+
+## 2026-11-24 15:45: KTH synthetic-recogniser re-performance final; Charades evaluations started
+- KTH resynth_pred (synthetic-trained recogniser): action 55.1 (U 50), worst identity 5.2 (skeleton attacker; chance
+  4.0), P 99. Same privacy as the KTH-trained arm (5.6), half the utility: the recogniser only moves utility.
+- Charades profile (linear probes, 9,115 items, 134 actors): identity raw 65.6 (chance 3.8), cues scene 0.88 >
+  person 0.79 > low-res 0.71: the home names the person. Actions (157, multilabel) raw probe mAP 12.8 (chance 2.8),
+  cues person 0.93, scene 0.43.
+- All four Charades evaluations running in parallel on the A6000 GPUs (view-free stick, raw, 2D stick, BDQ x32).
+  KTH 2D stick still evaluating on the A100. No failures.
