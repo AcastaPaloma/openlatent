@@ -512,3 +512,7 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
   KTH boxing 14.4 s: 18.0 s, 0.80x real time, with the A100 at 99% from the KTH 2D-stick evaluation (sequential
   15-step run under the same load: 0.77x). The real-time check needs a free GPU (after the KTH queue).
 - No failures. KTH: synthetic-recogniser re-performance and 2D stick still evaluating. Charades 8,471/9,848.
+
+## 2026-11-24 15:15: check-in
+- No new results, no failures. KTH: synthetic-recogniser re-performance and 2D stick evaluating. Charades perception
+  9,060/9,848 (the 14:28 'merged: 5790' lines in pipeline.log are the deleted partial run).
