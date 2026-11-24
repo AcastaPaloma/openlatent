@@ -462,3 +462,21 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 ## 2026-11-24 14:25: check-in
 - No new results, no failures. KTH raw and both re-performance arms evaluating; 3D-joint attack exporting the second
   arm's joints. Charades perception 6,116/9,848 (slowed to ~0.5 videos/s: longer decode of 480p sources).
+
+## 2026-11-24 14:40: KTH 3D-joint attacker on perceived real motion; Charades crash fixed
+### KTH, 3D-joint attacker (25 real people, 3 seeds; chance identity 4.0, action 16.7)
+| release | identity top-1 | action top-1 |
+|---|---:|---:|
+| perceived world joints | 47.2 (46.6-48.4) | 93.4 |
+| canonical perceived joints (content of canon3d_lift) | **45.4** (44.3-47.7) | 92.3 |
+| re-performance arms | (joints exporting) | |
+- On real footage the joint attacker names 45% from canonical perceived motion: lower than on synthetic ground truth
+  (86.6) because perception noise blurs style, and higher than the video attackers on the rendered stick (32.8), so
+  the 3D-joint attacker is again the binding one. Canonicalisation removes little (47.2 -> 45.4).
+- KTH raw final: action 94.4, identity 99.3 (frame ResNet-50). KTH 2D stick (pose) evaluating.
+### Charades
+- All 4 perception shards had crashed at their first video decoding to fewer than 100 frames at 25 fps: the 4-8 s
+  window was empty and DepthPro2 got no frames. The chain then merged and started profiling a partial set (5,790).
+  Fixed: short decodes use their last 4 s, under 1 s is skipped, the Perceiver refuses empty clips. Partial merge
+  deleted, chain relaunched (resumes; 6,421 of 9,848 perceived).
+- (A `pkill -f` on the VM matched its own ssh command and dropped the session; nothing else was affected.)

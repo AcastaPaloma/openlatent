@@ -59,7 +59,10 @@ def perceive(cdir, out, shard):
         except Exception as e:  # unreadable video: record and move on
             np.savez_compressed(ex_p, joints3d=np.full((1, T, 17, 3), np.nan, np.float32), error=str(e))
             continue
-        win = fr[T0:T0 + T]
+        win = fr[T0:T0 + T] if len(fr) >= T0 + 25 else fr[-T:]  # short decodes: the last 4 s instead of seconds 4-8
+        if len(win) < 25:  # under a second of video: nothing to release
+            np.savez_compressed(ex_p, joints3d=np.full((1, T, 17, 3), np.nan, np.float32), error=f"{len(fr)} frames")
+            continue
         if len(win) < T:
             win = np.concatenate([win, np.repeat(win[-1:], T - len(win), 0)])
         res = P(win)

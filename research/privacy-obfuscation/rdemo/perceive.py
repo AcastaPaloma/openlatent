@@ -286,6 +286,8 @@ class Perceiver:
                  level  assume a level camera (what a 2D pipeline implicitly does)
                  gt     `up_gt` given (synthetic oracle, for ablation)"""
         T, H, W = frames.shape[:3]
+        if T == 0:
+            raise ValueError("Perceiver: empty clip")
         tm = {}
         t0 = time.time()
         tracks = track(self.pose2d(frames), T)
