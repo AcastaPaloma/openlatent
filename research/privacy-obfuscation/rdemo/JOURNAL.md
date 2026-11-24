@@ -645,3 +645,6 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - charades canon3d_lift final: action mAP 5.2, worst identity 10.7 (R3D-18, within; chance 0.7).
 - charades pose (2D stick) interim: action 6.1, identity 25.7 (R3D-18) / 22.4 (frames): the 2D stick leaks 2.4x more
   than the view-free stick at similar action. Raw and BDQ still running. No failures.
+- Protocols for the Charades view-free stick: within 10.7 (R3D) / 9.0 (frames) / 3.8 (skeleton); cross_scene (attacker
+  tested on room types it never trained on) 9.5 / 9.1 / 2.1. Identity barely drops across room types: what the stick
+  leaks is the person's movement, not the room.
