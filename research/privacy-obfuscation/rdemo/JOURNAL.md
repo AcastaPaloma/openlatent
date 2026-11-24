@@ -360,3 +360,8 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
   privacy depended on rooms being random.
 - KTH re-performance: both arms generating (~300/2,171 each, two Kimodo jobs on the A100, ~50 min).
 - mv queue: 16/23 done; A6000 predicted-action re-performance video evaluation still running.
+
+## 2026-11-24 12:15: check-in
+- No new results, no failures. KTH re-performance 700/2,171 per arm (~35 min left). The mv_random predicted-action
+  re-performance video evaluation is alive, now in its skeleton attacker (1,000/1,664 keypoint sequences). mv queue
+  16/23.
