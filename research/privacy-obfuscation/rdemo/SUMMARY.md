@@ -47,7 +47,8 @@ Identity = top-1 of the strongest attacker retrained on the release (higher is w
 | release | action mAP (chance ~2.8) | identity, video attackers | identity, 3D-joint attacker |
 |---|---:|---:|---:|
 | raw video | 10.8 | 90.0 | 20.5 |
-| view-free stick of the real motion | 5.2 | 10.7 | 14.1 |
+| view-free stick of the real motion | 5.2 (U 34) | 10.7 (P 89) | 14.1 |
+| 2D stick (interim) | 6.1 | 25.7 | - |
 
 ## What the demo can claim
 

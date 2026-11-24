@@ -648,3 +648,8 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - Protocols for the Charades view-free stick: within 10.7 (R3D) / 9.0 (frames) / 3.8 (skeleton); cross_scene (attacker
   tested on room types it never trained on) 9.5 / 9.1 / 2.1. Identity barely drops across room types: what the stick
   leaks is the person's movement, not the room.
+
+## 2026-11-24 18:55: Charades raw final
+- charades raw final: action mAP 10.8, identity 90.0 (R3D-18). View-free stick: U 34, P 89.
+- BDQ x32 interim: action mAP 4.3 (U ~19, below the stick's 34); its identity attackers still running. 2D stick
+  final protocols running. No failures.
