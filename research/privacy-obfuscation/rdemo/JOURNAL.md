@@ -434,3 +434,7 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
   2,107 clips, three jobs sharing the A100). Started the KTH 3D-joint attack early (tmux `ktrace`): exports the
   re-performed joints of both re-performance arms, then attacks perceived world joints, their canonical form and both
   re-performance arms (`trace_kth_early.log`). Charades perception 3,092/9,848.
+
+## 2026-11-24 13:45: check-in
+- No new results, no failures. KTH skeleton attackers 1,000-1,500/2,107; KTH-trained re-performance joints exported
+  831/2,171 for the 3D-joint attack. Charades perception 4,055/9,848.
