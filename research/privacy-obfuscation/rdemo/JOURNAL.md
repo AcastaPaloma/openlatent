@@ -160,3 +160,20 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
   wave above head, run) with a different, neutral manner; facing differs from the original but the renderer's yaw
   normalisation absorbs it.
 - No failures. mv queue 7/23; perception benchmark 77/240 clips.
+
+## 2026-11-24 10:05: raw references for the mv sets: canonical sticks fix the view problem, not privacy
+| set | raw action | canon3d_gt action (U) | raw identity | canon3d_gt identity (P) |
+|---|---:|---:|---:|---:|
+| mv_random (any camera) | 84.9 | 91.1 (109) | 99.8 | 58.9 (44) |
+| mv_cross (train KTH-like views, test high/behind) | **70.1** | **90.6** (138) | 91.1 | 57.8 (39) |
+| mv_ownroom (own room per person) | 85.8 | 91.7 (108) | **100.0** | 59.9 (43) |
+(chance: action 16.7, identity 6.2; worst of retrained frame ResNet-50 / R3D-18)
+- Raw video trained on KTH-like cameras loses 15 points of action on novel views (84.9 -> 70.1); the view-free stick
+  loses 0.5 (91.1 -> 90.6). That is the "side-by-side training is too restrictive" problem, measured and solved
+  for the task.
+- With each person in their own room, raw identity is 100.0: the room alone names them. The stick removes that
+  (59.9, same as random rooms).
+- Privacy of the view-free stick is 39-44: the movement-style leak (3D-joint attacker 86.6%).
+- mp oracle re-performance done (10:00); evaluation running on the A100. mp predicted-action re-performance started.
+  mv_random: re-performance video evaluation running; joint export 800/1,728 for the 3D-joint attack;
+  predicted-action re-performance 600/1,728. mv queue 10/23; perception 83/240.
