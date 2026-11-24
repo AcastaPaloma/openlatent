@@ -438,3 +438,7 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 ## 2026-11-24 13:45: check-in
 - No new results, no failures. KTH skeleton attackers 1,000-1,500/2,107; KTH-trained re-performance joints exported
   831/2,171 for the 3D-joint attack. Charades perception 4,055/9,848.
+
+## 2026-11-24 13:55: check-in
+- No new results, no failures. KTH evaluations still in the skeleton attacker; re-performed joints exported
+  1,671/2,171 (KTH-trained arm) for the 3D-joint attack. Charades perception 4,686/9,848.
