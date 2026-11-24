@@ -76,7 +76,8 @@ def main():
             tr, te = np.arange(len(trg)), np.arange(len(trg), len(its))
         r = {}
         ncls = {t["name"]: len(t["classes"]) for t in spec["targets"]}
-        for target, n in (("identity", ncls["identity"]), ("action", ncls["action"])):
+        multiclass = [t["name"] for t in spec["targets"] if t["kind"] == "multiclass"]  # the TCN head is single-label
+        for target, n in ((t, ncls[t]) for t in ("identity", "action") if t in multiclass):
             y = np.array([it["labels"][target] for it in its])
             accs = [train_eval(X, y, tr, te, n, seed=int(s)) for s in a.seeds.split(",")]
             r[target] = dict(acc=[100 * x[0] for x in accs], ci=[[100 * c for c in x[1]] for x in accs],

@@ -586,3 +586,8 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 ## 2026-11-24 16:55: check-in
 - No new results, no failures. Started the Charades 3D-joint attacker (perceived world joints and canonical joints,
   134 actors) on A6000 GPU 0 alongside the evaluations.
+
+## 2026-11-24 17:05: check-in
+- Charades 3D-joint attack crashed: Charades actions are multilabel and the TCN head is single-label. Fixed
+  (traceattack scores only multiclass targets; for Charades that is identity) and relaunched.
+- Charades video evaluations still running. No other failures.
