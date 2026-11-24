@@ -86,3 +86,23 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - Re-performance generating at ~4 s per person: mv_random 41/576 takes, mp 54/~2,250 people (ETA ~40 min / ~2.5 h).
 - Started the trace attacker (`rdemo.traceattack`, 3 seeds) on mv_random: world_gt vs canon_gt 3D joints.
 - Perception benchmark on A6000 GPU 3: models downloaded, no clip finished yet.
+
+## 2026-11-24 09:05: movement style confirmed as the identity; control passes
+### Trace attacker on 3D joints (mv_random, 16 people, 3 seeds, TCN on joint traces)
+| release | identity top-1 | action top-1 |
+|---|---:|---:|
+| true world joints | 99.0 (98.6-99.3) | 92.0 |
+| view-free canonical joints (canon3d_gt's content) | **86.6** (84.4-88.0) | 91.7 |
+(chance: identity 6.2, action 16.7)
+- Canonicalisation (template bones, stride rescaled, feet on the floor, fixed yaw) removes only 13 of 93 points of
+  identity above chance. An attacker who lifts our stick figures to 3D names 87% of people. Movement style is the
+  identity here; no release that keeps the person's own motion can be private against this attacker.
+- Action is unchanged (92.0 -> 91.7): canonicalisation costs nothing for the task.
+### Video attackers
+- mv_none (no identity channel) under canon3d_gt: identity 6.8, chance 6.2: the control passes, so anything above
+  chance on the other sets is a real leak, not a rendering artefact. Action 93.8.
+- mp round 1 complete: pose_canon (2D canonical stick) action mAP 66.1 (U 72), identity 21.6 (P 93). Like `pose`
+  and the true-camera 3D stick, its privacy rests on nuisance a lifting attacker removes (see the trace result).
+### Running
+- Re-performance (the style-removal arm): mp 243 motions / 97 of 900 scenes; mv_random ~500 of 1,728 items.
+- mv queue: 1 of 23 done; perception benchmark ~1 clip per 50 s on a shared GPU (240 clips ~3.5 h).
