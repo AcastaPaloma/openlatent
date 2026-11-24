@@ -61,9 +61,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("root")
     ap.add_argument("--source", default="gt", choices=["gt"])
+    ap.add_argument("--tag", default=None, help="write actions_pred_<tag>.json / recogniser_<tag>.pt instead of <source>")
     ap.add_argument("--model", default=None, help="apply this saved recogniser to every item (no training), e.g. the one "
                                                    "trained on synthetic people, applied to real footage")
     a = ap.parse_args()
+    tag = a.tag or a.source
     spec = json.load(open(os.path.join(a.root, "dataset.json")))
     scenes = {j["id"]: j for j in json.load(open(os.path.join(a.root, "scenes.json")))}
     rows = []  # (item id, member k, source, split, features, label)
@@ -87,7 +89,7 @@ def main():
         out = {}
         for r, p_ in zip(rows, pred):
             out.setdefault(r[0], []).append(ACTIONS[int(p_)])
-        json.dump(out, open(os.path.join(a.root, f"actions_pred_{a.source}.json"), "w"))
+        json.dump(out, open(os.path.join(a.root, f"actions_pred_{tag}.json"), "w"))
         for s_ in ("train", "test"):
             k = split == s_
             print(f"{os.path.basename(a.root)} recogniser from {a.model} ({s_}): {100 * (pred[k] == y[k]).mean():.1f}% of {k.sum()} people")
@@ -98,11 +100,11 @@ def main():
     m = fit(X[tr], y[tr])
     pred[~tr] = predict(m, X[~tr])
     torch.save(dict(state=m[0].state_dict(), mu=m[1], sd=m[2], actions=ACTIONS, cin=X.shape[-1]),
-               os.path.join(a.root, f"recogniser_{a.source}.pt"))
+               os.path.join(a.root, f"recogniser_{tag}.pt"))
     out = {}
     for r, p in zip(rows, pred):
         out.setdefault(r[0], []).append(ACTIONS[int(p)])
-    json.dump(out, open(os.path.join(a.root, f"actions_pred_{a.source}.json"), "w"))
+    json.dump(out, open(os.path.join(a.root, f"actions_pred_{tag}.json"), "w"))
     for s in ("train", "test"):
         k = split == s
         print(f"{os.path.basename(a.root)} recogniser ({s}, cross-fitted): {100 * (pred[k] == y[k]).mean():.1f}% of {k.sum()} people")

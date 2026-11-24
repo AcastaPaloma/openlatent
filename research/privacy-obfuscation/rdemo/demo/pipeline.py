@@ -4,7 +4,8 @@ Kimodo installed; GPU).
     video -> 25 fps, short side 240 -> 4 s windows
           -> rdemo.perceive (2D keypoints + tracking, 3D lifting, DepthPro2 gravity)      per window
           -> rdemo.skel.canonicalize per person                                           view-free real motion
-          -> rdemo.recognise model (trained on synthetic people) -> action text
+          -> rdemo.recognise model (trained on perceived real KTH joints, 6 actions; the synthetic-trained one
+             transferred badly: 31.8% vs 92.4% on KTH test) -> action text
           -> Kimodo re-performance along the canonical path on a neutral body             the release
           -> rdemo.skel.render_canonical: one tile per person, white sticks on black
 
@@ -78,7 +79,7 @@ class Recogniser:
 
 
 class Obfuscator:
-    def __init__(self, gen=os.path.expanduser("~/klab/gen"), recogniser=os.path.expanduser("~/klab/rd/mv_random/recogniser_gt.pt"),
+    def __init__(self, gen=os.path.expanduser("~/klab/gen"), recogniser=os.environ.get("RDEMO_RECOGNISER", os.path.expanduser("~/klab/rd/kth/recogniser_kthrec.pt")),
                  steps=30):
         from kimodo_lab import body as B
         from kimodo_lab import personas as P

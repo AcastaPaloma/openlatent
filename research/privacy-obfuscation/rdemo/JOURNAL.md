@@ -333,3 +333,17 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
   method angle-agnostic. (The 2D stick's low identity here is the same mismatch hurting the attacker, not privacy.)
 - KTH perception done: 2,171 usable clips of 2,391 (219 without a person: running/jogging crossing the frame).
   Profiling the KTH set; then stick, recogniser, re-performance, evaluations, 3D-joint attack follow automatically.
+
+## 2026-11-24 12:00: action recognition on real footage: train on real perceived joints
+| recogniser on KTH perceived joints (6 actions, chance 16.7) | test | train |
+|---|---:|---:|
+| trained on synthetic ground-truth joints (mv_random) | 31.8% | 33.4% |
+| trained on KTH's own train split, cross-fitted (`--tag kthrec`) | **92.4%** | 89.7% |
+- Real perceived motion is easy to classify; the synthetic-GT model does not transfer (perception noise, real
+  movement statistics). Both KTH arms run: `resynth_pred` (synthetic recogniser: the transfer result) and
+  `resynth_pred_kthrec` (KTH-trained; the realistic deployable arm). Action labels only, no identity used.
+- Demo now uses the KTH-trained recogniser (RDEMO_RECOGNISER overrides): the KTH boxing test clip reads boxing in
+  all three windows (was boxing/walking/handclapping). That clip's person is in KTH, so this is not a held-out check.
+- mv_random canon3d_gt_trueview: action 85.9, identity 36.6 (P 68): drawing the same skeleton from the true camera
+  again buys apparent privacy through view nuisance, as on mp.
+- KTH profile: raw identity 94.2 (chance 4.5); identity cues ranked person 0.94, scene 0.89, low-res 0.84.

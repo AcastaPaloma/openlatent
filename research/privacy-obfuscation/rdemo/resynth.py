@@ -63,15 +63,16 @@ def main():
     ap.add_argument("--action", default="oracle", choices=["oracle", "pred"],
                     help="action text: true label, or rdemo.recognise's cross-fitted prediction (arm __resynth_pred)")
     ap.add_argument("--steps", type=int, default=50)
+    ap.add_argument("--pred-tag", default=None, help="read actions_pred_<tag>.json and write arm __resynth_pred_<tag>")
     ap.add_argument("--gen", default=os.path.expanduser("~/klab/gen"))
     ap.add_argument("--joints-only", action="store_true",
                     help="no generation: save each item's re-performed canonical joints to <arm>/joints/ (for rdemo.traceattack)")
     a = ap.parse_args()
     root = a.root.rstrip("/")
-    arm = f"resynth_{a.source}" if a.action == "oracle" else "resynth_pred"
+    arm = f"resynth_{a.source}" if a.action == "oracle" else ("resynth_pred" + (f"_{a.pred_tag}" if a.pred_tag else ""))
     out = f"{root}__{arm}"
     oracle_out = f"{root}__resynth_{a.source}"
-    pred = json.load(open(os.path.join(root, f"actions_pred_{a.source}.json"))) if a.action == "pred" else None
+    pred = (json.load(open(os.path.join(root, f"actions_pred_{a.pred_tag or a.source}.json"))) if a.action == "pred" else None)
     for d in ("frames", "motions"):
         os.makedirs(os.path.join(out, d), exist_ok=True)
     spec = json.load(open(os.path.join(root, "dataset.json")))
