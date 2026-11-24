@@ -232,3 +232,10 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
   used for the release) -> privharness evaluations (25 people, Ilic split) + 3D-joint attacker.
 - Perception steady state on the smoke clips: ~1 s of 2D pose per 4 s clip; the 16 s average was DepthPro2's first
   call. KTH throughput being measured.
+
+## 2026-11-24 10:45: perception 28x faster (bug), now faster than real time
+- KTH perception ran at ~30 s per clip with the GPU idle. Profile: the floor-plane refit called np.linalg.svd on up
+  to 20,000 points without full_matrices=False (a 20k x 20k U), 3.6 s per keyframe. Replaced by the 3x3 scatter
+  eigen solve: 37.4 s -> 1.34 s per 4 s clip (2D pose 0.78 s, depth 0.55 s, lifting <0.1 s) on the A100, i.e.
+  ~3x faster than real time, identical accuracy on the smoke clips (canonical error 17.7 cm, up error 7.2 deg).
+- KTH chain restarted (resumes), expected ~1 h for 2,391 clips; mv_random perception benchmark restarted.
