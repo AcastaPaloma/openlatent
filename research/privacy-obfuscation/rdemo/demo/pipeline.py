@@ -92,19 +92,24 @@ class Obfuscator:
         self.body = B.Body()
         self.neutral = P.load(os.path.join(gen, "personas.json"))[0].only()
 
-    def reperform(self, canon, action, seed=0):
+    def reperform_many(self, canons, actions, seed=0):
+        """Re-perform every person of a window in ONE Kimodo call (per-sample path constraints), then skin each on
+        the neutral body. -> list of canonical (T,17,3)."""
         from kimodo_lab.generate import postprocess_available
 
         from ..resynth import path30, root_constraints
-        r = path30(canon)
+        paths = [path30(c) for c in canons]
         torch.manual_seed(seed)
-        o = self.kimodo([f"A person {self.phrases[action]}."], len(r), constraint_lst=root_constraints(self.kimodo, r),
-                        num_denoising_steps=self.steps, num_samples=1, post_processing=postprocess_available(), return_numpy=True)
-        loc = o["local_rot_mats"][0]
-        m = dict(local=loc.astype(np.float32), root=o["root_positions"][0].astype(np.float32), fps=30.0)
-        loc_, rt = self.body.retime(m["local"], m["root"], m["fps"], FPS, WIN / FPS, 1.0)
-        _, jj = self.body.skin(loc_, rt, self.neutral)
-        return skel.canonicalize([skel.from_soma(jj, self.body.joint_names)])[0]
+        o = self.kimodo([f"A person {self.phrases[a]}." for a in actions], len(paths[0]),
+                        constraint_lst=[root_constraints(self.kimodo, r) for r in paths], num_denoising_steps=self.steps,
+                        num_samples=len(paths), post_processing=postprocess_available(), return_numpy=True)
+        out = []
+        for i in range(len(paths)):
+            m = dict(local=o["local_rot_mats"][i].astype(np.float32), root=o["root_positions"][i].astype(np.float32), fps=30.0)
+            loc_, rt = self.body.retime(m["local"], m["root"], m["fps"], FPS, WIN / FPS, 1.0)
+            _, jj = self.body.skin(loc_, rt, self.neutral)
+            out.append(skel.canonicalize([skel.from_soma(jj, self.body.joint_names)])[0])
+        return out
 
     def __call__(self, frames, out_hw=(240, 320)):
         import queue
@@ -150,7 +155,7 @@ class Obfuscator:
                 probs = [self.rec(c) for c in canon]
                 tm["recognise"] = time.time() - t
                 t = time.time()
-                re = [self.reperform(c, max(pr, key=pr.get), seed=w0 * 31 + k) for k, (c, pr) in enumerate(zip(canon, probs))]
+                re = self.reperform_many(canon, [max(pr, key=pr.get) for pr in probs], seed=w0 * 31)
                 tm["reperform"] = time.time() - t
                 t = time.time()
                 real, _ = skel.render_canonical(people, H, W)

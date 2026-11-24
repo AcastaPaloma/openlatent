@@ -572,3 +572,8 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
   The release panel stays upright (re-performance keeps only the ground path and re-levels the body). On KTH's real
   floor the comparison panel was upright.
 - Charades evaluations still running (4 on the A6000 GPUs). No failures.
+
+## 2026-11-24 16:40: demo batches people in one Kimodo call
+- `Obfuscator.reperform_many`: all people of a window re-performed in one Kimodo call (per-sample path constraints).
+  3-person scenes 0.92x -> 1.02x real time; 1 person 1.47x (unchanged). Server restarted with it.
+- Charades evaluations still running (4 on the A6000 GPUs). No failures.
