@@ -106,3 +106,11 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 ### Running
 - Re-performance (the style-removal arm): mp 243 motions / 97 of 900 scenes; mv_random ~500 of 1,728 items.
 - mv queue: 1 of 23 done; perception benchmark ~1 clip per 50 s on a shared GPU (240 clips ~3.5 h).
+
+## 2026-11-24 09:15: check-in
+- No failures, no new results: the three large canon3d_gt evaluations (1,728 clips each) have run 33 min.
+- Re-performance: mv_random 600/1,728 items, mp 200/900 scenes. Perception benchmark 25/240 clips (~50 s each on a
+  shared GPU; up errors so far 14-27 deg on the first clips logged).
+- Added `rdemo.resynth --joints-only` and `rdemo/after_resynth.sh`: once mv_random's re-performance is done, the
+  3D-joint attacker runs on the re-performed joints automatically (tmux `after` on the A6000 host). That is the
+  decisive test: canonical real motion gave 86.6% identity.
