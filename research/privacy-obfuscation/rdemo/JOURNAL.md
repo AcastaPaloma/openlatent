@@ -622,3 +622,7 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - But it keeps only ~30% of Charades' action signal above chance ((5.2-2.8)/(10.8-2.8)): Charades actions are about
   objects (cup, door, phone) that a skeleton does not show. This is the honest limit of skeleton releases for
   object-centric activity; re-performance cannot fix it either (and needs prompts for these actions anyway).
+
+## 2026-11-24 17:55: check-in
+- No new results, no failures. Wrote rdemo/SUMMARY.md: method, results across synthetic / KTH / Charades (interim),
+  what the demo can and cannot claim, open items.
