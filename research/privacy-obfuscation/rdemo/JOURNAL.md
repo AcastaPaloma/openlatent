@@ -371,3 +371,9 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
   action as it hurts every pixel-domain method; the view-free stick keeps 90.6.
 - KTH re-performance 1,100/2,171 per arm (~30 min). mv queue 17/23; mv_random predicted-action re-performance video
   evaluation still in its skeleton attacker. No failures. GOAL.md status table updated.
+
+## 2026-11-24 12:35: check-in
+- mv_random pose_canon (2D canonical stick): action 66.0 (U 72), identity 34.4 (P 70).
+- KTH: re-performance with the synthetic-trained recogniser done (12:28); KTH evaluations started (raw and the
+  view-free stick of perceived motion running, then re-performance and the 2D stick). KTH-trained-recogniser
+  re-performance 1,400/2,171. No failures.
