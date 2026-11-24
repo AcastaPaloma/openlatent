@@ -506,3 +506,9 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
   0.8 pose + 0.55 depth + ~1.5 Kimodo + 0.1 drawing = ~3 s, i.e. ~1.4x real time. Demo default now 15 steps
   (RDEMO_STEPS). Next for speed: overlap perception of window k+1 with re-performance of window k.
 - Charades perception 7,882/9,848.
+
+## 2026-11-24 15:10: demo overlaps windows
+- Demo pipeline: perception of window k+1 runs in a thread while window k is re-performed (queue of one window).
+  KTH boxing 14.4 s: 18.0 s, 0.80x real time, with the A100 at 99% from the KTH 2D-stick evaluation (sequential
+  15-step run under the same load: 0.77x). The real-time check needs a free GPU (after the KTH queue).
+- No failures. KTH: synthetic-recogniser re-performance and 2D stick still evaluating. Charades 8,471/9,848.

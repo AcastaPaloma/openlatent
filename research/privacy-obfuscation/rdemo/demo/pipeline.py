@@ -107,19 +107,39 @@ class Obfuscator:
         return skel.canonicalize([skel.from_soma(jj, self.body.joint_names)])[0]
 
     def __call__(self, frames, out_hw=(240, 320)):
+        import queue
+        import threading
         H, W = out_hw
         T = len(frames)
         real_out, rel_out, windows = [], [], []
-        for w0 in range(0, T, WIN):
-            win = frames[w0:w0 + WIN]
-            n = len(win)
-            if n < WIN:  # hold the last frame to fill the window; trimmed after rendering
-                win = np.concatenate([win, np.repeat(win[-1:], WIN - n, 0)])
-            tm = {}
-            t = time.time()
-            r = self.perceiver(win)
-            tm.update(r["timing"])
-            tm["perceive"] = time.time() - t
+        # perception of window k+1 runs in a thread while window k is re-performed (2D pose / depth and Kimodo then
+        # overlap on the GPU); the queue holds one window, so memory stays bounded
+        q = queue.Queue(maxsize=1)
+
+        def produce():
+            try:
+                for w0 in range(0, T, WIN):
+                    win = frames[w0:w0 + WIN]
+                    n = len(win)
+                    if n < WIN:  # hold the last frame to fill the window; trimmed after rendering
+                        win = np.concatenate([win, np.repeat(win[-1:], WIN - n, 0)])
+                    t = time.time()
+                    r = self.perceiver(win)
+                    q.put((w0, n, r, time.time() - t))
+            except Exception as e:  # surface in the consumer
+                q.put(e)
+            q.put(None)
+
+        threading.Thread(target=produce, daemon=True).start()
+        while True:
+            item = q.get()
+            if item is None:
+                break
+            if isinstance(item, Exception):
+                raise item
+            w0, n, r, t_perc = item
+            tm = dict(r["timing"])
+            tm["perceive"] = t_perc
             people = [p for p, tr in zip(r["people"], r["tracks"]) if tr["seen"] > 0.3]
             info = dict(start_s=w0 / FPS, people=[])
             if not people:
