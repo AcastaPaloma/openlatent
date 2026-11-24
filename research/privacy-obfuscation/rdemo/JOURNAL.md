@@ -320,3 +320,16 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
   comparisons stay paired, but running is under-represented in the KTH results; report it next to them.
   Fix for later: centre the window on the frames where a person is detected.
 - No failures; A6000 evaluations still running (oversubscribed).
+
+## 2026-11-24 11:45: the 2D stick figure collapses on unseen camera angles
+| mv_cross (train KTH-like cameras, test high/behind) | action | identity (worst) |
+|---|---:|---:|
+| raw | 70.1 | 91.1 |
+| pose (2D stick, real detector) | **38.7** | 13.5 |
+| canon3d_gt (view-free 3D stick) | **90.6** | 57.8 |
+(chance: action 16.7, identity 6.2)
+- A 2D stick trained on side/eye-level views recognises only 38.7% of actions from ceiling corners and from behind
+  (75.0 when views match, mv_random). The view-free 3D stick keeps 90.6: 3D canonicalisation is what makes the
+  method angle-agnostic. (The 2D stick's low identity here is the same mismatch hurting the attacker, not privacy.)
+- KTH perception done: 2,171 usable clips of 2,391 (219 without a person: running/jogging crossing the frame).
+  Profiling the KTH set; then stick, recogniser, re-performance, evaluations, 3D-joint attack follow automatically.
