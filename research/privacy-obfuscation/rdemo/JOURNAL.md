@@ -609,3 +609,16 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 
 ## 2026-11-24 17:35: check-in
 - No new results, no failures. Charades video evaluations ~1h55 in.
+
+## 2026-11-24 17:45: Charades interim (video attackers done, skeleton attacker running)
+| Charades, 134 actors, 157 multilabel actions | action mAP | identity top-1 (ResNet-50 frames / R3D-18) | 3D-joint attacker |
+|---|---:|---:|---:|
+| raw video | 10.8 | 86.0 / 90.0 | 20.5 (perceived joints) |
+| view-free stick of perceived motion | 5.2 | 9.0 / 10.7 | 14.1 |
+| 2D stick | 6.1 | (running) | - |
+(chance: identity 0.7; action mAP chance ~2.8 = mean class prevalence)
+- In real homes the stick removes almost all of the room: identity 90.0 -> 10.7 (still ~15x chance, and the joint
+  attacker reads 14.1 from the same motion).
+- But it keeps only ~30% of Charades' action signal above chance ((5.2-2.8)/(10.8-2.8)): Charades actions are about
+  objects (cup, door, phone) that a skeleton does not show. This is the honest limit of skeleton releases for
+  object-centric activity; re-performance cannot fix it either (and needs prompts for these actions anyway).
