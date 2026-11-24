@@ -347,3 +347,16 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - mv_random canon3d_gt_trueview: action 85.9, identity 36.6 (P 68): drawing the same skeleton from the true camera
   again buys apparent privacy through view nuisance, as on mp.
 - KTH profile: raw identity 94.2 (chance 4.5); identity cues ranked person 0.94, scene 0.89, low-res 0.84.
+
+## 2026-11-24 12:05: learned BDQ is not background-agnostic
+| bdq_down32 (learned BDQ, x32 pool) | action | identity (worst) | P |
+|---|---:|---:|---:|
+| mv_random (random rooms) | 58.0 | 12.0 | 94 |
+| mv_ownroom (each person in their own room) | 63.4 | **83.7** | **17** |
+(chance: identity 6.2)
+- When the room correlates with who is in it (KTH, Charades, any home camera), BDQ's coarse output still carries the
+  room's colour/brightness layout and the attacker names 83.7% of people. The stick and re-performance outputs draw no
+  pixel of the room and score the same in random and own rooms (canon3d_gt 58.9 vs 59.9). BDQ's earlier good mp/mv
+  privacy depended on rooms being random.
+- KTH re-performance: both arms generating (~300/2,171 each, two Kimodo jobs on the A100, ~50 min).
+- mv queue: 16/23 done; A6000 predicted-action re-performance video evaluation still running.
