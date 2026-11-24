@@ -377,3 +377,14 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - KTH: re-performance with the synthetic-trained recogniser done (12:28); KTH evaluations started (raw and the
   view-free stick of perceived motion running, then re-performance and the 2D stick). KTH-trained-recogniser
   re-performance 1,400/2,171. No failures.
+
+## 2026-11-24 12:45: predicted-action re-performance on mv_random, video attackers
+| mv_random | action | U | identity (worst video attacker) | P | 3D-joint attacker identity / action |
+|---|---:|---:|---:|---:|---:|
+| raw | 84.9 | 100 | 99.8 | 0 | 99.0 / 92.0 |
+| resynth_gt (oracle action) | 91.7 | 110 | 12.5 | 93 | 10.6 / 92.4 |
+| **resynth_pred** (cross-fitted recogniser) | **88.0** | **105** | **14.6** | **91** | **11.8 / 86.3** |
+- The deployable version (no true labels anywhere in the release) keeps more action than raw video and leaves every
+  attacker within 8.4 points of chance. Demo attack table now shows this row instead of the oracle one.
+- A6000 mv queue is empty except mv_cross blur8 (last baseline). KTH: raw and view-free stick evaluations running;
+  KTH-trained re-performance 1,700/2,171. No failures.

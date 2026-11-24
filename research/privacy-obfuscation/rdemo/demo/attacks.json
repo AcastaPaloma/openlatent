@@ -1,17 +1,57 @@
 {
  "note": "Measured on held-out clips of known people with attackers retrained on each release (rdemo/JOURNAL.md). Higher identity = worse privacy. Synthetic Kimodo people; real-footage (KTH) numbers are added when that run finishes.",
  "sets": [
-  {"name": "16 people, any camera angle, random rooms", "chance_identity": 6.2, "chance_action": 16.7, "metric": "top-1 %",
+  {
+   "name": "16 people, any camera angle, random rooms",
+   "chance_identity": 6.2,
+   "chance_action": 16.7,
+   "metric": "top-1 %",
    "rows": [
-    {"release": "Original video", "action": 84.9, "video_attacker": 99.8, "joint_attacker": 99.0},
-    {"release": "Stick figure of the real motion (view-free)", "action": 91.1, "video_attacker": 58.9, "joint_attacker": 86.6},
-    {"release": "Release: Kimodo re-performance", "action": 91.7, "video_attacker": 12.5, "joint_attacker": 10.6}
-   ]},
-  {"name": "2-3 people per scene, who is present", "chance_identity": 15.6, "chance_action": null, "metric": "mAP",
+    {
+     "release": "Original video",
+     "action": 84.9,
+     "video_attacker": 99.8,
+     "joint_attacker": 99.0
+    },
+    {
+     "release": "Stick figure of the real motion (view-free)",
+     "action": 91.1,
+     "video_attacker": 58.9,
+     "joint_attacker": 86.6
+    },
+    {
+     "release": "Release: Kimodo re-performance (recognised action)",
+     "action": 88.0,
+     "video_attacker": 14.6,
+     "joint_attacker": 11.8
+    }
+   ]
+  },
+  {
+   "name": "2-3 people per scene, who is present",
+   "chance_identity": 15.6,
+   "chance_action": null,
+   "metric": "mAP",
    "rows": [
-    {"release": "Original video", "action": 77.9, "video_attacker": 97.8, "joint_attacker": null},
-    {"release": "Stick figure of the real motion (view-free)", "action": 96.5, "video_attacker": 73.8, "joint_attacker": null},
-    {"release": "Release: Kimodo re-performance", "action": 91.7, "video_attacker": 22.2, "joint_attacker": null}
-   ]}
+    {
+     "release": "Original video",
+     "action": 77.9,
+     "video_attacker": 97.8,
+     "joint_attacker": null
+    },
+    {
+     "release": "Stick figure of the real motion (view-free)",
+     "action": 96.5,
+     "video_attacker": 73.8,
+     "joint_attacker": null
+    },
+    {
+     "release": "Release: Kimodo re-performance (recognised action)",
+     "action": 91.7,
+     "video_attacker": 22.2,
+     "joint_attacker": null
+    }
+   ]
+  }
  ]
 }
