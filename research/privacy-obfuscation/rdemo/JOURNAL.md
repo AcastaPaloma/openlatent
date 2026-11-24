@@ -635,3 +635,5 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 
 ## 2026-11-24 18:25: check-in
 - No final results, no failures. Charades evaluations ~2h45 in.
+- Charades 2D stick interim: action mAP 6.1, identity 22.4 (frame ResNet-50; R3D-18 running), twice the view-free
+  stick's 10.7 at similar action: the 2D stick keeps the person's on-screen size and position in their own room.
