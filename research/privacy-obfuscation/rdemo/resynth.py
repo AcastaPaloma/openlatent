@@ -60,13 +60,18 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("root")
     ap.add_argument("--source", default="gt", choices=["gt"])
+    ap.add_argument("--action", default="oracle", choices=["oracle", "pred"],
+                    help="action text: true label, or rdemo.recognise's cross-fitted prediction (arm __resynth_pred)")
     ap.add_argument("--steps", type=int, default=50)
     ap.add_argument("--gen", default=os.path.expanduser("~/klab/gen"))
     ap.add_argument("--joints-only", action="store_true",
                     help="no generation: save each item's re-performed canonical joints to <arm>/joints/ (for rdemo.traceattack)")
     a = ap.parse_args()
     root = a.root.rstrip("/")
-    out = f"{root}__resynth_{a.source}"
+    arm = f"resynth_{a.source}" if a.action == "oracle" else "resynth_pred"
+    out = f"{root}__{arm}"
+    oracle_out = f"{root}__resynth_{a.source}"
+    pred = json.load(open(os.path.join(root, f"actions_pred_{a.source}.json"))) if a.action == "pred" else None
     for d in ("frames", "motions"):
         os.makedirs(os.path.join(out, d), exist_ok=True)
     spec = json.load(open(os.path.join(root, "dataset.json")))
@@ -95,14 +100,18 @@ def main():
         people = []
         for k, (mem, j) in enumerate(zip(sc["members"], ex["joints3d"])):
             key = f"{sc['source']}_m{k}"  # views of one take share it
+            act = mem["action"] if pred is None else pred[it["id"]][k]
             mp = os.path.join(out, "motions", key + ".npz")
+            same = os.path.join(oracle_out, "motions", key + ".npz")
+            if pred is not None and act == mem["action"] and os.path.exists(same) and not os.path.exists(mp):
+                os.symlink(same, mp)  # identical path and prompt: the oracle motion is this motion
             if not os.path.exists(mp):
                 can = skel.canonicalize([j])[0]
                 r = path30(can)
                 torch.manual_seed(_seed("rd-resynth", key))
-                o = model([f"A person {phrases[mem['action']]}."], len(r), constraint_lst=root_constraints(model, r),
+                o = model([f"A person {phrases[act]}."], len(r), constraint_lst=root_constraints(model, r),
                           num_denoising_steps=a.steps, num_samples=1, post_processing=postprocess_available(), return_numpy=True)
-                save_motion(mp, o, 0, dict(source=key, action=mem["action"], steps=a.steps))
+                save_motion(mp, o, 0, dict(source=key, action=act, steps=a.steps))
             m = B.load_motion(mp)
             loc, rt = body.retime(m["local"], m["root"], m["fps"], FPS_IN, SECONDS, 1.0)
             _, jj = body.skin(loc, rt, neutral)
@@ -112,8 +121,8 @@ def main():
         os.replace(fr_path + ".tmp.npy", fr_path)
         if n % 100 == 0:
             log(f"{n}/{len(spec['items'])} items ({time.time() - t0:.0f}s)")
-    spec["name"] += f"__resynth_{a.source}"
-    spec.setdefault("meta", {}).update(arm=f"resynth_{a.source}", note="Kimodo re-performance, oracle action text")
+    spec["name"] += f"__{arm}"
+    spec.setdefault("meta", {}).update(arm=arm, note=f"Kimodo re-performance, {a.action} action text")
     json.dump(spec, open(os.path.join(out, "dataset.json"), "w"), indent=1)
     log(f"done: {len(spec['items'])} items -> {out}")
 

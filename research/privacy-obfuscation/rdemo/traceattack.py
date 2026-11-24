@@ -9,6 +9,7 @@ tested on the test split, for identity and for the action (utility of the same r
 Variants:  world_gt          true joints in the world frame (no disguise: the reference for this attacker)
            canon_gt          rdemo.skel.canonicalize(true joints): what canon3d_gt releases
            resynth_gt        Kimodo re-performance of the canonical path + true action on a neutral body
+           resynth_pred      the same with the action from rdemo.recognise (cross-fitted)
            canon_lift_<g>    canonicalised perceived joints (rdemo.perceive, gravity g), test items that were perceived
 Single-person sets only (one skeleton per item).
 """
@@ -27,8 +28,8 @@ from . import skel
 def load(root, variant, items):
     X, keep = [], []
     for i, it in enumerate(items):
-        if variant == "resynth_gt":  # Kimodo re-performance, already canonical (rdemo.resynth --joints-only)
-            p = os.path.join(root.rstrip("/") + "__resynth_gt", "joints", it["id"] + ".npz")
+        if variant.startswith("resynth"):  # Kimodo re-performance, already canonical (rdemo.resynth --joints-only)
+            p = os.path.join(root.rstrip("/") + "__" + variant, "joints", it["id"] + ".npz")
             if not os.path.exists(p):
                 continue
             X.append(features(np.load(p)["people"][0]))
