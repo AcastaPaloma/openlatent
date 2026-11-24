@@ -632,3 +632,6 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 
 ## 2026-11-24 18:15: check-in
 - No new results, no failures; Charades logs advancing.
+
+## 2026-11-24 18:25: check-in
+- No final results, no failures. Charades evaluations ~2h45 in.
