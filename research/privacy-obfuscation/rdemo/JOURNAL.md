@@ -544,3 +544,19 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - No new results, no failures; all logs advancing. KTH 2D stick in its later protocols. Charades: raw and stick
   training action models (epoch 8/12, 162 s per epoch on 9,115 clips); BDQ x32 adversarial training (epoch 1/10,
   15 min per epoch); 2D stick drawing its output.
+
+## 2026-11-24 16:15: KTH complete; demo faster than real time
+### KTH, real footage, final (25 people, 2,171 clips; chance identity 4.0, action 16.7)
+| release | action | U | identity, worst video/skeleton attacker | P | 3D-joint attacker identity |
+|---|---:|---:|---:|---:|---:|
+| raw video | 94.4 | 100 | 99.3 | 0 | 47.2 (perceived joints) |
+| 2D stick (pose) | 95.7 | 102 | 45.3 | 57 | - |
+| view-free stick of perceived motion | 90.3 | 95 | 32.8 | 70 | 45.4 |
+| re-performance, synthetic recogniser | 55.1 | 50 | 5.2 | 99 | 3.2 |
+| **re-performance, KTH-trained recogniser** | **82.9** | **85** | **5.6** | **98** | **3.2** |
+- On real people, every attacker tried is at or near chance on the release (5.6 video, 3.2 joints), with 85% of the
+  action signal kept. Stick figures of the real motion keep 30-45% identity.
+### Demo
+- Free A100: 14.4 s of KTH video in 9.9 s, 1.45x real time (overlapped windows, 15 Kimodo steps; steady state per
+  4 s window ~1.8 s perception, ~1.3 s re-performance). The goal's "near real time on one GPU" is met for one person.
+- The demo server had not restarted at ~12:00 (old process still held the port); restarted, answering.
