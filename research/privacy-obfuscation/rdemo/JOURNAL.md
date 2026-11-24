@@ -114,3 +114,19 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - Added `rdemo.resynth --joints-only` and `rdemo/after_resynth.sh`: once mv_random's re-performance is done, the
   3D-joint attacker runs on the re-performed joints automatically (tmux `after` on the A6000 host). That is the
   decisive test: canonical real motion gave 86.6% identity.
+
+## 2026-11-24 09:25: view-free stick figure is angle- and room-robust for the task (mv sets)
+| set | canon3d_gt action top-1 | identity top-1 (worst video attacker) |
+|---|---:|---:|
+| mv_random (any camera, train and test) | 91.1 | 58.9 (R3D-18) |
+| mv_cross (train KTH-like cameras, test high/behind) | 90.6 | 57.8 (ResNet-50 frames) |
+| mv_ownroom (each person in their own room) | 91.7 | 59.9 (R3D-18) |
+| mv_none (control, no identity channel) | 93.8 | 6.8 |
+(chance: action 16.7, identity 6.2; raw / baselines for these sets still running, so U and P are not yet defined)
+- Angle-agnostic, as designed: training only on KTH-like cameras and testing on high-corner and from-behind views
+  costs 0.5 points of action accuracy.
+- Background-agnostic, as designed: tying each person to their own room changes nothing (identity 59.9 vs 58.9),
+  because no pixel of the room reaches the output.
+- Identity is still read at ~59% by video attackers and 86.6% by the 3D-joint attacker: same conclusion as mp,
+  movement style leaks. Re-performance is the fix being tested.
+- Re-performance: mv_random 1,000/1,728 items, mp 300/900 scenes. Perception benchmark 37/240 clips.
