@@ -297,3 +297,18 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - mv_ownroom pose: action 75.5 (U 85), identity 46.0 (P 58), the same as mv_random pose: the 2D stick also drops the
   room.
 - KTH perception 1,200/2,391 (nobody missed so far).
+
+## 2026-11-24 11:35: demo page v1 running on the A100
+- `rdemo/demo/server.py` + `index.html`: upload a video -> original | camera-free stick of the real motion (shown as
+  not private) | release (Kimodo re-performance), with duration, processing time, real-time factor, people and
+  recognised actions; below, the measured attack table (`attacks.json`). Binds 127.0.0.1 only, Host-checked;
+  uploads and outputs stay in ~/demo_jobs on the VM. Models stay loaded between uploads.
+- Reach it: `ssh -N -L 8790:localhost:8790 ubuntu@150.136.88.221`, then http://localhost:8790 (tmux `demo`).
+- Checked in the browser: KTH person01 boxing 12 s processed in 13.9 s (0.86x real time, KTH chain sharing the GPU);
+  all three videos play.
+- The attack table is the benchmark, not a live guess: an uploaded stranger is in no attacker's gallery. The
+  mv_random release row is the oracle-action run (12.5 / 10.6); swap in resynth_pred when its video evaluation is
+  done. KTH rows to add.
+- Known weak spot visible on the page: the synthetic-trained recogniser mislabels real windows (boxing -> walking ->
+  handclapping); waiting on the user's choice (train on real KTH vs TMR with the Llama mirror).
+- KTH perception 1,500+/2,391.
