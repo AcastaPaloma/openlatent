@@ -718,3 +718,18 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - Fix options: (a) a motion refiner trained on synthetic pairs (perceived -> ground truth joints; no action labels,
   so open vocabulary is kept), applied before TMR; (b) a stronger 3D pose model (e.g. rtmlib RTMPose3d, or a body-mesh
   model) to shrink the perception gap.
+
+## 2026-11-24 22:10: motion refiner (user chose it over a stronger 3D pose model)
+- Training pairs: `rdemo/perceive_set.py` runs the real perception pipeline over every clip of mv_random, mv_cross
+  and mv_ownroom (~5,200 clips, train and test, any camera angle and room), 4 shards on the A6000 host (~1 h).
+- Diagnosis on the first 161 test pairs: body-relative error 37 cm, root-path error 160 cm. In-place actions show
+  1.95 m of perceived travel (GT 0.26: depth jitter accumulates); walking 2.8 m (GT 6.9): the synthetic camera pans
+  with the walker, and perception assumes a static camera. Real handheld video pans too.
+- So `rdemo/refiner.py` works on body-relative pose + root velocity: it corrects the pose and predicts the root
+  velocity from the whole body's motion (gait), then integrates it: robust to camera motion and jitter. Residual
+  dilated temporal conv net, loss on pose, pose velocity and root velocity; trained only on synthetic pairs, no action
+  or identity labels (open vocabulary kept).
+- Smoke run (413 pairs, 20 epochs): body error 34.5 -> 12.6 cm, root path 164 -> 130 cm. TMR with it: top-5 among
+  203 prompts 2.9 -> 17.6% (synthetic perceived), 12.0 -> 24.2% (KTH); 6-way unchanged (27-32%).
+- Full run chained: perception done -> 60-epoch training on all three sets (tmux `refiner`, A6000) -> copied to the
+  A100 -> TMR benchmark (laptop relay).
