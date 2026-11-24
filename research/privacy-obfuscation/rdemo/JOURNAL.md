@@ -535,3 +535,7 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
   cues person 0.93, scene 0.43.
 - All four Charades evaluations running in parallel on the A6000 GPUs (view-free stick, raw, 2D stick, BDQ x32).
   KTH 2D stick still evaluating on the A100. No failures.
+
+## 2026-11-24 15:55: check-in
+- No new results, no failures. Charades: 4 evaluations 12 min in. KTH 2D stick still on the A100 (99%), so the demo
+  real-time check waits for it.
