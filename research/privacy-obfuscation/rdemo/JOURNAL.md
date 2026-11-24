@@ -582,3 +582,7 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - No new results, no failures. Charades: raw and view-free stick training attackers; BDQ x32 adversarial epoch 4/10
   (its in-loop adversary is at 11.0%, chance 3.8; in-loop adversaries understate leakage, the retrained attackers decide); 2D stick still drawing its output
   (Keypoint R-CNN over 9,115 x 100 frames, GPU 2 busy).
+
+## 2026-11-24 16:55: check-in
+- No new results, no failures. Started the Charades 3D-joint attacker (perceived world joints and canonical joints,
+  134 actors) on A6000 GPU 0 alongside the evaluations.
