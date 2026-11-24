@@ -680,3 +680,6 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 
 ## 2026-11-24 20:15: check-in
 - No new results, no failures.
+
+## 2026-11-24 20:25: check-in
+- No new results, no failures. Last two Charades evaluations on their second cross_scene attacker.
