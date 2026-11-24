@@ -640,3 +640,8 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 
 ## 2026-11-24 18:35: check-in
 - No new results, no failures. Charades evaluations ~2h55 in.
+
+## 2026-11-24 18:45: Charades view-free stick final; 2D stick interim
+- charades canon3d_lift final: action mAP 5.2, worst identity 10.7 (R3D-18, within; chance 0.7).
+- charades pose (2D stick) interim: action 6.1, identity 25.7 (R3D-18) / 22.4 (frames): the 2D stick leaks 2.4x more
+  than the view-free stick at similar action. Raw and BDQ still running. No failures.
