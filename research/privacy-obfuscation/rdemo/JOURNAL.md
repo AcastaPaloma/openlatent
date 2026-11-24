@@ -580,5 +580,5 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 
 ## 2026-11-24 16:45: check-in
 - No new results, no failures. Charades: raw and view-free stick training attackers; BDQ x32 adversarial epoch 4/10
-  (in-loop adversary at 11.0%, near chance 3.8: the room is hard for it to hide); 2D stick still drawing its output
+  (its in-loop adversary is at 11.0%, chance 3.8; in-loop adversaries understate leakage, the retrained attackers decide); 2D stick still drawing its output
   (Keypoint R-CNN over 9,115 x 100 frames, GPU 2 busy).
