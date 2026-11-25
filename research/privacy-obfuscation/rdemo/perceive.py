@@ -22,8 +22,9 @@ import numpy as np
 import torch
 import torch.nn as nn
 
-CKPT = os.path.expanduser("~/percep/ckpt/vp3d_coco.bin")
-DEV = "cuda" if torch.cuda.is_available() else "cpu"
+CKPT = os.path.expanduser(os.environ.get("RDEMO_VP3D", "~/percep/ckpt/vp3d_coco.bin"))
+DEV = os.environ.get("RDEMO_DEVICE") or ("cuda" if torch.cuda.is_available() else
+                                         "mps" if torch.backends.mps.is_available() else "cpu")  # mps: Apple GPU
 
 
 # ------------------------------------------------------------------------------------------------ 2D keypoints

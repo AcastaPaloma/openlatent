@@ -20,18 +20,22 @@ import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-JOBS = os.path.expanduser("~/demo_jobs")
+JOBS = os.path.expanduser(os.environ.get("RDEMO_JOBS", "~/demo_jobs"))
 PORT = int(os.environ.get("RDEMO_PORT", 8790))
 MAX_BYTES = 200 * 1024 * 1024
 
 _ob, _lock, _status = None, threading.Lock(), {}
+_init = threading.Lock()
 
 
 def obfuscator():
+    """The models, built once. Locked: an upload that arrives while the startup thread is still loading must wait for
+    it, not build a second copy (two concurrent builds collide in Warp: 'entering a tape while one is already active')."""
     global _ob
-    if _ob is None:
-        from .pipeline import Obfuscator
-        _ob = Obfuscator()
+    with _init:
+        if _ob is None:
+            from .pipeline import Obfuscator
+            _ob = Obfuscator()
     return _ob
 
 

@@ -23,7 +23,7 @@ import torch.nn as nn
 
 from . import skel
 
-DEV = "cuda" if torch.cuda.is_available() else "cpu"
+from .perceive import DEV  # noqa: E402
 MIRROR = [0, 4, 5, 6, 1, 2, 3, 7, 8, 9, 10, 14, 15, 16, 11, 12, 13]  # H36M left <-> right
 
 

@@ -24,9 +24,9 @@ import torch
 
 from . import skel
 
-GEN = os.path.expanduser("~/klab/gen")
-DEV = "cuda" if torch.cuda.is_available() else "cpu"
-CHARADES_CLASSES = os.path.expanduser("~/klab/gen/charades_classes.txt")
+GEN = os.path.expanduser(os.environ.get("RDEMO_GEN", "~/klab/gen"))
+from .perceive import DEV  # noqa: E402  (one device choice for the whole pipeline)
+CHARADES_CLASSES = os.path.join(GEN, "charades_classes.txt")
 
 
 def bank():

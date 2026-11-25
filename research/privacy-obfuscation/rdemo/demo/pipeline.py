@@ -99,7 +99,8 @@ class Recogniser:
 
 
 class Obfuscator:
-    def __init__(self, gen=os.path.expanduser("~/klab/gen"), recogniser=os.environ.get("RDEMO_RECOGNISER", os.path.expanduser("~/klab/rd/kth/recogniser_kthrec.pt")),
+    def __init__(self, gen=os.path.expanduser(os.environ.get("RDEMO_GEN", "~/klab/gen")),
+                 recogniser=os.path.expanduser(os.environ.get("RDEMO_RECOGNISER", "~/klab/rd/kth/recogniser_kthrec.pt")),
                  steps=int(os.environ.get("RDEMO_STEPS", 15))):
         from kimodo_lab import body as B
         from kimodo_lab import personas as P
@@ -115,11 +116,12 @@ class Obfuscator:
         if os.environ.get("RDEMO_OPEN") == "1":
             from ..openvocab import TMRRecogniser
             self.open = TMRRecogniser()
-            ref = os.environ.get("RDEMO_REFINER", os.path.expanduser("~/klab/rd/refiner_real.pt"))  # synthetic + Harmony4D pairs
+            ref = os.path.expanduser(os.environ.get("RDEMO_REFINER", "~/klab/rd/refiner_real.pt"))  # synthetic + Harmony4D pairs
             if os.path.exists(ref):  # perceived -> clean motion before TMR (recognition only; the released path is unchanged)
                 from ..refiner import load
                 self.refiner = load(ref)
-        self.kimodo, _ = load_kimodo(os.path.join(gen, "text"), with_llm=False)
+        self.kimodo, _ = load_kimodo(os.path.join(gen, "text"), device=os.environ.get("RDEMO_KIMODO_DEVICE", "cpu" if Pc.DEV == "mps" else Pc.DEV),
+                                     with_llm=False)  # Kimodo uses float64, which Apple MPS lacks
         self.body = B.Body()
         self.neutral = P.load(os.path.join(gen, "personas.json"))[0].only()
 

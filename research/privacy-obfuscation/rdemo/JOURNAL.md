@@ -945,3 +945,16 @@ On the A6000 host under ~/work/data/raw/ (data stays on the VM; nothing redistri
   CLI was fine (12 s of KTH in 7.2 s). write_video now pipes raw frames into ffmpeg via Popen without preexec_fn.
 - After the fix, two held-out KTH clips (person01 walking d4, boxing d3; 12 s each) through the live server:
   1.62x and 1.99x real time, actions walking / boxing in every window with a person.
+
+## 2026-11-25 17:40: demo runs on the laptop; VMs ready to terminate
+- Everything the demo needs was copied to ~/rdemo_local (5.5 GB, outside the repo; layout in rdemo/demo/LOCAL.md):
+  Kimodo + SOMA-X sources, HF cache (Kimodo, TMR, SOMA-X), DepthPro2, rtmlib ONNX, VideoPose3D, Kimodo text cache and
+  personas, recogniser and refiners; plus vm_backup/ (697 MB: every result JSON and log, GEM-X joints, real 3D pairs,
+  KTH perceived joints, all generated Kimodo motions; no video frames; UCF-Crime only as aggregate JSON).
+- Code made portable: device = CUDA, else Apple MPS, else CPU (RDEMO_DEVICE); Kimodo on CPU on Macs (it uses float64,
+  which MPS lacks); RDEMO_GEN / RDEMO_VP3D / RDEMO_JOBS paths; rdemo/demo/run_local.sh (offline, sets TORCH_HOME and
+  HF_HUB_CACHE) and setup_local.sh. Kimodo's MotionCorrection C++ module uses x86 SSE/AVX and does not build on ARM:
+  installed with SKIP_MOTION_CORRECTION_IN_SETUP=1 (no foot-skate cleanup locally).
+- Server bug fixed: an upload during startup model loading built a second Obfuscator in parallel and Warp failed
+  ("entering a tape while one is already active"); model construction is now locked.
+- Laptop (M5 Pro): 12 s KTH clips in 60 s (CLI) and 46 s (web server), 0.20-0.26x real time, same actions as the A100.
