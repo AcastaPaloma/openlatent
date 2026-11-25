@@ -154,31 +154,16 @@ def bench(root, n_max=400, joints="extras", sigma=0.0, root_sigma=0.0, refiner=N
         ref = load(refiner)
     hit6 = hit1 = hit5 = n = 0
     conf = np.zeros((6, 6), int)
-    if joints.startswith("gemx:"):  # GEM-X SOMA-77 world joints at 30 fps: TMR reads them natively
-        from kimodo.skeleton.definitions import SOMASkeleton77
-        sk77 = SOMASkeleton77()
     for it in items:
         if joints.startswith("gemx:"):
+            # GEM-X output, its H36M-17 joints at 25 fps through the same canonicalise -> SOMA-30 path as ours (and
+            # the refiner). Feeding its raw world SOMA-77 to TMR natively collapsed to "walking" (18% among 6 on KTH):
+            # TMR wants the canonical frame (JOURNAL 2026-11-25 09:15)
             p = os.path.join(joints[5:], it["id"] + ".npz")
-            if not os.path.exists(p) or "soma77" not in np.load(p).files:
+            if not os.path.exists(p) or "h36m" not in np.load(p).files:
                 continue
-            S = np.load(p)["soma77"]
-            true = f"kth:{acts[it['labels']['action']]}"
-            with torch.no_grad():
-                x = torch.from_numpy(S).float().to(DEV)[None]
-                m = R.tmr.encode_motion(x, original_skeleton=sk77, unit_vector=True).reshape(1, -1)
-                sims = (m @ R.temb.T.to(m.dtype))[0].float().cpu().numpy()
-            order = np.argsort(-sims)
-            keys = [R.keys[i] for i in order]
-            k6 = [k for k in keys if k.startswith("kth:")]
-            hit6 += k6[0] == true
-            conf[list(ACTIONS).index(true[4:]), list(ACTIONS).index(k6[0][4:])] += 1
-            rank = keys.index(true)
-            hit1 += rank < 1
-            hit5 += rank < 5
-            n += 1
-            continue
-        if joints == "extras":
+            J = np.load(p)["h36m"]
+        elif joints == "extras":
             J = np.load(os.path.join(root, "extras", it["id"] + ".npz"))["joints3d"][0]
         else:
             p = os.path.join(root, joints, it["id"] + ".npz")

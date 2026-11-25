@@ -904,3 +904,36 @@ On the A6000 host under ~/work/data/raw/ (data stays on the VM; nothing redistri
   background to estimate camera motion"). gemx_runner now retries such clips with a static camera and records
   `camera` per clip; error files removed and the run restarted (the first two retried clips now succeed). KTH run
   (static camera): 60/400 at ~25 s/clip, no failures.
+
+## 2026-11-25 09:15: GEM-X benchmark (perception swap test)
+- Runs finished: 400 KTH test clips (static camera, 0 failed, 10,431 s) and 240 mvr_mini synthetic clips (background
+  camera with the static fallback, 0 failed, 4,535 s). The fallback was needed on 119 of 240 synthetic clips (two
+  error messages: "not enough visible background", "Background camera tracking was lost"; the second was first
+  missed by a case-sensitive check, fixed). GEM-X speed: ~29 s per 4 s clip on the A100 (0.14x real time; ours
+  ~1.3 s, about 20x faster).
+- Synthetic accuracy vs ground truth (`rdemo.gemx_runner eval`, median cm; our perceived_fused on the same clips):
+  | camera mode | n | GEM-X canon / path / world / PA | ours canon / path / world / PA |
+  | background | 121 | 5.7 / 14.6 / 6.5 / 4.1 | 18.1 / 41.1 / 18.3 / 11.6 |
+  | static fallback | 119 | 6.7 / 15.8 / 7.0 / 4.0 | 21.8 / 174.2 / 21.6 / 13.2 |
+  | all | 240 | 6.1 / 14.7 / 6.7 / 4.1 | 20.3 / 84.5 / 20.0 / 12.8 |
+  ~3x better body, ~6x better root path. Caveat: the synthetic people are SOMA bodies, so GEM-X's joints share the
+  ground truth's joint definitions while our lifter's H36M convention adds a constant offset; the real-footage TMR
+  numbers below are the fairer test.
+- TMR (open vocabulary, 203 prompts) on GEM-X's H36M joints through our canonical path:
+  | input | KTH among 6 | KTH top-5 of 203 | mvr_mini among 6 | mvr_mini top-5 |
+  | ours, no refiner | 27.5 | 12.0 | | |
+  | ours + synthetic refiner | 31.5 | 33.8 | 37.2 | 27.6 |
+  | ours + refiner_real v2 | 35.7 | 31.2 | 35.1 | 25.1 |
+  | **GEM-X, no refiner** | **50.2** | 36.0 | **58.8** | 46.7 |
+  | GEM-X + refiner_real v2 | 43.8 | **40.7** | 51.7 | **48.3** |
+  GEM-X is the best perception we have tried for recognition: +14.5 points among 6 on real KTH and +23.7 on
+  synthetic, and it beats every earlier top-5 too. Our refiner (trained on our perception's errors) hurts GEM-X's
+  top-1 and helps its top-5. Remaining confusions are TMR's, not perception's: boxing and handclapping -> handwaving,
+  jogging -> running (also seen on clean ground truth, 80.2% among 6).
+- Bug fixed: the `gemx:` route in openvocab.bench fed GEM-X's raw world SOMA-77 to TMR natively, which collapsed to
+  "walking" (18.0% among 6 on KTH, 17.9% on mvr_mini) and silently ignored --refiner. It now uses GEM-X's H36M
+  joints through the canonical path (verified: 50.2%).
+- Demo: not switched. GEM-X is 0.14x real time (needs ~7x the A100 to be real time) and follows only the primary
+  person. The closed-set KTH recogniser on our perception (92.4% on KTH) stays the demo default; for open
+  vocabulary, GEM-X would make sense as an offline "accurate" mode, or as the perception that produces training data
+  for a faster recogniser.
