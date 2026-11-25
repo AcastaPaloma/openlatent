@@ -795,3 +795,11 @@ On the A6000 host under ~/work/data/raw/ (data stays on the VM; nothing redistri
   and match against it (threshold 8% of image width). (A first guess, annotation gaps, was wrong: 0 of 39 sequences
   have gaps.) Chain relaunched (tmux `h4d3`), relay will rerun TMR.
 - Panoptic: all 6 sequences downloaded (~70 GB); adapter next.
+
+## 2026-11-25 03:55: real pairs
+- Harmony4D pairs v3 (matched by each camera's annotated 2D pelvis): 1,439 pairs from 274 camera views (was 109
+  with 3D projection), 1,111 train / 328 test. Refiner retraining on synthetic + Harmony4D (refiner_real2.log).
+- Panoptic: 256 pairs from 15/48 views so far. Uneven per view (30-37 on most, 3 on some cameras that see little of
+  the group); people change every ~70 s (successive 3-person haggling games, new body ids), so windows across a change
+  are dropped. 170224_haggling_a1 has an empty pose archive (10 KB, no 3D bodies released): 0 pairs, 5 of 6 sessions
+  contribute.
