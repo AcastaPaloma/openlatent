@@ -937,3 +937,11 @@ On the A6000 host under ~/work/data/raw/ (data stays on the VM; nothing redistri
   person. The closed-set KTH recogniser on our perception (92.4% on KTH) stays the demo default; for open
   vocabulary, GEM-X would make sense as an offline "accurate" mode, or as the perception that produces training data
   for a faster recogniser.
+
+## 2026-11-25 16:50: demo server deadlock fixed
+- Every upload hung in 'processing' with the GPU idle; each job left a forked, single-threaded copy of the server
+  waiting on a futex. Cause: write_video used imageio-ffmpeg, which starts ffmpeg with preexec_fn=os.setpgrp (Python
+  code between fork and exec); in the server's 200+-thread process that fork deadlocks. The same pipeline from the
+  CLI was fine (12 s of KTH in 7.2 s). write_video now pipes raw frames into ffmpeg via Popen without preexec_fn.
+- After the fix, two held-out KTH clips (person01 walking d4, boxing d3; 12 s each) through the live server:
+  1.62x and 1.99x real time, actions walking / boxing in every window with a person.

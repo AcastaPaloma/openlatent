@@ -59,8 +59,27 @@ def read_video(path, max_seconds=30.0):
 
 
 def write_video(path, frames, fps=FPS):
-    import imageio.v2 as iio
-    iio.mimwrite(path, list(frames), fps=fps, codec="libx264", quality=7, macro_block_size=16)
+    """(T,H,W,3) uint8 RGB -> H.264 MP4 by piping raw frames into ffmpeg.
+
+    Not imageio: imageio-ffmpeg starts ffmpeg with preexec_fn=os.setpgrp, i.e. Python code between fork() and exec(),
+    which deadlocks in the demo server (200+ threads): every upload left a forked child stuck on a futex and the job
+    stuck in 'processing' (2026-11-25). Popen without preexec_fn forks and execs in C, which is safe with threads."""
+    import shutil
+    import subprocess
+    try:
+        import imageio_ffmpeg
+        exe = imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        exe = shutil.which("ffmpeg")
+    frames = np.ascontiguousarray(frames)
+    h, w = frames.shape[1:3]
+    h2, w2 = h - h % 2, w - w % 2
+    p = subprocess.Popen([exe, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w2}x{h2}",
+                          "-r", str(fps), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20",
+                          "-movflags", "+faststart", path], stdin=subprocess.PIPE, stderr=subprocess.PIPE)
+    _, err = p.communicate(np.ascontiguousarray(frames[:, :h2, :w2]).tobytes())
+    if p.returncode != 0:
+        raise RuntimeError(f"ffmpeg failed: {err.decode(errors='replace')[-300:]}")
 
 
 class Recogniser:
