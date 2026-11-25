@@ -38,7 +38,7 @@ def read_video(path, max_seconds=30.0):
     c = av.open(path)
     s = c.streams.video[0]
     src_fps = float(s.average_rate or 25.0)
-    frames, t_next = [], 0.0
+    frames, t_next, size = [], 0.0, None
     for fr in c.decode(s):
         t = float(fr.pts * fr.time_base) if fr.pts is not None else len(frames) / src_fps
         if t + 1e-6 < t_next:
@@ -47,14 +47,15 @@ def read_video(path, max_seconds=30.0):
         img = fr.to_ndarray(format="rgb24")
         if fr.rotation:
             img = np.ascontiguousarray(np.rot90(img, fr.rotation // 90))
-        frames.append(img)
+        if size is None:
+            h, w = img.shape[:2]
+            k = 240 / min(h, w)
+            size = (int(round(w * k / 16)) * 16, int(round(h * k / 16)) * 16)
+        # resize as frames arrive: keeping full-resolution frames needed ~90 GB for a 10 min 1080p video
+        frames.append(np.asarray(Image.fromarray(img).resize(size, Image.BILINEAR)))
         if len(frames) >= max_seconds * FPS:
             break
-    h, w = frames[0].shape[:2]
-    k = 240 / min(h, w)
-    H, W = int(round(h * k / 16)) * 16, int(round(w * k / 16)) * 16
-    out = np.stack([np.asarray(Image.fromarray(f).resize((W, H), Image.BILINEAR)) for f in frames])
-    return out, src_fps
+    return np.stack(frames), src_fps
 
 
 def write_video(path, frames, fps=FPS):

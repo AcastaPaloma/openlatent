@@ -828,3 +828,11 @@ On the A6000 host under ~/work/data/raw/ (data stays on the VM; nothing redistri
   activities, independent of perception quality. (For those, a recogniser trained on perceived motion with the
   activity labels is the working route, as on KTH: 92.4%.)
 - Panoptic pairs ~1.5 h more; combined refiner then benchmarked automatically.
+
+## 2026-11-25 04:45: two bugs in the Panoptic / combined-refiner chain
+- The 'combined' refiner was trained without Panoptic: in `--real ~/a,~/b` the shell expands only the first `~`, so
+  it found 0 Panoptic pairs and reproduced refiner_real (identical KTH numbers, 35.7%). Retraining with $HOME paths.
+- Two of four Panoptic shards were killed by the kernel OOM killer (89-107 GB RSS): rdemo.demo.pipeline.read_video
+  kept every decoded frame at full resolution and resized at the end (a 10 min 1080p view is ~90 GB). Now resized
+  as frames arrive (also protects the demo from long uploads). Only 27/48 views (726 pairs) had finished; relaunched
+  (finished views are skipped), then the combined refiner retrains and the relay reruns the TMR benchmark.
