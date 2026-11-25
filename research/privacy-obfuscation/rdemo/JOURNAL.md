@@ -751,3 +751,13 @@ Newest last. Times UTC. Goal and definitions: `GOAL.md`.
 - Next lever for real footage: real training data with 3D ground truth from varied cameras (refiner) and with
   identities (privacy evaluation). User asked for open datasets with varied camera placement, people count and video
   type.
+
+## 2026-11-25 01:45: real-footage datasets for robustness (user approved downloading all three + UCF-Crime)
+On the A6000 host under ~/work/data/raw/ (data stays on the VM; nothing redistributed):
+| dataset | why | access / licence | state |
+|---|---|---|---|
+| AIST++ (30 dancers, 9 views, 3D keypoints, SMPL) | refiner on real perception errors; privacy across views with real identities | annotations CC BY 4.0 (downloaded, 5.5 GB); videos: AIST Dance DB terms (free for research; commercial use needs a licence; no redistribution) and an application form the USER must submit first | annotations done; videos wait for the form |
+| CMU Panoptic, 6 haggling sequences (3 people each, 8 HD views) | multi-person refiner training, many viewpoints | non-commercial research; cite Panoptic papers | 1/6 done (~12 GB per sequence) |
+| Harmony4D, Voxel51 HF mirror (39 sequences, 2 people in close contact, 20+ views, 3D keypoints + SMPL + subject) | multi-person, outdoor, contact; 24 subjects for privacy | licence not specified by the authors | done (51 GB) |
+| UCF-Crime, authors' Dropbox (anomaly parts 1-4, normal event/testing videos, annotations; training-normal 67 GB skipped) | CCTV stress test for perception (overhead, low-res, night, crowds) and anomaly-type utility; NO identity labels, so no privacy measurement | research dataset from the CVPR 2018 authors (cite Sultani et al.); scraped real incidents: keep on the VM, aggregate numbers only, no frames in pages or the demo | downloading (~29 GB) |
+- The Kaggle copy the user found is a UCF-Crime re-upload with licence 'Unknown'; the authors' release was used instead.
