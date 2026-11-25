@@ -95,7 +95,7 @@ class Obfuscator:
         if os.environ.get("RDEMO_OPEN") == "1":
             from ..openvocab import TMRRecogniser
             self.open = TMRRecogniser()
-            ref = os.environ.get("RDEMO_REFINER", os.path.expanduser("~/klab/rd/refiner.pt"))
+            ref = os.environ.get("RDEMO_REFINER", os.path.expanduser("~/klab/rd/refiner_real.pt"))  # synthetic + Harmony4D pairs
             if os.path.exists(ref):  # perceived -> clean motion before TMR (recognition only; the released path is unchanged)
                 from ..refiner import load
                 self.refiner = load(ref)

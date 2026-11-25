@@ -803,3 +803,18 @@ On the A6000 host under ~/work/data/raw/ (data stays on the VM; nothing redistri
   the group); people change every ~70 s (successive 3-person haggling games, new body ids), so windows across a change
   are dropped. 170224_haggling_a1 has an empty pose archive (10 KB, no 3D bodies released): 0 pairs, 5 of 6 sessions
   contribute.
+
+## 2026-11-25 04:00: refiner trained on 1,439 real Harmony4D pairs
+- Real held-out Harmony4D sequences (328 pairs): body error 27.6 -> 17.3 cm, root path 221.5 -> 145.0 cm.
+| TMR | none | synthetic refiner | real v1 (109 pairs) | real v2 (1,439) |
+|---|---:|---:|---:|---:|
+| real KTH, among 6 | 27.5 | 31.5 | 35.5 | **35.7** |
+| real KTH, top-5 of 203 | 12.0 | 33.8 | 30.5 | 31.2 |
+| synthetic perceived, among 6 | 30.1 | 37.2 | 36.0 | 35.1 |
+| clean GT, among 6 | 80.2 | 69.8 | 63.5 | 69.5 |
+- 13x more real pairs improve the motion itself but not KTH recognition: the plateau is not data quantity. On KTH,
+  boxing / clapping / jogging / walking mostly collapse to 'handwaving'; KTH (160x120 greyscale) looks unlike
+  Harmony4D / Panoptic. Fairer next test: open-vocab recognition on held-out Harmony4D clips, which carry activity
+  labels (mma, grappling, ballroom, sword, hugging), after adding matching prompts to the bank.
+- Demo: RDEMO_OPEN now refines with refiner_real.pt (synthetic + Harmony4D; beats the synthetic refiner on real
+  KTH, 35.7 vs 31.5). Combined refiner with Panoptic still pending.
