@@ -1,0 +1,74 @@
+[
+ {
+  "id": "p13_walking_t4_v0",
+  "true_action": "walking",
+  "reperformed_action": "walking",
+  "path_m": 0.03,
+  "pose_cm": 7.7,
+  "canon_path_m": 0.034,
+  "inverse_check_m": 3.5762786865234375e-07,
+  "view": "camera 57 deg up, 152 deg from front",
+  "ref_same_action_cm": 9.3,
+  "ref_other_action_cm": 14.9,
+  "ref_ids": [
+   "p00_walking_t4_v0",
+   "p00_boxing_t4_v0"
+  ],
+  "reproject_px": 1.52587890625e-05,
+  "crop_zoom": 3.23
+ },
+ {
+  "id": "p09_boxing_t5_v1",
+  "true_action": "boxing",
+  "reperformed_action": "boxing",
+  "path_m": 0.026,
+  "pose_cm": 7.3,
+  "canon_path_m": 0.03,
+  "inverse_check_m": 1.4901161193847656e-08,
+  "view": "camera 56 deg up, 118 deg from front",
+  "ref_same_action_cm": 12.8,
+  "ref_other_action_cm": 15.0,
+  "ref_ids": [
+   "p00_boxing_t4_v0",
+   "p00_handwaving_t4_v0"
+  ],
+  "reproject_px": 2.288818359375e-05,
+  "crop_zoom": 3.25
+ },
+ {
+  "id": "p00_handwaving_t4_v0",
+  "true_action": "handwaving",
+  "reperformed_action": "handwaving",
+  "path_m": 0.021,
+  "pose_cm": 8.4,
+  "canon_path_m": 0.024,
+  "inverse_check_m": 5.960464477539063e-08,
+  "view": "camera 56 deg up, 151 deg from front",
+  "ref_same_action_cm": 6.9,
+  "ref_other_action_cm": 16.3,
+  "ref_ids": [
+   "p01_handwaving_t4_v0",
+   "p01_boxing_t4_v0"
+  ],
+  "reproject_px": 3.0517578125e-05,
+  "crop_zoom": 1.94
+ },
+ {
+  "id": "p00_running_t5_v1",
+  "true_action": "running",
+  "reperformed_action": "running",
+  "path_m": 0.025,
+  "pose_cm": 14.3,
+  "canon_path_m": 0.029,
+  "inverse_check_m": 9.5367431640625e-07,
+  "view": "camera 55 deg up, 49 deg from front",
+  "ref_same_action_cm": 9.9,
+  "ref_other_action_cm": 16.4,
+  "ref_ids": [
+   "p01_running_t4_v0",
+   "p01_boxing_t4_v0"
+  ],
+  "reproject_px": 3.0517578125e-05,
+  "crop_zoom": 3.72
+ }
+]

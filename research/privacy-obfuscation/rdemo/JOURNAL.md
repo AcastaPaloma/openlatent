@@ -855,3 +855,41 @@ On the A6000 host under ~/work/data/raw/ (data stays on the VM; nothing redistri
   SOMA-77 joints to TMR natively.
 - BONES-SEED (soma_uniform 45 GB + metadata + NVIDIA SEED timeline annotations) downloading on the A100 with the
   user's HF login (the user ran the login on the A100 themselves).
+
+## 2026-11-25 06:40: comparison videos (re-performance vs original), refiner_all v2, a KTH arm bug, HF login host
+- `rdemo/compare_videos.py` -> results/rdemo/compare/ (MP4 + GIF; synthetic and KTH only). Per clip: side by side
+  (original, zoomed crop following the person | real motion's view-free stick figure | released re-performance with
+  its action text) and a ghost overlay (real skeleton cyan, re-performance orange at 60% on the footage).
+  `uncanon` inverts skel.canonicalize per person (yaw, start, floor shift, stride scale; checked: real pelvis path
+  recovered to <1 mm), then the original camera: the renderer's true camera (reprojects joints2d to <0.001 px), or
+  for KTH perception re-run on the clip (identical to the stored joints, 0.0 m; cam = world @ cam_to_world(up)).
+  The ghost is skinned from the stored motions/ (in the real canonical frame); the arm's joints/ were
+  re-canonicalised on Kimodo's own facing, so they cannot be aligned to the footage.
+- Faithfulness (path = mean pelvis ground distance, world; pose = per-frame PA-MPJPE; refs = the real motion vs
+  another person's real take of the same action / of a different action):
+  | clip | camera | recognised | path m | pose cm | same-action ref | other-action ref |
+  | syn walking p13_walking_t4_v0 | 57 up, 152 from front | walking | 0.030 | 7.7 | 9.3 | 14.9 |
+  | syn boxing p09_boxing_t5_v1 | 56 up, 118 | boxing | 0.026 | 7.3 | 12.8 | 15.0 |
+  | syn handwaving p00_handwaving_t4_v0 | 56 up, 151 | handwaving | 0.021 | 8.4 | 6.9 | 16.3 |
+  | syn running p00_running_t5_v1 | 55 up, 49 | running | 0.025 | 14.3 | 9.9 | 16.4 |
+  | kth boxing person01_boxing_d3_s1 | tilt 14 | boxing | 0.030 | 11.8 | 9.4 | 12.9 |
+  | kth walking person01_walking_d4_s1 | tilt 3 | walking | 0.035 | 14.4 | 10.4 | 14.5 |
+  Path followed within 2-4 cm. Pose: the re-performance is about as far from the real motion as another person
+  doing the same action, and closer than a different action, except running and KTH walking (at the other-action
+  level). Per-frame PA-MPJPE mixes phase with pose (no time warping), and the same/other-action gap is only 4-9 cm,
+  so it is a coarse scale. All six clips were recognised correctly: these show agreement cases only.
+- KTH ghosts: the perceived (cyan) skeleton reprojects onto the 2D pelvis exactly, but on person01_walking_d4 it is
+  ~25% smaller than the person: DepthPro2 put him ~25% too far away (f estimated 437 px there vs 1246 px on the
+  boxing clip). Said in the video.
+- BUG (KTH arm, and any set where one `source` holds several clips): resynth keys motions by
+  `{source}_m{k}` so the views of one synthetic take share a motion. On KTH the source is the video, so its 4 segments
+  share ONE motion (558 motions for 2171 clips), generated from the first segment's path and predicted action.
+  Segments 2-4 of every video were re-performed along segment 1's path. Action accuracy on resynth_pred_kthrec
+  (82.9%) used segment 1's prediction for all four; identity numbers are, if anything, optimistic for privacy
+  (the path carried less of the clip's own trace). Charades (source = video) likely has the same issue. The comparison
+  clips are first segments (asserted), whose stored motion is their own. Fix: key by item id where sources are not
+  multi-view takes, then re-run those arms.
+- refiner_all v2 (synthetic + Harmony4D + Panoptic, all 48 views): KTH TMR among-6 28.5% (top-5 of 203: 23.3%)
+  vs refiner_real 35.7%: Panoptic's studio pairs hurt transfer to KTH. The demo keeps refiner_real.
+- Correction to 06:20: the user's HF login landed on the A6000 (whoami ok, token present), not the A100 (not logged
+  in): the BONES-SEED download failed there with "requires approval". It can run on the A6000.

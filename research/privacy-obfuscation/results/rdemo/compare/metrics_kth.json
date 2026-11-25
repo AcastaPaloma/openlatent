@@ -1,0 +1,52 @@
+[
+ {
+  "id": "person01_boxing_d3_s1",
+  "true_action": "boxing",
+  "reperformed_action": "boxing",
+  "path_m": 0.03,
+  "pose_cm": 11.8,
+  "canon_path_m": 0.028,
+  "inverse_check_m": 9.5367431640625e-07,
+  "view": "KTH; estimated camera tilt 14 deg, f 1246 px",
+  "ref_same_action_cm": 9.4,
+  "ref_other_action_cm": 12.9,
+  "ref_ids": [
+   "person02_boxing_d1_s1",
+   "person02_handwaving_d4_s1"
+  ],
+  "rerun_vs_stored_m": 0.0,
+  "pelvis_reproject_px": 7.62939453125e-06,
+  "f_px": 1245.6514892578125,
+  "up": [
+   -0.011702612042427063,
+   -0.9708707332611084,
+   -0.23931795358657837
+  ],
+  "crop_zoom": 1.0
+ },
+ {
+  "id": "person01_walking_d4_s1",
+  "true_action": "walking",
+  "reperformed_action": "walking",
+  "path_m": 0.035,
+  "pose_cm": 14.4,
+  "canon_path_m": 0.035,
+  "inverse_check_m": 5.960464477539062e-07,
+  "view": "KTH; estimated camera tilt 3 deg, f 437 px",
+  "ref_same_action_cm": 10.4,
+  "ref_other_action_cm": 14.5,
+  "ref_ids": [
+   "person02_walking_d2_s1",
+   "person02_boxing_d1_s1"
+  ],
+  "rerun_vs_stored_m": 0.0,
+  "pelvis_reproject_px": 0.0,
+  "f_px": 436.67572021484375,
+  "up": [
+   0.008247614838182926,
+   -0.9982444047927856,
+   0.058652233332395554
+  ],
+  "crop_zoom": 1.0
+ }
+]
