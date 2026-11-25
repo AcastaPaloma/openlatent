@@ -131,14 +131,23 @@ def bench(root, out, items="test", n_max=240, camera="background", ids_from=None
                 fr = np.load(src if os.path.exists(src) else os.path.join(root, it["frames"]))
                 mp4 = os.path.join(tmp, "clip.mp4")
                 write_mp4(fr, mp4)
+            used = camera
             try:
                 r = G(mp4, camera=camera)
-            except Exception as e:  # no person / not enough background: record and move on
-                np.savez_compressed(dst, error=str(e)[:200])
-                fails += 1
-                continue
+            except Exception as e:
+                # synthetic renders often lack the textured background GEM-X's homography needs (17 of the first 39
+                # mv_random clips): retry assuming a static camera, and record that the fallback was used
+                if camera != "static" and "background" in str(e):
+                    try:
+                        r, used = G(mp4, camera="static"), "static"
+                    except Exception as e2:
+                        e = e2
+                if used == camera:  # no person, or the fallback failed too: record and move on
+                    np.savez_compressed(dst, error=str(e)[:200])
+                    fails += 1
+                    continue
         np.savez_compressed(dst, soma77=r["soma77"], h36m=soma77_to_h36m25(r["soma77"], r["names"]), observed=r["observed"],
-                            seconds=r["seconds"], names=np.array(r["names"]))
+                            seconds=r["seconds"], names=np.array(r["names"]), camera=used)
         if k % 20 == 0:
             print(f"[{time.strftime('%H:%M:%S')}] {k}/{len(its)} {it['id']}: {r['seconds']:.1f}s ({fails} failed)", flush=True)
     print(f"done: {len(its)} items, {fails} failed, {time.time() - t0:.0f}s", flush=True)

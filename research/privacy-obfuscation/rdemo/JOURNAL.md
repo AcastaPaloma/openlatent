@@ -893,3 +893,14 @@ On the A6000 host under ~/work/data/raw/ (data stays on the VM; nothing redistri
   vs refiner_real 35.7%: Panoptic's studio pairs hurt transfer to KTH. The demo keeps refiner_real.
 - Correction to 06:20: the user's HF login landed on the A6000 (whoami ok, token present), not the A100 (not logged
   in): the BONES-SEED download failed there with "requires approval". It can run on the A6000.
+
+## 2026-11-25 06:40: check-in (refiner runs, GEM-X)
+- Refiner chain on the A6000 is complete, no tmux left: Harmony4D 1,439 pairs, Panoptic 1,360 pairs (48 views),
+  refiner_real v2 and refiner_all v2 trained; both TMR relays done. Best on real KTH among 6: refiner_real v2 35.7%
+  (top-5 31.2%) vs 27.5 / 31.5 / 35.5% (none / synthetic / real v1) and refiner_all v2 28.5%. Best top-5 of 203 is still
+  the synthetic refiner (33.8%). The A100's refiner_real.pt is v2 (md5 match), which RDEMO_OPEN loads by default, so
+  the demo already uses the best one; nothing switched. (The running demo is in the default closed-set mode.)
+- GEM-X synthetic run: 17 of the first 39 mv_random clips failed with --camera background ("not enough visible
+  background to estimate camera motion"). gemx_runner now retries such clips with a static camera and records
+  `camera` per clip; error files removed and the run restarted (the first two retried clips now succeed). KTH run
+  (static camera): 60/400 at ~25 s/clip, no failures.
