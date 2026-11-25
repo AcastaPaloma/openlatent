@@ -761,3 +761,18 @@ On the A6000 host under ~/work/data/raw/ (data stays on the VM; nothing redistri
 | Harmony4D, Voxel51 HF mirror (39 sequences, 2 people in close contact, 20+ views, 3D keypoints + SMPL + subject) | multi-person, outdoor, contact; 24 subjects for privacy | licence not specified by the authors | done (51 GB) |
 | UCF-Crime, authors' Dropbox (anomaly parts 1-4, normal event/testing videos, annotations; training-normal 67 GB skipped) | CCTV stress test for perception (overhead, low-res, night, crowds) and anomaly-type utility; NO identity labels, so no privacy measurement | research dataset from the CVPR 2018 authors (cite Sultani et al.); scraped real incidents: keep on the VM, aggregate numbers only, no frames in pages or the demo | downloading (~29 GB) |
 - The Kaggle copy the user found is a UCF-Crime re-upload with licence 'Unknown'; the authors' release was used instead.
+
+## 2026-11-25 02:00: real-footage runs launched (user: "go ahead")
+- Harmony4D (Voxel51 mirror): 39 sequences, 2 people in close contact, 20 exo GoPros 4K, 3D COCO-17 per subject at
+  20 fps. Subjects are 'aria01'/'aria02' within each sequence (not linked across sequences): training data for the
+  refiner, NOT an identity benchmark. Panoptic has the same limit; AIST++ (30 dancers) is the only real-identity
+  multi-view set here and waits on the user's AIST form.
+- `rdemo/real3d.py`: streams the 5.5 GB frames.json (ijson, C backend) for cam01's 3D poses -> gt/<seq>.npz; then per
+  sequence 7 of 20 cameras, whole video at 25 fps / short side 240, 4 s windows -> real perception -> pairs with the
+  ground truth (COCO -> H36M, levelled by a floor plane fitted to the ankles, matched by projected pelvis). Sequences
+  split ~25% test by hash. tmux `h4dx` (extract) then `h4d` (4 GPU shards -> refiner retrained on synthetic + real
+  pairs x3, reports body / root-path error on REAL held-out sequences).
+- `rdemo/ucf_stress.py`: UCF-Crime CCTV stress test, 300 videos x 3 windows over 4 GPUs (tmux `ucfst`, after unzip):
+  people tracked, seen ratio, inferred camera tilt, floor/body agreement, time. Aggregates only, no frames kept.
+- Laptop relay: copies refiner_real.pt to the A100 and reruns the TMR benchmark (KTH, synthetic perceived, clean).
+- Panoptic still downloading (2/6 sequences); its pairs will need a COCO-19 adapter (next).
