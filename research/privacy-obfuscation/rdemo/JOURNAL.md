@@ -818,3 +818,13 @@ On the A6000 host under ~/work/data/raw/ (data stays on the VM; nothing redistri
   labels (mma, grappling, ballroom, sword, hugging), after adding matching prompts to the bank.
 - Demo: RDEMO_OPEN now refines with refiner_real.pt (synthetic + Harmony4D; beats the synthetic refiner on real
   KTH, 35.7 vs 31.5). Combined refiner with Panoptic still pending.
+
+## 2026-11-25 04:20: open-vocab on real Harmony4D activities: TMR does not cover interactions
+- `rdemo.openvocab bench-pairs`: 5 activity prompts (mma, grappling, ballroom, sword, hugging), TMR picks one for each
+  of the 328 held-out Harmony4D pairs (test split; sword 204, grappling 73, hugging 37, mma 14; chance 20%).
+- Ground-truth motion 22.9%, perceived 13.4%, refined (refiner_real) 15.9%. Even clean motion is at chance: these are
+  two-person interactions seen through one person's 4 s window, unlike the single-person everyday motions TMR knows.
+  So this test cannot rank refiners; it shows open-vocab recognition via TMR does not extend to interaction
+  activities, independent of perception quality. (For those, a recogniser trained on perceived motion with the
+  activity labels is the working route, as on KTH: 92.4%.)
+- Panoptic pairs ~1.5 h more; combined refiner then benchmarked automatically.

@@ -189,10 +189,66 @@ def bench(root, n_max=400, joints="extras", sigma=0.0, root_sigma=0.0, refiner=N
     json.dump(res, open(os.path.join(root, f"openvocab_bench_{joints}{tag}.json"), "w"), indent=1)
 
 
+ACTIVITY_PROMPTS = {  # Harmony4D activities, written like the bank's prompts
+    "mma": "A person fights in mixed martial arts, throwing punches and kicks at an opponent.",
+    "grappling": "A person wrestles and grapples with an opponent on the ground.",
+    "ballroom": "A person dances ballroom with a partner, holding them and stepping in rhythm.",
+    "sword": "A person fences with a sword, lunging and parrying against an opponent.",
+    "hugging": "A person walks up to someone and hugs them.",
+}
+
+
+def bench_pairs(pdir, refiner=None, split="test"):
+    """Open-vocabulary activity recognition on real pairs (rdemo.real3d): TMR picks one of the activity prompts for
+    the ground-truth, perceived and refined motion of every held-out pair. Activity = sequence name without digits."""
+    import glob
+    import re
+    R = TMRRecogniser()
+    names = list(ACTIVITY_PROMPTS)
+    with torch.no_grad():
+        temb = R.tmr.encode_raw_text([ACTIVITY_PROMPTS[n] for n in names], unit_vector=True).reshape(len(names), -1)
+    ref = None
+    if refiner:
+        from .refiner import load, refine
+        ref = load(refiner)
+
+    def pick(j):
+        x = torch.from_numpy(to_soma30(j)).float().to(DEV)[None]
+        m = R.tmr.encode_motion(x, original_skeleton=R.sk30, unit_vector=True).reshape(1, -1)
+        return names[int((m @ temb.T.to(m.dtype)).argmax())]
+
+    hits = {"gt": 0, "perceived": 0, "refined": 0}
+    n, per_act = 0, {}
+    for f in sorted(glob.glob(os.path.join(pdir, "*.npz"))):
+        z = np.load(f)
+        if str(z["split"]) != split:
+            continue
+        act = re.sub(r"\d+$", "", os.path.basename(f).split("__")[0].split("_", 1)[1])
+        if act not in ACTIVITY_PROMPTS:
+            continue
+        cp = skel.canonicalize([z["per"]])[0]
+        cg = skel.canonicalize([z["gt"]])[0]
+        out = {"gt": pick(cg), "perceived": pick(cp)}
+        if ref is not None:
+            out["refined"] = pick(refine(ref, cp))
+        for k, v in out.items():
+            hits[k] += v == act
+        per_act.setdefault(act, []).append(out)
+        n += 1
+    res = {k: round(100 * v / n, 1) for k, v in hits.items() if k in ("gt", "perceived") or ref is not None}
+    res["n"], res["chance"] = n, round(100 / len(names), 1)
+    res["per_activity_n"] = {a: len(v) for a, v in per_act.items()}
+    print(json.dumps(res))
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("embed")
+    b = sub.add_parser("bench-pairs")
+    b.add_argument("pdir")
+    b.add_argument("--refiner", default=None)
     a = sub.add_parser("bench")
     a.add_argument("root")
     a.add_argument("--max", type=int, default=400)
@@ -201,7 +257,12 @@ def main():
     a.add_argument("--root-sigma", type=float, default=0.0)
     a.add_argument("--refiner", default=None, help="rdemo.refiner checkpoint applied to the canonical joints first")
     x = ap.parse_args()
-    embed() if x.cmd == "embed" else bench(x.root, x.max, x.joints, x.sigma, x.root_sigma, x.refiner)
+    if x.cmd == "embed":
+        embed()
+    elif x.cmd == "bench-pairs":
+        bench_pairs(x.pdir, x.refiner)
+    else:
+        bench(x.root, x.max, x.joints, x.sigma, x.root_sigma, x.refiner)
 
 
 if __name__ == "__main__":
