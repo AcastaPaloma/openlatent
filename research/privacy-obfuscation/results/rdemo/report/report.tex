@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1.9cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,graphicx,xcolor,enumitem,tikz,caption,tabularx}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage[colorlinks,linkcolor=black,urlcolor=blue!60!black]{hyperref}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.3em}
+\captionsetup{font=small,labelfont=bf,skip=3pt}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\definecolor{acc}{HTML}{C8551B}\definecolor{cool}{HTML}{1F6FA8}
+\newcommand{\good}[1]{\textbf{\color{cool}#1}}
+\newcommand{\bad}[1]{\textbf{\color{acc}#1}}
+\title{\vspace{-1.6cm}\textbf{Keep the action, lose the person}\\[2pt]
+\large How our video-disguise pipeline works: re-performing people with Kimodo}
+\author{\small Privacy-obfuscation project \textperiodcentered{} written for a first look at the method}
+\date{\small 25 November 2026}
+\begin{document}\maketitle\vspace{-0.9cm}
+
+\section{The problem in one paragraph}
+A camera in a gym, a care home or a shop could be useful if a computer could tell \emph{what} people are doing
+(walking, boxing, falling) without anyone being able to tell \emph{who} they are. Our goal was a demo where you upload
+any video and, in real time, get back a version where the action is still recognisable but no ``attacker'' can name
+the person, wherever the camera stood and whatever the room looked like. An \textbf{attacker} here is a neural
+network that we train ourselves, on the disguised videos, to name people it has seen before. If it does no better
+than guessing (\emph{chance}: 1 in 25 people is 4\%), the disguise works \emph{against that attacker}. We always report
+the strongest attacker we tried, and we never claim ``anonymous'': a smarter attacker might exist.
+
+\textbf{What came before.} Simple filters on the KTH dataset (25 people doing 6 actions: boxing, handclapping,
+handwaving, jogging, running, walking) taught us three lessons. (1) Blurring or pixelating either keeps the person
+recognisable or destroys the action; there is no sweet spot. (2) The \emph{room} gives people away: in KTH each person
+was filmed in their own settings, so an attacker can learn the background instead of the person. (3) Even a plain
+stick figure leaks identity, because \emph{the way you move is a fingerprint}: in synthetic tests where people differed
+\emph{only} in movement style, an attacker still named them 30\% of the time (chance 6\%). So the disguise cannot just
+hide pixels; it has to throw away the person's own movement.
+
+\section{The key idea: hire a stand-in actor}
+Instead of editing the video, we \textbf{describe} it and have someone else \textbf{act it out}. From each person we
+keep only two things: \emph{what} they did (one action phrase, e.g.\ ``a person is boxing'') and \emph{where} they went
+(the path of their hips across the floor). A motion-generating AI, \textbf{Kimodo}, then performs that action along that
+path with a neutral, average body, and we draw the result as a white stick figure from a fixed virtual camera on a
+black background. The released video contains no pixel of the room, no body shape, no clothing, and none of the
+person's own arm swing or posture: those parts were never copied, they were regenerated.
+
+\textbf{Kimodo} (NVIDIA, \texttt{Kimodo-SOMA-RP-v1}) is a \emph{text-to-motion diffusion model}: like an image
+generator, it starts from random noise and removes noise step by step, but what it produces is a skeleton animation
+(77 joints, 30 frames per second) that matches a sentence. It accepts \emph{constraints}, e.g.\ ``the hips must pass
+through these floor points'', which is how we make the stand-in walk where the real person walked. Its weights allow
+commercial use.
+
+\section{The pipeline, stage by stage}
+\begin{figure}[h]\centering\small
+\begin{tikzpicture}[node distance=3mm and 2.4mm,
+  b/.style={draw,rounded corners=2pt,align=center,minimum height=12mm,text width=23.5mm,font=\footnotesize,fill=#1!8},b/.default=gray,
+  ar/.style={-{Stealth[length=2mm]},thick}]
+\node[b=gray] (in) {\textbf{Video in}\\any camera,\\any room};
+\node[b=cool,right=of in] (per) {\textbf{1 Perceive}\\2D joints $\to$ 3D\\+ depth, gravity};
+\node[b=cool,right=of per] (can) {\textbf{2 Canonicalise}\\standard body,\\standard view};
+\node[b=cool,right=of can] (rec) {\textbf{3 Recognise}\\``a person\\is boxing''};
+\node[b=acc,right=of rec] (rep) {\textbf{4 Re-perform}\\Kimodo: action\\+ hip path};
+\node[b=gray,right=of rep] (out) {\textbf{5 Release}\\stick figure,\\fixed camera};
+\foreach \a/\c in {in/per,per/can,can/rec,rec/rep,rep/out} \draw[ar] (\a) -- (\c);
+\draw[ar,acc,dashed] (can.south) |- ++(0,-6mm) -| node[pos=.25,below,font=\scriptsize,text=acc]{hip path only (no arms, no posture, no body shape)} (rep.south);
+\end{tikzpicture}
+\caption{Each 4-second window of video goes through five stages. Only two things cross from the real person to the
+release: the recognised action (a sentence) and the hip path (dashed). Everything else is regenerated.}
+\label{fig:pipe}\end{figure}
+
+\textbf{1. Perceive: from pixels to a 3D skeleton.} A person detector and pose model (rtmlib: YOLOX + RTMPose) find
+every person and 17 joints per frame in 2D, and a tracker links them over time. A \emph{lifter} (VideoPose3D) turns each
+2D joint sequence into a 3D pose. Two things are still missing: how far away the person is, and which way is
+\emph{down} (the camera may be tilted). Apple's \textbf{DepthPro2} estimates a depth map, which gives the distance and,
+by fitting a plane to the floor, the direction of gravity. Floors can fool it (a patterned floor looks tilted), so we
+\emph{fuse} two guesses: the floor's direction is trusted only if it agrees within 40\textdegree{} with the person's own
+standing axis; otherwise we use the body axis. Output: every person's joints in metres, with ``up'' pointing up.
+
+\textbf{2. Canonicalise: remove the camera and the body.} We rescale every bone to one template length (removes
+height and proportions), scale the stride to match, put the feet on the floor, rotate so the person faces a fixed
+direction and move their start point to the origin. Drawn from a fixed virtual camera, this \emph{view-free stick
+figure} looks the same whether the original camera was on the ceiling, behind, or at eye level. It fixes angle and room
+but \bad{not identity}: the movement style is still there (Table~\ref{tab:syn}, row 2).
+
+\textbf{3. Recognise: name the action.} A small temporal neural network (a 1D convolution over time) reads the
+canonical joints and outputs one of the 6 KTH actions. It was trained on 3D joints \emph{perceived from real KTH videos};
+a version trained only on synthetic people transferred badly to real footage (31.8\% vs 92.4\%). For actions outside
+those 6 there is an experimental \emph{open-vocabulary} mode: \textbf{TMR}, a model that embeds motions and sentences in
+the same space, picks the closest of 203 written action descriptions.
+
+\textbf{4. Re-perform: Kimodo acts it out.} Kimodo receives ``A person is boxing.'' plus the hip path (one floor point
+every 3 frames) and generates 4 seconds of new motion, skinned onto a neutral body. Several people in a scene are
+generated in one batched call, each with their own path, so who-stood-where is kept.
+
+\textbf{5. Release.} The new motion is drawn as a white stick figure, one panel per person. This is the only output.
+
+\textbf{Making it real time.} Video is cut into 4-second windows. While Kimodo re-performs window $k$, perception
+already runs on window $k{+}1$ on the same GPU, and Kimodo uses 15 denoising steps instead of 50. On one NVIDIA A100
+this runs at \good{1.45--2.0$\times$ real time} for one person and 1.02$\times$ for three.
+
+\section{How we tested it}
+\textbf{Synthetic people with a known identity.} Real datasets mix up who someone is with where they were filmed, so we
+built our own people with Kimodo. Each of 16 \emph{personas} has four switchable identity ``channels'': \emph{body}
+(shape and bone lengths), \emph{style} (a manner added to every prompt, e.g.\ ``stiffly, keeping the upper body
+rigid''), \emph{habit} (lean, head tilt, arm swing applied after generation) and \emph{look} (clothing colours). We
+rendered every persona doing the 6 actions in several takes, each filmed by three random cameras (any direction, from slightly below to
+55\textdegree{} up, 3--7\,m away) in random rooms. Variants test camera angle (train on eye-level views, test on unusual
+ones), the room (each person in their own room) and crowds (2--3 people per scene).
+
+\textbf{Real footage.} KTH (25 real people, joints perceived from video), Charades (134 people filmed at home doing 157
+everyday activities) and a stress test on UCF-Crime CCTV footage (only aggregate numbers, no frames leave the server).
+
+\textbf{Attackers.} For every disguise we \emph{retrain} each attacker on the disguised training clips and test on
+held-out clips of the same people: a frame classifier (ResNet-50), a video network (R3D-18), a skeleton network, and the
+strongest one, a \textbf{3D-joint attacker} that reads the joint coordinates directly (this also covers anyone who tries
+to lift the stick video back to 3D). \textbf{Utility} is the action accuracy of a recogniser on the same release.
+
+\section{Results}
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lccc@{}}\toprule
+Release (synthetic: 16 people, any camera; chance 6.2\%) & Action & \multicolumn{2}{c}{Identity \% $\downarrow$}\\
+ & \% $\uparrow$ & video attackers & 3D-joint attacker\\\midrule
+Raw video & 84.9 & 99.8 & 99.0\\
+View-free stick figure of the real motion & 91.1 & 58.9 & \bad{86.6}\\
+Learned blur (BDQ, a trained ``smart pixelation'') & 58.0 & 12.0 & --\\
+\textbf{Kimodo re-performance} (recognised action) & \good{88.0} & \good{14.6} & \good{11.8}\\\bottomrule
+\end{tabular}
+\caption{Synthetic people. The stick figure keeps the action but the 3D-joint attacker still names 87\% of people from
+their movement. Re-performance drops identity to near chance while keeping the action.}\label{tab:syn}
+\end{table}
+\vspace{-4mm}
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lccc@{}}\toprule
+Release (real KTH: 25 people; chance 4.0\%) & Action & \multicolumn{2}{c}{Identity \% $\downarrow$}\\
+ & \% $\uparrow$ & worst video/skeleton & 3D-joint attacker\\\midrule
+Raw video & 94.4 & 99.3 & 47.2\\
+2D stick figure & 95.7 & 45.3 & --\\
+View-free stick figure of the real motion & 90.3 & 32.8 & 45.4\\
+\textbf{Kimodo re-performance} (KTH-trained recogniser) & \good{82.9} & \good{5.6} & \good{3.2}\\\bottomrule
+\end{tabular}
+\caption{Real people. Every attacker is at chance on the release, and 88\% of the raw action accuracy is kept.}\label{tab:kth}
+\end{table}
+\vspace{-3mm}
+
+\textbf{Camera angle.} Trained on eye-level views and tested from ceiling corners and behind: raw video drops from 84.9\%
+to 70.1\% action accuracy, a 2D stick figure collapses to \bad{38.7\%}, the view-free stick keeps \good{90.6\%}.
+\textbf{Room.} When each person films in their own room, raw video and blur name everyone (100\%) and learned blur still
+83.7\%; the stick figure and the re-performance contain no room, so they are unaffected. On real homes (Charades),
+learned blur leaks 58.7\% vs 10.7\% for the stick. \textbf{Crowds.} With 2--3 people per scene, ``who is present?''
+falls from 97.8 (raw) and 73.8 (stick) to \good{22.2} (re-performance; chance 15.6), with action mAP 91.7.
+
+\textbf{Is the re-performance faithful?} We drew the regenerated skeleton on top of the original video (Fig.~\ref{fig:cmp}).
+Kimodo follows the person's path to within \good{2--4\,cm}. Its pose differs from the real motion by 7--14\,cm (after
+aligning size and rotation), about as much as \emph{another person doing the same action} (7--13\,cm) and less than a
+different action (13--16\,cm): the stand-in does the action like a typical person, not like this person.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{kth_boxing_side.png}\\[2pt]
+\includegraphics[width=0.32\linewidth]{kth_walking_ghost.png}\hspace{2mm}
+\includegraphics[width=0.32\linewidth]{syn_boxing_ghost.png}
+\caption{Top: a held-out KTH boxer; the real motion as a view-free stick figure (not private: it identifies); the
+release, re-performed by Kimodo. Bottom: the real skeleton (cyan) and the re-performance (orange) drawn on the original
+video, for a real walker and a synthetic boxer filmed from 56\textdegree{} above and behind.}\label{fig:cmp}
+\end{figure}
+
+\section{Decisions and why we made them}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.26\linewidth}X@{}}\toprule
+\textbf{Decision} & \textbf{Why (and what we rejected)}\\\midrule
+Regenerate, don't filter & Every stick-figure variant leaked movement style; only regeneration removed it.\\
+Keep only action + hip path & Also keeping the hand paths let attackers name 39.6\% (vs 10.4\% for path only).\\
+3D view-free stick, not 2D & 2D stick figures fall apart from unusual angles (38.7\% vs 90.6\%).\\
+Template bones, neutral body & Body proportions alone identified 34\% of synthetic people.\\
+Fused gravity (floor + body) & Depth-only gravity was fooled by floor textures; body-only is noisy. A 20\textdegree{}
+agreement test rejected real floors (people lean while boxing), so 40\textdegree.\\
+Recogniser trained on real perceived joints & The synthetic-trained one dropped to 31.8\% on KTH; real-trained: 92.4\%.\\
+Retrained attackers, report the worst & A frozen attacker looks weak on new data; retraining is the honest test.\\
+Two GPU servers, resumable jobs & Long jobs (rendering, generation, attacks) restart from their outputs after any crash.\\\bottomrule
+\end{tabularx}
+
+\textbf{Workflow.} Code lives on a laptop and is synced to two cloud GPU machines (one A100 for Kimodo, perception and
+the demo; four A6000s for rendering and attack training). Every stage writes its outputs to disk, so a crash resumes
+where it stopped; every result, bug and decision is logged in a dated journal. The demo is a small web page served from
+the A100: upload a clip, see the original, the real-motion stick figure and the release side by side, with the
+measured attack results.
+
+\section{What does \emph{not} work yet}
+\begin{itemize}
+\item \textbf{Actions outside the 6.} The default recogniser forces every clip into one of 6 KTH actions, so someone
+cooking would be re-performed as, say, handwaving. Open-vocabulary TMR gets 80\% on clean motion but only \bad{35.7\%}
+on our perceived motion (chance 16.7\%), even after a ``refiner'' network trained to clean it up. Swapping in NVIDIA's
+\textbf{GEM-X} for perception raises this to \good{50.2\%}, but GEM-X runs at only 0.14$\times$ real time.
+\item \textbf{Object actions.} A skeleton cannot show the cup or the door: on Charades the stick keeps only about a third
+of the action signal.
+\item \textbf{In the wild.} On CCTV footage, no person was tracked in 47\% of 4-second windows (small, far people).
+\item \textbf{Caveats.} Privacy is measured against the attackers we tried, not proven. We found and logged our own bugs:
+e.g.\ on KTH, the four 4-second segments of each video shared one re-performance, so the 82.9\% is provisional until
+re-run. DepthPro2 and VideoPose3D are research-only licences, so a commercial version needs other perception models.
+\end{itemize}
+
+\textbf{Bottom line.} Re-performing people with Kimodo turns ``hide the pixels'' into ``replace the person'': on real
+footage every attacker we tried is at chance while most of the action survives, and it runs in real time on one GPU.
+The weak link is now recognising \emph{which} action to re-perform for anything beyond a small fixed list.
+\end{document}
