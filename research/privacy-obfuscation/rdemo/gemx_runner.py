@@ -137,7 +137,7 @@ def bench(root, out, items="test", n_max=240, camera="background", ids_from=None
             except Exception as e:
                 # synthetic renders often lack the textured background GEM-X's homography needs (17 of the first 39
                 # mv_random clips): retry assuming a static camera, and record that the fallback was used
-                if camera != "static" and "background" in str(e):
+                if camera != "static" and "background" in str(e).lower():  # "not enough visible background", "Background camera tracking was lost"
                     try:
                         r, used = G(mp4, camera="static"), "static"
                     except Exception as e2:
