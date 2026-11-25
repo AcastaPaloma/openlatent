@@ -185,15 +185,113 @@ def h4d_pairs(hdir, out, shard="0/1", cam_step=3, win=100, max_windows=8):
             print(f"[{time.strftime('%H:%M:%S')}] {tag}: {len(fr)} frames, split {split}", flush=True)
 
 
+# ------------------------------------------------------------------------------------------------ CMU Panoptic
+# COCO-19 (Panoptic): 0 neck, 1 nose, 2 body centre, 3 lsho, 4 lelb, 5 lwri, 6 lhip, 7 lknee, 8 lank, 9 rsho, 10 relb,
+# 11 rwri, 12 rhip, 13 rknee, 14 rank, 15 leye, 16 lear, 17 reye, 18 rear. Centimetres, y pointing DOWN.
+def panoptic_to_h36m(c):
+    """(...,19,3) Panoptic metres with y up -> (...,17,3) H36M."""
+    pel, tho = c[..., 2, :], c[..., 0, :]
+    up = tho - pel
+    up = up / (np.linalg.norm(up, axis=-1, keepdims=True) + 1e-9)
+    head = (c[..., 16, :] + c[..., 18, :]) / 2 + up * 0.10
+    out = [pel, c[..., 12, :], c[..., 13, :], c[..., 14, :], c[..., 6, :], c[..., 7, :], c[..., 8, :], (pel + tho) / 2, tho,
+           c[..., 1, :], head, c[..., 3, :], c[..., 4, :], c[..., 5, :], c[..., 9, :], c[..., 10, :], c[..., 11, :]]
+    return np.stack(out, -2).astype(np.float32)
+
+
+def panoptic_pairs(pdir, out, shard="0/1", win=100, max_windows=20):
+    import glob
+    import tarfile
+
+    from scipy.optimize import linear_sum_assignment
+
+    from . import perceive as Pc
+    from .demo.pipeline import read_video
+    k, n = (int(x) for x in shard.split("/"))
+    os.makedirs(out, exist_ok=True)
+    seqs = sorted(d for d in os.listdir(pdir) if os.path.isdir(os.path.join(pdir, d, "hdVideos")))
+    jobs = [(sq, v) for sq in seqs for v in sorted(glob.glob(os.path.join(pdir, sq, "hdVideos", "hd_*.mp4")))]
+    jobs = [j for i, j in enumerate(jobs) if i % n == k]
+    P = Pc.Perceiver(depth="b")
+    cache = {}
+    for sq, vpath in jobs:
+        cam = os.path.basename(vpath)[3:-4]  # "00_03"
+        tag = f"{sq}__{cam}"
+        if os.path.exists(os.path.join(out, f"{tag}.done")):
+            continue
+        if sq not in cache:
+            jdir = os.path.join(pdir, sq, "hdPose3d_stage1_coco19")
+            if not os.path.isdir(jdir):
+                with tarfile.open(os.path.join(pdir, sq, "hdPose3d_stage1_coco19.tar")) as tf:
+                    tf.extractall(os.path.join(pdir, sq))
+            bodies = {}
+            for f in sorted(glob.glob(os.path.join(jdir, "body3DScene_*.json"))):
+                idx = int(os.path.basename(f)[12:20])
+                for b in json.load(open(f)).get("bodies", []):
+                    j = np.array(b["joints19"], np.float32).reshape(19, 4)
+                    bodies.setdefault(int(b["id"]), {})[idx] = j
+            calib = {c["name"]: c for c in json.load(open(os.path.join(pdir, sq, f"calibration_{sq}.json")))["cameras"] if c["type"] == "hd"}
+            cache = {sq: (bodies, calib)}
+        bodies, calib = cache[sq]
+        c = calib[cam]
+        K, Rc, tc = np.array(c["K"]), np.array(c["R"]), np.array(c["t"]).reshape(3)
+        split = "test" if int(hashlib.sha256(sq.encode()).hexdigest(), 16) % 3 == 0 else "train"
+        try:
+            fr, fps = read_video(vpath, max_seconds=600)
+        except Exception as e:
+            print(f"{tag}: unreadable ({e})", flush=True)
+            continue
+        sx, sy = fr.shape[2] / c["resolution"][0], fr.shape[1] / c["resolution"][1]
+        nwin = len(fr) // win
+        for w in np.linspace(0, nwin - 1, min(max_windows, nwin)).astype(int):
+            tt = (w * win + np.arange(win)) / 25.0
+            r = None
+            gts, pels, ids = [], [], []
+            for bid, d in bodies.items():
+                idx = np.array(sorted(d))
+                tb = idx / 29.97
+                if tb[0] > tt[0] or tb[-1] < tt[-1]:
+                    continue
+                inside = tb[(tb >= tt[0] - 0.2) & (tb <= tt[-1] + 0.2)]
+                if np.diff(inside).max() > 0.2:
+                    continue
+                J = np.stack([d[i][:, :3] for i in idx])  # (F,19,3) cm, y down
+                Jt = np.stack([np.stack([np.interp(tt, tb, J[:, jj, cc]) for cc in range(3)], 1) for jj in range(19)], 1)  # (T,19,3)
+                q = Jt[:, 2] @ Rc.T + tc
+                pels.append(np.stack([(K[0, 0] * q[:, 0] / q[:, 2] + K[0, 2]) * sx, (K[1, 1] * q[:, 1] / q[:, 2] + K[1, 2]) * sy], 1))
+                gts.append(panoptic_to_h36m(Jt / 100.0 * np.array([1, -1, 1], np.float32)))
+                ids.append(bid)
+            if not gts:
+                continue
+            r = P(fr[w * win:(w + 1) * win])
+            if not r["tracks"]:
+                continue
+            allg = np.concatenate(gts)
+            R, floor = level(allg)
+            cost = np.array([[np.nanmean(np.linalg.norm((tr["kp"][:, 11] + tr["kp"][:, 12]) / 2 - p_, axis=1)) for tr in r["tracks"]]
+                             for p_ in pels])
+            for si, ti in zip(*linear_sum_assignment(cost)):
+                if cost[si, ti] > 0.08 * fr.shape[2]:
+                    continue
+                g = gts[si] @ R.T
+                g[..., 1] -= floor
+                np.savez_compressed(os.path.join(out, f"{tag}__w{w}__b{ids[si]}.npz"), per=r["people"][ti], gt=g.astype(np.float32),
+                                    split=split, pelvis_px=np.float32(cost[si, ti]))
+        open(os.path.join(out, f"{tag}.done"), "w").write("")
+        print(f"[{time.strftime('%H:%M:%S')}] {tag}: {len(fr)} frames, split {split}", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["h4d-extract", "h4d-pairs"])
+    ap.add_argument("cmd", choices=["h4d-extract", "h4d-pairs", "panoptic-pairs"])
     ap.add_argument("hdir")
     ap.add_argument("out", nargs="?")
     ap.add_argument("--shard", default="0/1")
     a = ap.parse_args()
     if a.cmd == "h4d-extract":
         h4d_extract(a.hdir)
+    elif a.cmd == "panoptic-pairs":
+        panoptic_pairs(a.hdir, a.out, a.shard)
     else:
         h4d_pairs(a.hdir, a.out, a.shard)
 
