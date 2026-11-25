@@ -67,6 +67,20 @@ def pairs(root, split=None):
     return np.stack(X), np.stack(Y), ids
 
 
+def pairs_dir(d, split):
+    """Real pairs written by rdemo.real3d (npz: per, gt, split)."""
+    import glob
+    X, Y = [], []
+    for f in sorted(glob.glob(os.path.join(d, "*.npz"))):
+        z = np.load(f)
+        if str(z["split"]) != split or not (np.isfinite(z["per"]).all() and np.isfinite(z["gt"]).all()):
+            continue
+        cp = skel.canonicalize([z["per"]])[0]
+        X.append(cp)
+        Y.append(yaw_align(skel.canonicalize([z["gt"]])[0], cp))
+    return (np.stack(X), np.stack(Y)) if X else (np.zeros((0, 100, 17, 3), np.float32),) * 2
+
+
 class Refiner(nn.Module):
     """Works on body-relative pose + root velocity, not absolute positions: the perceived root path is unreliable
     (a panning camera hides travel; depth jitter adds fake travel), so the net predicts the root velocity from the
@@ -126,7 +140,7 @@ def loss_fn(model, x, y):
     return l_rel + 0.2 * l_jit + 0.5 * l_vel
 
 
-def train(rd, sets, epochs=60, out="refiner.pt", bs=64, seed=0):
+def train(rd, sets, epochs=60, out="refiner.pt", bs=64, seed=0, real_dirs=(), real_weight=3):
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     Xtr, Ytr, Xva, Yva = [], [], [], []
@@ -135,6 +149,13 @@ def train(rd, sets, epochs=60, out="refiner.pt", bs=64, seed=0):
         c, d, _ = pairs(os.path.join(rd, s), "test")
         Xtr.append(a), Ytr.append(b), Xva.append(c), Yva.append(d)
         print(f"{s}: {len(a)} train / {len(c)} test pairs", flush=True)
+    for d in real_dirs:  # real pairs, repeated so they are not drowned by synthetic ones
+        a, b = pairs_dir(d, "train")
+        c, e = pairs_dir(d, "test")
+        print(f"{d}: {len(a)} train / {len(c)} test real pairs (train x{real_weight})", flush=True)
+        Xtr += [a] * real_weight
+        Ytr += [b] * real_weight
+        Xreal_va, Yreal_va = c, e
     Xtr, Ytr, Xva, Yva = (np.concatenate(v) for v in (Xtr, Ytr, Xva, Yva))
     m = Refiner().to(DEV)
     opt = torch.optim.AdamW(m.parameters(), 1e-3, weight_decay=1e-4)
@@ -165,7 +186,16 @@ def train(rd, sets, epochs=60, out="refiner.pt", bs=64, seed=0):
                 err = errs(m(xv))
             print(f"epoch {ep + 1}/{epochs}: test body error {100 * err[0]:.1f} cm, root path error {100 * err[1]:.1f} cm "
                   f"(perceived {100 * base[0]:.1f} / {100 * base[1]:.1f} cm) ({time.time() - t0:.0f}s)", flush=True)
-    torch.save(dict(state=m.state_dict(), sets=sets, test_err=err, perceived_err=base), os.path.join(rd, out))
+    res = dict(state=m.state_dict(), sets=sets, real_dirs=list(real_dirs), test_err=err, perceived_err=base)
+    if real_dirs and len(Xreal_va):
+        xr, yr = torch.from_numpy(Xreal_va).to(DEV), torch.from_numpy(Yreal_va).to(DEV)
+        with torch.no_grad():
+            pr = m(xr)
+        f = lambda p: (100 * float(((p - p[:, :, :1]) - (yr - yr[:, :, :1])).norm(dim=-1).mean()), 100 * float((p[:, :, 0] - yr[:, :, 0]).norm(dim=-1).mean()))  # noqa: E731
+        res["real_test"] = dict(perceived=f(xr), refined=f(pr), n=len(xr))
+        print(f"REAL held-out sequences: body / root-path error perceived {f(xr)[0]:.1f} / {f(xr)[1]:.1f} cm -> refined "
+              f"{f(pr)[0]:.1f} / {f(pr)[1]:.1f} cm ({len(xr)} pairs)", flush=True)
+    torch.save(res, os.path.join(rd, out))
     print(f"saved {os.path.join(rd, out)}", flush=True)
 
 
@@ -188,8 +218,9 @@ def main():
     ap.add_argument("--sets", default="mv_random,mv_cross,mv_ownroom")
     ap.add_argument("--epochs", type=int, default=60)
     ap.add_argument("--out", default="refiner.pt")
+    ap.add_argument("--real", default="", help="comma-separated rdemo.real3d pair dirs")
     a = ap.parse_args()
-    train(a.rd, a.sets.split(","), a.epochs, a.out)
+    train(a.rd, a.sets.split(","), a.epochs, a.out, real_dirs=[d for d in a.real.split(",") if d])
 
 
 if __name__ == "__main__":
