@@ -154,7 +154,30 @@ def bench(root, n_max=400, joints="extras", sigma=0.0, root_sigma=0.0, refiner=N
         ref = load(refiner)
     hit6 = hit1 = hit5 = n = 0
     conf = np.zeros((6, 6), int)
+    if joints.startswith("gemx:"):  # GEM-X SOMA-77 world joints at 30 fps: TMR reads them natively
+        from kimodo.skeleton.definitions import SOMASkeleton77
+        sk77 = SOMASkeleton77()
     for it in items:
+        if joints.startswith("gemx:"):
+            p = os.path.join(joints[5:], it["id"] + ".npz")
+            if not os.path.exists(p) or "soma77" not in np.load(p).files:
+                continue
+            S = np.load(p)["soma77"]
+            true = f"kth:{acts[it['labels']['action']]}"
+            with torch.no_grad():
+                x = torch.from_numpy(S).float().to(DEV)[None]
+                m = R.tmr.encode_motion(x, original_skeleton=sk77, unit_vector=True).reshape(1, -1)
+                sims = (m @ R.temb.T.to(m.dtype))[0].float().cpu().numpy()
+            order = np.argsort(-sims)
+            keys = [R.keys[i] for i in order]
+            k6 = [k for k in keys if k.startswith("kth:")]
+            hit6 += k6[0] == true
+            conf[list(ACTIONS).index(true[4:]), list(ACTIONS).index(k6[0][4:])] += 1
+            rank = keys.index(true)
+            hit1 += rank < 1
+            hit5 += rank < 5
+            n += 1
+            continue
         if joints == "extras":
             J = np.load(os.path.join(root, "extras", it["id"] + ".npz"))["joints3d"][0]
         else:
@@ -186,7 +209,8 @@ def bench(root, n_max=400, joints="extras", sigma=0.0, root_sigma=0.0, refiner=N
     print("confusion (rows true, cols predicted among KTH 6):\n", conf)
     res["sigma"], res["root_sigma"], res["refiner"] = sigma, root_sigma, refiner
     tag = f"_s{sigma:g}_r{root_sigma:g}" + ("_ref" if refiner else "")
-    json.dump(res, open(os.path.join(root, f"openvocab_bench_{joints}{tag}.json"), "w"), indent=1)
+    jt = "gemx" if joints.startswith("gemx:") else joints
+    json.dump(res, open(os.path.join(root, f"openvocab_bench_{jt}{tag}.json"), "w"), indent=1)
 
 
 ACTIVITY_PROMPTS = {  # Harmony4D activities, written like the bank's prompts

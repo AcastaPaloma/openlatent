@@ -836,3 +836,22 @@ On the A6000 host under ~/work/data/raw/ (data stays on the VM; nothing redistri
   kept every decoded frame at full resolution and resized at the end (a 10 min 1080p view is ~90 GB). Now resized
   as frames arrive (also protects the demo from long uploads). Only 27/48 views (726 pairs) had finished; relaunched
   (finished views are skipped), then the combined refiner retrains and the relay reruns the TMR benchmark.
+
+## 2026-11-25 06:20: NVIDIA GEM-X and BONES-SEED (user: try GEM-X; accepted BONES-SEED's gate)
+- NVIDIA releases checked (user's list): GEM-X (SOMA video -> motion, moving cameras, public weights, NVIDIA Open
+  Model License: commercial use allowed) is the one aimed at our weakest link; MotionBricks (real-time SOMA motion,
+  public weights) for real-time re-performance later; BONES-SEED (288 h SOMA mocap, text labels; gated) for an
+  open-vocab recogniser. ARDY: no public release found. SOMA Retargeter / ProtoMotions / GEAR SONIC: robot (G1)
+  tooling, not this pipeline.
+- GEM-X installed on the A100 (~/gemx, own venv: PyTorch 2.10, py-soma-x 0.3.3; weights 7.4 GB). Output: SOMA
+  parameters in camera and world coordinates (world y up; KTH boxer feet->head 1.48 m, ~3 deg off vertical); joints
+  via its SOMA adapter (77 joints; the name list has a leading 'Root' not in the joints). Follows only the primary
+  person; KTH needs --camera static (not enough background for its homography camera estimate).
+- `rdemo/gemx_runner.py`: models loaded once (the release CLI reloads them per call). Per 12 s KTH clip: 103 s with
+  the release config's CPU YOLOX-X detector (68 s of it), 43 s with the detector on GPU (onnxruntime-gpu 1.22 in its
+  venv): 0.28x real time vs our pipeline's 1.45x. Remaining time: ViTPose-huge keypoints 17 s, pose features 13 s.
+- Running on the A100: GEM-X on the same 400 KTH test clips (static camera) and the same 240 synthetic mv_random test
+  clips as our perception benchmark (background camera); `rdemo.openvocab bench --joints gemx:<dir>` feeds its
+  SOMA-77 joints to TMR natively.
+- BONES-SEED (soma_uniform 45 GB + metadata + NVIDIA SEED timeline annotations) downloading on the A100 with the
+  user's HF login (the user ran the login on the A100 themselves).
