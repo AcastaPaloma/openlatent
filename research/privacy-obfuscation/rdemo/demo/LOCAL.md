@@ -1,5 +1,7 @@
 # Running the robust demo on the laptop (no VMs)
 
+On a new GPU VM instead, follow `VM_RUNBOOK.md`.
+
 Everything the demo needs was copied off the A100 into `~/rdemo_local` (about 2.5 GB, outside the repo):
 
 | folder | what | from |
