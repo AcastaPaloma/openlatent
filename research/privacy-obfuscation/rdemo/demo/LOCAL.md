@@ -32,7 +32,9 @@ The device is picked automatically (CUDA, else Apple MPS, else CPU); override wi
   video, vs 1.6-2.0x on the A100. Per 4 s window: 2D pose ~9 s (rtmlib on CPU ONNX), DepthPro2 ~1.3 s (MPS), Kimodo
   ~8 s (CPU: it uses float64, which MPS lacks); the first window adds ~20 s of warm-up. Results match the A100
   (boxing / walking in every window with a person).
-- Kimodo runs on the CPU on a Mac (float64); perception runs on the Apple GPU.
+- Kimodo and TMR run on the CPU on a Mac (both use float64); perception runs on the Apple GPU.
+- Open-vocabulary mode works offline: TMR loads with Kimodo's cached prompt embeddings in place of Llama-3
+  (tested: 12 s in 55 s). Its picks are as noisy as on the A100 (35.7% among 6 on KTH).
 - No Kimodo foot-skate cleanup: its C++ module (MotionCorrection) uses x86 SSE/AVX and does not build on Apple
   Silicon; the pipeline skips it automatically, so feet may slide slightly more.
 - No new text prompts: Kimodo reads cached embeddings for the 6 KTH actions and the 203 open-vocabulary prompts.

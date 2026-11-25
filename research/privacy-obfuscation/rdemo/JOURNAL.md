@@ -958,3 +958,7 @@ On the A6000 host under ~/work/data/raw/ (data stays on the VM; nothing redistri
 - Server bug fixed: an upload during startup model loading built a second Obfuscator in parallel and Warp failed
   ("entering a tape while one is already active"); model construction is now locked.
 - Laptop (M5 Pro): 12 s KTH clips in 60 s (CLI) and 46 s (web server), 0.20-0.26x real time, same actions as the A100.
+- Open-vocabulary mode on the laptop: TMR wanted the 16 GB Llama-3 encoder at load; it now loads with Kimodo's
+  cached prompt embeddings (wrapped as an nn.Module) when TEXT_ENCODERS_DIR is absent, and runs on the CPU on Macs
+  (float64). End to end: 12 s in 55 s, Kimodo performs TMR's prompts from the cache.
+- Half-hourly VM check-in stopped: the VMs are ready to terminate.

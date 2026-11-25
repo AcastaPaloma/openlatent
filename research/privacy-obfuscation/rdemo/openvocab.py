@@ -80,13 +80,32 @@ def to_soma30(j, fps_in=25.0, fps_out=30.0):
     return np.stack([P[n] for n in SOMA30], 1).astype(np.float32)
 
 
+class _ModuleText(torch.nn.Module):
+    """TMR keeps its text encoder as a child nn.Module; this wraps kimodo_lab's CachedText (cached LLM2Vec embeddings,
+    no Llama) so it can stand in."""
+
+    def __init__(self, cached):
+        super().__init__()
+        self.cached = cached
+
+    def forward(self, *a, **k):
+        return self.cached(*a, **k)
+
+
 class TMRRecogniser:
     def __init__(self, keys=None):
         os.environ.setdefault("TEXT_ENCODER_MODE", "local")
         os.environ.setdefault("TEXT_ENCODERS_DIR", os.path.expanduser("~/klab/te"))
         from kimodo.model.load_model import load_model
         from kimodo.skeleton.definitions import SOMASkeleton30
-        self.tmr = load_model("TMR-SOMA-RP-v1", device=DEV, default_family="TMR")
+        self.dev = "cpu" if DEV == "mps" else DEV  # TMR uses float64, which Apple MPS lacks
+        text = None
+        if not os.path.isdir(os.environ["TEXT_ENCODERS_DIR"]):
+            # no Llama-3 here (e.g. the laptop): Kimodo's cached prompt embeddings stand in for the text encoder; they
+            # cover all 203 bank prompts (rdemo.openvocab embed), so only unseen sentences would need the encoder
+            from kimodo_lab.generate import CachedText
+            text = _ModuleText(CachedText(os.path.join(GEN, "text"), None))
+        self.tmr = load_model("TMR-SOMA-RP-v1", device=self.dev, default_family="TMR", text_encoder=text)
         self.sk30 = SOMASkeleton30()
         b = bank()
         if keys is not None:
@@ -94,7 +113,7 @@ class TMRRecogniser:
         self.keys, self.prompts = [k for k, _ in b], [p for _, p in b]
         cache = os.path.join(GEN, "tmr_bank.npz")
         if os.path.exists(cache) and list(np.load(cache)["prompts"]) == self.prompts:
-            self.temb = torch.from_numpy(np.load(cache)["emb"]).to(DEV)
+            self.temb = torch.from_numpy(np.load(cache)["emb"]).to(self.dev)
         else:
             with torch.no_grad():
                 self.temb = self.tmr.encode_raw_text(self.prompts, unit_vector=True).reshape(len(self.prompts), -1)
@@ -103,7 +122,7 @@ class TMRRecogniser:
     @torch.no_grad()
     def __call__(self, j_h36m, subset=None):
         """(T,17,3) -> list of (key, prompt, cosine) best first; `subset`: only keys starting with these prefixes."""
-        x = torch.from_numpy(to_soma30(j_h36m)).float().to(DEV)[None]
+        x = torch.from_numpy(to_soma30(j_h36m)).float().to(self.dev)[None]
         m = self.tmr.encode_motion(x, original_skeleton=self.sk30, unit_vector=True).reshape(1, -1)
         sims = (m @ self.temb.T.to(m.dtype))[0].float().cpu().numpy()
         idx = [i for i, k in enumerate(self.keys) if subset is None or any(k.startswith(s) for s in subset)]
@@ -222,7 +241,7 @@ def bench_pairs(pdir, refiner=None, split="test"):
         ref = load(refiner)
 
     def pick(j):
-        x = torch.from_numpy(to_soma30(j)).float().to(DEV)[None]
+        x = torch.from_numpy(to_soma30(j)).float().to(R.dev)[None]
         m = R.tmr.encode_motion(x, original_skeleton=R.sk30, unit_vector=True).reshape(1, -1)
         return names[int((m @ temb.T.to(m.dtype)).argmax())]
 
