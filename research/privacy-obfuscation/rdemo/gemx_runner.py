@@ -153,6 +153,56 @@ def bench(root, out, items="test", n_max=240, camera="background", ids_from=None
     print(f"done: {len(its)} items, {fails} failed, {time.time() - t0:.0f}s", flush=True)
 
 
+def evaluate(root, gemx_dir, ours="perceived_fused"):
+    """GEM-X vs our perception vs ground truth on the same synthetic clips (single-person mv sets), scored as in
+    rdemo.perceive.bench: canonical root-relative error, canonical root-path error (both start at the origin facing +z),
+    world error after the best yaw, per-frame PA-MPJPE. Grouped by the camera mode GEM-X ended up using."""
+    from . import skel
+    from .perceive import _procrustes_err, _yaw_aligned_err
+
+    def score(p, g):
+        T = min(len(p), len(g))
+        p, g = p[:T], g[:T]
+        cp, cg = skel.canonicalize([p])[0], skel.canonicalize([g])[0]
+        return dict(canon=float(np.linalg.norm((cp - cp[:, :1]) - (cg - cg[:, :1]), axis=-1).mean()),
+                    path=float(np.linalg.norm(cp[:, 0, [0, 2]] - cg[:, 0, [0, 2]], axis=-1).mean()),
+                    world=_yaw_aligned_err(p, g), pa=_procrustes_err(p, g))
+
+    rows, missing = [], 0
+    for f in sorted(os.listdir(gemx_dir)):
+        if not f.endswith(".npz"):
+            continue
+        iid = f[:-4]
+        z = np.load(os.path.join(gemx_dir, f))
+        if "error" in z:
+            rows.append(dict(id=iid, camera="error"))
+            continue
+        g = np.load(os.path.join(root, "extras", iid + ".npz"))["joints3d"][0]
+        o = os.path.join(root, ours, f)
+        if not os.path.exists(o):
+            missing += 1
+            continue
+        op = np.load(o)["people"]
+        r = dict(id=iid, camera=str(z["camera"]) if "camera" in z else "background", seconds=float(z["seconds"]),
+                 gemx=score(z["h36m"], g))
+        if len(op):  # our tracker may return several tracks: the best-matching one (slightly favours us)
+            r["ours"] = min((score(q, g) for q in op), key=lambda d: d["canon"])
+        rows.append(r)
+    json.dump(rows, open(os.path.join(root, "gemx_vs_ours.json"), "w"), indent=1)
+    print(f"{len(rows)} clips ({missing} without our perception); median cm (path in cm too)")
+    for grp in ("background", "static", "all"):
+        rs = [r for r in rows if r["camera"] != "error" and (grp == "all" or r["camera"] == grp)]
+        if not rs:
+            continue
+        both = [r for r in rs if "ours" in r]
+        m = lambda who, k, rr: 100 * np.median([r[who][k] for r in rr])  # noqa: E731
+        print(f"{grp:10s} n={len(rs):3d}  GEM-X canon {m('gemx', 'canon', rs):5.1f} path {m('gemx', 'path', rs):6.1f} "
+              f"world {m('gemx', 'world', rs):5.1f} PA {m('gemx', 'pa', rs):5.1f} | ours (n={len(both)}) canon "
+              f"{m('ours', 'canon', both):5.1f} path {m('ours', 'path', both):6.1f} world {m('ours', 'world', both):5.1f} "
+              f"PA {m('ours', 'pa', both):5.1f} | GEM-X {np.median([r['seconds'] for r in rs]):.1f} s/clip")
+    print(f"GEM-X failed: {sum(r['camera'] == 'error' for r in rows)}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -163,6 +213,10 @@ def main():
     a.add_argument("--max", type=int, default=240)
     a.add_argument("--camera", default="background")
     a.add_argument("--ids-from", default=None)
+    e = sub.add_parser("eval")
+    e.add_argument("root")
+    e.add_argument("gemx_dir")
+    e.add_argument("--ours", default="perceived_fused")
     b = sub.add_parser("video")
     b.add_argument("inp")
     b.add_argument("out")
@@ -170,6 +224,8 @@ def main():
     x = ap.parse_args()
     if x.cmd == "bench":
         bench(x.root, x.out, x.items, x.max, x.camera, x.ids_from)
+    elif x.cmd == "eval":
+        evaluate(x.root, x.gemx_dir, x.ours)
     else:
         r = GemX()(x.inp, camera=x.camera)
         np.savez_compressed(x.out, soma77=r["soma77"], h36m=soma77_to_h36m25(r["soma77"], r["names"]), names=np.array(r["names"]))
