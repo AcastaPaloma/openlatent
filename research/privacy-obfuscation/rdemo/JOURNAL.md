@@ -776,3 +776,22 @@ On the A6000 host under ~/work/data/raw/ (data stays on the VM; nothing redistri
   people tracked, seen ratio, inferred camera tilt, floor/body agreement, time. Aggregates only, no frames kept.
 - Laptop relay: copies refiner_real.pt to the A100 and reruns the TMR benchmark (KTH, synthetic perceived, clean).
 - Panoptic still downloading (2/6 sequences); its pairs will need a COCO-19 adapter (next).
+
+## 2026-11-25 03:00: UCF-Crime CCTV stress test; first real-pair refiner; Harmony4D matching bug
+### UCF-Crime (299 videos, 886 four-second windows, 1.6 s each; aggregates only)
+- People tracked per window: none 47%, 1: 23%, 2-3: 18%, 4+: 12%. Tracked people seen in a median 73% of the window.
+- Inferred camera tilt (windows with people): median 22 deg; 32% above 30 deg, 13% above 45 deg: real overhead
+  CCTV, unlike KTH. Floor plane and body axis agree within 40 deg in only 58% of windows (gravity uncertain in 42%).
+- No-person rate is highest for Arson 81%, Explosion 73%, RoadAccidents 69%, Stealing 68% (many windows show cars or
+  fire, not people) and lowest for Assault 23%, Robbery 27%, Shoplifting 28%. Without person counts we cannot split
+  empty windows from misses; next: a stronger reference detector on keyframes for a recall estimate.
+### Refiner on real pairs, first try
+- Only 109 Harmony4D pairs (64 train / 45 test) came out, from 10 of 39 sequences. Even so, on REAL held-out
+  sequences: body error 25.5 -> 17.5 cm, root path 154 -> 89 cm; TMR on real KTH among the 6: 31.5 -> 35.5%
+  (top-5 of 203: 33.8 -> 30.5%); synthetic perceived 37.2 -> 36.0%.
+- Cause of the low count: Harmony4D's 3D poses are not in the COLMAP frame of its camera parameters (projected pelvis
+  lands at the image corner), so matching perceived tracks to subjects failed outside a few sequences. MMA scenes also
+  have referees and spectators (15 tracks in one window). Fixed: re-extract each exo camera's own annotated 2D pelvis
+  and match against it (threshold 8% of image width). (A first guess, annotation gaps, was wrong: 0 of 39 sequences
+  have gaps.) Chain relaunched (tmux `h4d3`), relay will rerun TMR.
+- Panoptic: all 6 sequences downloaded (~70 GB); adapter next.

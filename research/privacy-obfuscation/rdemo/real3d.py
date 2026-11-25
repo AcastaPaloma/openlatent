@@ -68,13 +68,21 @@ def h4d_extract(hdir):
     import ijson
     samples = json.load(open(os.path.join(hdir, "samples.json")))["samples"]
     want = {s["_id"]["$oid"]: s["sequence_name"] for s in samples if s.get("camera_name") == "cam01"}
+    exo = {s["_id"]["$oid"]: (s["sequence_name"], s["camera_name"]) for s in samples if s.get("camera_type") == "exo"}
     out = os.path.join(hdir, "gt")
     os.makedirs(out, exist_ok=True)
-    per = {}
+    per, pel2d = {}, {}
     t0 = time.time()
     with open(os.path.join(hdir, "frames.json"), "rb") as f:
         for n, fr in enumerate(ijson.items(f, "frames.item")):
-            seq = want.get(fr["_sample_id"]["$oid"])
+            sid = fr["_sample_id"]["$oid"]
+            if sid in exo and fr.get("keypoints"):
+                d2 = pel2d.setdefault(exo[sid], {})
+                for kp in fr["keypoints"]["keypoints"]:
+                    p0 = kp["points"][0]
+                    if p0 and p0[0] is not None:
+                        d2.setdefault(kp["label"], {})[int(fr["frame_number"])] = (float(p0[0]), float(p0[1]))
+            seq = want.get(sid)
             if seq is None or not fr.get("poses3d"):
                 continue
             d = per.setdefault(seq, {})
@@ -88,6 +96,16 @@ def h4d_extract(hdir):
         J = np.stack([np.stack([d[s][k] for k in frames]) for s in subs])  # (S,F,17,3) COCO world
         np.savez_compressed(os.path.join(out, f"{seq}.npz"), subjects=np.array(subs), frames=np.array(frames), coco=J)
         print(f"{seq}: {len(subs)} subjects, {len(frames)} frames", flush=True)
+    for (seq, cam), d in pel2d.items():  # Harmony4D's own 2D projections: the 3D world is not the COLMAP frame
+        subs = sorted(d)
+        frames = sorted(set.union(*[set(d[s_]) for s_ in subs]))
+        xy = np.full((len(subs), len(frames), 2), np.nan, np.float32)
+        for i, s_ in enumerate(subs):
+            for j, f_ in enumerate(frames):
+                if f_ in d[s_]:
+                    xy[i, j] = d[s_][f_]
+        np.savez_compressed(os.path.join(out, f"{seq}__{cam}__pel2d.npz"), subjects=np.array(subs), frames=np.array(frames), xy=xy)
+    print(f"2D pelvis tracks for {len(pel2d)} camera views", flush=True)
 
 
 def _project(P, cam, scale):
@@ -130,20 +148,36 @@ def h4d_pairs(hdir, out, shard="0/1", cam_step=3, win=100, max_windows=8):
             scale = fr.shape[1] / cam["camera_intrinsics"]["height"]
             for w in range(min(max_windows, len(fr) // win)):
                 tt = (w * win + np.arange(win)) / 25.0
-                if tt[0] < t_gt[0] or tt[-1] > t_gt[-1] or np.diff(t_gt).max() > 0.2:
+                if tt[0] < t_gt[0] or tt[-1] > t_gt[-1]:
+                    continue
+                inside = t_gt[(t_gt >= tt[0] - 0.2) & (t_gt <= tt[-1] + 0.2)]
+                if len(inside) < 2 or np.diff(inside).max() > 0.2:  # annotation gap inside THIS window
                     continue
                 gt = np.stack([np.stack([[np.interp(tt, t_gt, Hw[s, :, j, c]) for c in range(3)] for j in range(17)]).transpose(2, 0, 1)
                                for s in range(len(subs))])  # (S,T,17,3) levelled world
-                gt_raw = np.stack([np.stack([[np.interp(tt, t_gt, H36[s, :, j, c]) for c in range(3)] for j in range(17)]).transpose(2, 0, 1)
-                                   for s in range(len(subs))])  # original world, for projection
                 r = P(fr[w * win:(w + 1) * win])
                 if not r["tracks"]:
                     continue
-                pel = [_project(gt_raw[s, :, 0], cam, scale) for s in range(len(subs))]
-                cost = np.array([[np.nanmean(np.linalg.norm((tr["kp"][:, 11] + tr["kp"][:, 12]) / 2 - pel[s], axis=1))
-                                  for tr in r["tracks"]] for s in range(len(subs))])
+                pf = os.path.join(hdir, "gt", f"{seq}__{cam['camera_name']}__pel2d.npz")
+                if not os.path.exists(pf):
+                    continue
+                q = np.load(pf)
+                qs, qf, qxy = list(q["subjects"]), (q["frames"] - 1) / 20.0, q["xy"]
+                Hh, Ww = fr.shape[1:3]
+                pel = []
+                for s_ in subs:
+                    if s_ not in qs:
+                        pel.append(np.full((win, 2), np.nan))
+                        continue
+                    a = qxy[qs.index(s_)]
+                    ok = np.isfinite(a[:, 0])
+                    pel.append(np.stack([np.interp(tt, qf[ok], a[ok, 0]) * Ww, np.interp(tt, qf[ok], a[ok, 1]) * Hh], 1)
+                               if ok.sum() > 1 else np.full((win, 2), np.nan))
+                cost = np.array([[np.nanmean(np.linalg.norm((tr["kp"][:, 11] + tr["kp"][:, 12]) / 2 - pel[s_], axis=1))
+                                  for tr in r["tracks"]] for s_ in range(len(subs))])
+                cost = np.where(np.isfinite(cost), cost, 1e9)
                 for si, ti in zip(*linear_sum_assignment(cost)):
-                    if cost[si, ti] > 0.15 * fr.shape[1]:  # no track near this subject
+                    if cost[si, ti] > 0.08 * fr.shape[2]:  # no track near this subject
                         continue
                     np.savez_compressed(os.path.join(out, f"{tag}__w{w}__{subs[si]}.npz"), per=r["people"][ti], gt=gt[si],
                                         split=split, pelvis_px=np.float32(cost[si, ti]))
