@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disguise</title>
+<style>
+:root {
+  --bg: #f5f5f7; --card: #fff; --ink: #1d1d1f; --ink-2: #515154; --ink-3: #6e6e73; --line: rgba(0,0,0,.08);
+  --accent: #0071e3; --accent-ink: #fff; --film: #000; --bar: rgba(255,255,255,.72); --good: #1d8f4e; --warn: #b25000;
+  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 24px rgba(0,0,0,.06);
+  --radius: 18px; --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #000; --card: #1c1c1e; --ink: #f5f5f7; --ink-2: #a1a1a6; --ink-3: #8e8e93; --line: rgba(255,255,255,.1);
+          --accent: #2997ff; --bar: rgba(28,28,30,.72); --good: #30d158; --warn: #ff9f0a; --film: #0a0a0b;
+          --shadow: 0 0 0 1px rgba(255,255,255,.09); }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+nav { position: sticky; top: 0; z-index: 10; height: 52px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 max(22px, calc((100vw - 1200px) / 2)); background: var(--bar); backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--line); }
+nav .brand { font-weight: 600; font-size: 19px; letter-spacing: -.01em; }
+.pill { border: 0; border-radius: 980px; padding: 8px 16px; font-size: 14px; font-weight: 500; cursor: pointer;
+        background: var(--accent); color: var(--accent-ink); }
+.pill.ghost { background: transparent; color: var(--accent); }
+.pill:focus-visible, .chip:focus-visible, .ctl:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px; }
+
+main { max-width: 1200px; margin: 0 auto; padding: 0 22px 120px; }
+header.hero { padding: 56px 0 28px; }
+header.hero h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.06; font-weight: 700; letter-spacing: -.025em; margin: 0; }
+header.hero p { font-size: 19px; line-height: 1.45; color: var(--ink-2); max-width: 720px; margin: 14px 0 0; }
+
+.picker { display: flex; gap: 14px; overflow-x: auto; padding: 6px 2px 18px; scroll-snap-type: x proximity; }
+.picker::-webkit-scrollbar { height: 0; }
+.chip { flex: 0 0 auto; width: 176px; scroll-snap-align: start; border: 0; padding: 0; background: none; cursor: pointer; text-align: left; }
+.chip .thumb { width: 176px; height: 99px; border-radius: 12px; background: var(--film) center/cover; position: relative;
+               box-shadow: inset 0 0 0 1px var(--line); transition: transform .2s ease, box-shadow .2s ease; }
+.chip:hover .thumb { transform: scale(1.02); }
+.chip[aria-pressed="true"] .thumb { box-shadow: 0 0 0 3px var(--accent); }
+.chip .t { font-size: 13px; font-weight: 500; margin-top: 8px; line-height: 1.3; }
+.chip .s { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+.chip.busy .thumb::after { content: "Preparing"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px;
+                            color: #fff; background: rgba(0,0,0,.45); border-radius: 12px; }
+.chip.add .thumb { background: var(--card); display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px var(--line); }
+.chip.add .thumb span { font-size: 30px; font-weight: 300; color: var(--accent); }
+
+.stage { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 18px 0 14px; flex-wrap: wrap; }
+.stage h2 { font-size: 28px; font-weight: 600; letter-spacing: -.015em; margin: 0; }
+.stage .sub { font-size: 15px; color: var(--ink-2); }
+.stage .sub .ok { color: var(--good); font-weight: 500; }
+.stage .sub .warn { color: var(--warn); font-weight: 500; }
+
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 980px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+.tile { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; }
+.tile.release { box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
+.screen { position: relative; background: var(--film); aspect-ratio: 16 / 9; }
+.screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.badge { position: absolute; left: 10px; top: 10px; font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 980px;
+         color: #fff; background: rgba(118,118,128,.5); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.badge:empty { display: none; }
+.body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.era { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.name { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+.note { font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+.meters { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 10px; align-items: center; margin-top: 10px; font-size: 12px; }
+.meters .k { color: var(--ink-2); }
+.meters .v { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+.track { height: 4px; border-radius: 2px; background: var(--line); position: relative; overflow: hidden; }
+.track i { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: var(--ink-3); }
+.track b { position: absolute; top: -2px; bottom: -2px; width: 1.5px; background: var(--ink); opacity: .35; }
+.track.id i { background: var(--warn); } .track.act i { background: var(--accent); }
+.tile.release .track.id i { background: var(--good); }
+
+.dock { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 20; width: min(640px, calc(100vw - 32px));
+        display: flex; align-items: center; gap: 14px; padding: 10px 18px 10px 10px; border-radius: 980px; background: var(--bar);
+        backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 8px 32px rgba(0,0,0,.12);
+        border: 1px solid var(--line); }
+.ctl { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--ink); color: var(--bg); display: grid; place-items: center; cursor: pointer; flex: 0 0 auto; }
+.ctl svg { width: 16px; height: 16px; fill: currentColor; }
+.ctl.small { width: auto; height: 30px; border-radius: 980px; padding: 0 12px; background: transparent; color: var(--ink-2); font-size: 13px; font-weight: 500; }
+.scrub { flex: 1; -webkit-appearance: none; appearance: none; height: 4px; border-radius: 2px; background: var(--line); outline: none; }
+.scrub::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); cursor: pointer; }
+.scrub::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--ink); cursor: pointer; }
+.time { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; min-width: 82px; text-align: right; }
+
+.fine { margin-top: 34px; font-size: 12px; line-height: 1.55; color: var(--ink-3); max-width: 900px; }
+.fine p { margin: 0 0 8px; }
+.credit { font-size: 13px; color: var(--ink-2); }
+
+dialog { border: 0; border-radius: 22px; padding: 0; width: min(520px, calc(100vw - 32px)); background: var(--card); color: var(--ink);
+         box-shadow: 0 24px 80px rgba(0,0,0,.3); }
+dialog::backdrop { background: rgba(0,0,0,.35); backdrop-filter: blur(4px); }
+.sheet { padding: 28px; }
+.sheet h3 { margin: 0 0 6px; font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+.sheet p { margin: 0 0 18px; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.drop { border: 1.5px dashed var(--line); border-radius: 16px; padding: 34px 16px; text-align: center; cursor: pointer; transition: background .15s ease; }
+.drop.over { background: color-mix(in srgb, var(--accent) 8%, transparent); border-color: var(--accent); }
+.drop strong { color: var(--accent); font-weight: 500; }
+.progress { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin: 18px 0 8px; }
+.progress i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .4s ease; }
+.status { font-size: 13px; color: var(--ink-2); min-height: 18px; }
+.row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.empty { padding: 80px 0; text-align: center; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<nav>
+  <div class="brand">Disguise</div>
+  <button class="pill" id="open-upload">Upload a video</button>
+</nav>
+<main>
+  <header class="hero">
+    <h1>Keep the action.<br>Lose the person.</h1>
+    <p>One clip, six ways to share it. From the original footage to a stand-in that re-performs the action, each step
+       hides more of who is in the video. The numbers under each version are measured, not guessed.</p>
+  </header>
+
+  <div class="picker" id="picker" role="toolbar" aria-label="Videos"></div>
+
+  <section aria-live="polite">
+    <div class="stage">
+      <h2 id="title">&nbsp;</h2>
+      <div class="sub" id="sub"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="fine">
+      <p class="credit" id="credit"></p>
+      <p><b>Re-identified</b>: how often the strongest attacker we tried names the person (chance 4%; lower is better).
+         <b>Action kept</b>: how often a recogniser names the action (chance 17%; higher is better). Both are measured on
+         25 real people (KTH dataset), with every attacker retrained on that version, not on the clip shown here.
+         The thin tick marks chance.</p>
+      <p>The Kimodo version keeps only the recognised action and the path walked; a neutral body performs it again.
+         Its score is provisional pending one re-run. The action recogniser knows six actions (boxing, hand clapping,
+         hand waving, jogging, running, walking): anything else, like dancing, is re-performed as the closest of those.
+         On stock footage the six-action recogniser often picks the wrong one (it learned from KTH's fixed side-on
+         camera); the heading above says when, so the release can be judged against what a person sees.
+         The two pixelated versions are brightened for viewing.</p>
+    </div>
+  </section>
+</main>
+
+<div class="dock" id="dock">
+  <button class="ctl" id="play" aria-label="Play"><svg viewBox="0 0 16 16" id="icon"><path d="M4 2.5v11l9.5-5.5z"/></svg></button>
+  <input class="scrub" id="scrub" type="range" min="0" max="1000" value="0" aria-label="Position">
+  <div class="time" id="time">0:00 / 0:00</div>
+  <button class="ctl small" id="speed" aria-label="Playback speed">1×</button>
+</div>
+
+<dialog id="upload">
+  <div class="sheet">
+    <h3>Upload a video</h3>
+    <p>Up to the first 12 seconds are used. The video stays on this machine. On a laptop it takes about four times the
+       clip's length; on a GPU about half.</p>
+    <label class="drop" id="drop" for="file"><input type="file" id="file" accept="video/*" hidden>
+      Drop a video here, or <strong>choose a file</strong></label>
+    <div id="work" hidden>
+      <div class="progress"><i id="bar"></i></div>
+      <div class="status" id="status"></div>
+    </div>
+    <div class="row"><button class="pill ghost" id="close-upload">Close</button></div>
+  </div>
+</dialog>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const ORDER = ["raw", "motion", "pose2d", "canon2d", "stick3d", "kimodo"];
+let S = null, current = null, vids = [], playing = false, rate = 1, dur = 0;
+
+const fmt = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const media = (it, f) => `/media/${it.kind}/${it.id}/${f}`;
+
+async function load(selectId) {
+  S = await (await fetch("/api/state")).json();
+  const items = [...S.uploads, ...S.samples];
+  const pk = $("#picker");
+  pk.innerHTML = "";
+  for (const it of items) {
+    const b = document.createElement("button");
+    b.className = "chip" + (it.ready ? "" : " busy");
+    b.setAttribute("aria-pressed", "false");
+    b.dataset.id = it.id;
+    b.innerHTML = `<div class="thumb" style="background-image:url('${it.ready ? media(it, "poster.jpg") : ""}')"></div>
+      <div class="t">${esc(it.title)}</div><div class="s">${esc(it.source)}${it.action ? " · " + esc(it.action) : ""}</div>`;
+    b.onclick = () => it.ready && show(it);
+    pk.appendChild(b);
+  }
+  const add = document.createElement("button");
+  add.className = "chip add";
+  add.innerHTML = `<div class="thumb"><span>+</span></div><div class="t">Your own video</div><div class="s">Upload</div>`;
+  add.onclick = openUpload;
+  pk.appendChild(add);
+  const first = items.find((i) => i.id === selectId && i.ready) || items.find((i) => i.ready);
+  if (first) show(first); else $("#grid").innerHTML = `<div class="empty">Samples are still being prepared.</div>`;
+}
+
+function actionsAt(it, t) {
+  const a = it.meta?.actions || [];
+  const w = a[Math.min(a.length - 1, Math.floor(t / 4))] || [];
+  return [...new Set(w)].join(", ");
+}
+
+function show(it) {
+  current = it;
+  pause();
+  document.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.id === it.id)));
+  $("#title").textContent = it.title;
+  const m = it.meta || {};
+  const ppl = m.people ? `${m.people} ${m.people === 1 ? "person" : "people"}${m.max_people && m.people >= m.max_people ? " (the most visible)" : ""}` : "no one found";
+  // what a person would call it vs what the pipeline recognised (majority over windows and people)
+  const counts = {};
+  (m.actions || []).flat().forEach((a) => (counts[a] = (counts[a] || 0) + 1));
+  const rec = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+  const SIX = ["boxing", "handclapping", "handwaving", "jogging", "running", "walking"];
+  const truth = (it.action || "").split(" + ");
+  let verdict = "";
+  if (rec && it.action) {
+    if (truth.includes(rec)) verdict = `<span class="ok">recognised correctly</span>`;
+    else if (!truth.some((a) => SIX.includes(a))) verdict = `<span class="warn">recognised as ${esc(rec)}: not one of the six known actions</span>`;
+    else verdict = `<span class="warn">recognised as ${esc(rec)}</span>`;
+  }
+  $("#sub").innerHTML = `${it.action ? "Shows " + esc(it.action) : ""}${verdict ? " · " + verdict : ""} · ${ppl} · ${(m.seconds || 0).toFixed(0)} s`;
+  $("#credit").innerHTML = it.source === "Pixabay"
+    ? `Video by ${esc(it.credit)} on <a href="${esc(it.url)}" target="_blank" rel="noopener">Pixabay</a>.`
+    : it.source === "KTH" ? `From the <a href="${esc(it.url)}" target="_blank" rel="noopener">KTH action dataset</a> (Schuldt, Laptev and Caputo, 2004), a person held out of training.`
+    : it.source === "Synthetic" ? "A synthetic person rendered from Kimodo motion (no real person)." : "Your upload. It stays on this machine.";
+  const [h, w] = m.size || [9, 16];
+  const g = $("#grid");
+  g.innerHTML = "";
+  vids = [];
+  const byKey = Object.fromEntries(S.methods.map((x) => [x.key, x]));
+  for (const k of ORDER) {
+    const md = byKey[k];
+    const tile = document.createElement("article");
+    tile.className = "tile" + (k === "kimodo" ? " release" : "");
+    const idw = Math.min(100, md.identity), acw = Math.min(100, md.action);
+    tile.innerHTML = `
+      <div class="screen" style="aspect-ratio:${w} / ${h}">
+        <video muted playsinline preload="auto" src="${media(it, k + ".mp4")}"></video>
+        <div class="badge">${k === "kimodo" && actionsAt(it, 0) ? "Performing: " + esc(actionsAt(it, 0)) : ""}</div>
+      </div>
+      <div class="body">
+        <div class="era">${esc(md.era)}</div>
+        <div class="name">${esc(md.title)}</div>
+        <div class="note">${esc(md.note)}</div>
+        <div class="meters">
+          <span class="k">Re-identified</span><span class="track id"><i style="width:${idw}%"></i><b style="left:${S.chance.identity}%"></b></span><span class="v">${md.identity.toFixed(0)}%</span>
+          <span class="k">Action kept</span><span class="track act"><i style="width:${acw}%"></i><b style="left:${S.chance.action}%"></b></span><span class="v">${md.action.toFixed(0)}%${md.provisional ? "*" : ""}</span>
+        </div>
+      </div>`;
+    g.appendChild(tile);
+    const v = tile.querySelector("video");
+    v.playbackRate = rate;
+    vids.push(v);
+  }
+  const master = vids[0];
+  master.addEventListener("loadedmetadata", () => { dur = master.duration; tick(); });
+  master.addEventListener("ended", () => { vids.forEach((v) => (v.currentTime = 0)); if (playing) vids.forEach((v) => v.play()); });
+  Promise.all(vids.map((v) => new Promise((r) => v.readyState >= 3 ? r() : v.addEventListener("canplay", r, { once: true })))).then(() => play());
+}
+
+function play() { if (!vids.length) return; playing = true; vids.forEach((v) => v.play().catch(() => {})); setIcon(); }
+function pause() { playing = false; vids.forEach((v) => v.pause()); setIcon(); }
+function setIcon() {
+  $("#icon").innerHTML = playing ? '<path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/>' : '<path d="M4 2.5v11l9.5-5.5z"/>';
+  $("#play").setAttribute("aria-label", playing ? "Pause" : "Play");
+}
+function tick() {
+  if (vids.length) {
+    const t = vids[0].currentTime;
+    for (const v of vids.slice(1)) if (Math.abs(v.currentTime - t) > 0.08) v.currentTime = t;  // keep every version in step
+    $("#scrub").value = dur ? Math.round((t / dur) * 1000) : 0;
+    $("#time").textContent = `${fmt(t)} / ${fmt(dur || 0)}`;
+    const badge = document.querySelector(".tile.release .badge");
+    if (badge && current) { const a = actionsAt(current, t); badge.textContent = a ? `Performing: ${a}` : ""; }
+  }
+  requestAnimationFrame(tick);
+}
+
+$("#play").onclick = () => (playing ? pause() : play());
+$("#scrub").oninput = (e) => { const t = (e.target.value / 1000) * (dur || 0); vids.forEach((v) => (v.currentTime = t)); };
+$("#speed").onclick = () => { rate = rate === 1 ? 0.5 : 1; $("#speed").textContent = rate === 1 ? "1×" : "½×"; vids.forEach((v) => (v.playbackRate = rate)); };
+document.addEventListener("keydown", (e) => { if (e.code === "Space" && !$("#upload").open && e.target.tagName !== "INPUT") { e.preventDefault(); playing ? pause() : play(); } });
+
+function openUpload() { $("#work").hidden = true; $("#drop").hidden = false; $("#upload").showModal(); }
+$("#open-upload").onclick = openUpload;
+$("#close-upload").onclick = () => $("#upload").close();
+const drop = $("#drop");
+drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); if (e.dataTransfer.files[0]) send(e.dataTransfer.files[0]); });
+$("#file").onchange = (e) => e.target.files[0] && send(e.target.files[0]);
+
+async function send(file) {
+  drop.hidden = true; $("#work").hidden = false;
+  const bar = $("#bar"), st = $("#status");
+  bar.style.width = "2%"; st.textContent = "Uploading";
+  const r = await fetch("/api/upload", { method: "POST", body: file });
+  const j = await r.json();
+  if (!r.ok) { st.textContent = j.error || "Upload failed"; return; }
+  const poll = async () => {
+    const s = await (await fetch(`/api/job/${j.job}`)).json();
+    bar.style.width = `${Math.max(2, (s.progress || 0) * 100)}%`;
+    st.textContent = s.state === "error" ? `Something went wrong: ${s.error}` : (s.stage || "Working");
+    if (s.state === "done") { $("#upload").close(); load(j.job); }
+    else if (s.state !== "error") setTimeout(poll, 1000);
+  };
+  poll();
+}
+
+load();
+</script>
+</body>
+</html>

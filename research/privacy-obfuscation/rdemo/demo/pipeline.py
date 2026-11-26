@@ -82,6 +82,22 @@ def write_video(path, frames, fps=FPS):
         raise RuntimeError(f"ffmpeg failed: {err.decode(errors='replace')[-300:]}")
 
 
+def _fill_gaps(p):
+    """(T,17,3) perceived joints with non-finite frames (e.g. no depth at a keyframe) -> linearly filled over time;
+    None if a joint is never finite (seen on stock footage: one NaN frame made the recogniser and Kimodo misbehave)."""
+    if np.isfinite(p).all():
+        return p
+    p = p.copy()
+    t = np.arange(len(p))
+    for j in range(p.shape[1]):
+        for c in range(3):
+            ok = np.isfinite(p[:, j, c])
+            if not ok.any():
+                return None
+            p[:, j, c] = np.interp(t, t[ok], p[ok, j, c])
+    return p
+
+
 class Recogniser:
     def __init__(self, path):
         from kimodo_lab.traces import _net
@@ -120,6 +136,7 @@ class Obfuscator:
             if os.path.exists(ref):  # perceived -> clean motion before TMR (recognition only; the released path is unchanged)
                 from ..refiner import load
                 self.refiner = load(ref)
+        self.max_people = int(os.environ.get("RDEMO_MAX_PEOPLE", 0)) or None
         self.kimodo, _ = load_kimodo(os.path.join(gen, "text"), device=os.environ.get("RDEMO_KIMODO_DEVICE", "cpu" if Pc.DEV == "mps" else Pc.DEV),
                                      with_llm=False)  # Kimodo uses float64, which Apple MPS lacks
         self.body = B.Body()
@@ -131,12 +148,18 @@ class Obfuscator:
         from kimodo_lab.generate import postprocess_available
 
         from ..resynth import path30, root_constraints
-        paths = [path30(c) for c in canons]
-        torch.manual_seed(seed)
+        # a broken perceived path (NaN, or a depth jump of tens of metres) makes Kimodo return NaN rotations: keep
+        # the path finite and within a room-sized box, and if the output is still not finite, drop the constraint
+        paths = [np.clip(np.nan_to_num(path30(c)), -15.0, 15.0).astype(np.float32) for c in canons]
         prompts = [a if a.startswith("A person") else f"A person {self.phrases[a]}." for a in actions]
-        o = self.kimodo(prompts, len(paths[0]),
-                        constraint_lst=[root_constraints(self.kimodo, r) for r in paths], num_denoising_steps=self.steps,
-                        num_samples=len(paths), post_processing=postprocess_available(), return_numpy=True)
+        for constrained in (True, False):
+            torch.manual_seed(seed)
+            o = self.kimodo(prompts, len(paths[0]),
+                            constraint_lst=[root_constraints(self.kimodo, r) for r in paths] if constrained else None,
+                            num_denoising_steps=self.steps, num_samples=len(paths), post_processing=postprocess_available(),
+                            return_numpy=True)
+            if np.isfinite(o["local_rot_mats"]).all() and np.isfinite(o["root_positions"]).all():
+                break
         out = []
         for i in range(len(paths)):
             m = dict(local=o["local_rot_mats"][i].astype(np.float32), root=o["root_positions"][i].astype(np.float32), fps=30.0)
@@ -145,12 +168,17 @@ class Obfuscator:
             out.append(skel.canonicalize([skel.from_soma(jj, self.body.joint_names)])[0])
         return out
 
-    def __call__(self, frames, out_hw=(240, 320)):
+    def __call__(self, frames, out_hw=(240, 320), progress=None):
+        """-> (real stick, release, windows). Also sets self.last_kp2d: per window, the 2D keypoints of every tracked
+        person [(kp (n,17,2), sc (n,17))] (used by rdemo.showcase for the 2D stick panels). progress(done, total, stage)
+        is called as windows finish."""
         import queue
         import threading
         H, W = out_hw
         T = len(frames)
         real_out, rel_out, windows = [], [], []
+        self.last_kp2d, self.last_canon = [], []
+        n_win = (T + WIN - 1) // WIN
         # perception of window k+1 runs in a thread while window k is re-performed (2D pose / depth and Kimodo then
         # overlap on the GPU); the queue holds one window, so memory stays bounded
         q = queue.Queue(maxsize=1)
@@ -179,7 +207,16 @@ class Obfuscator:
             w0, n, r, t_perc = item
             tm = dict(r["timing"])
             tm["perceive"] = t_perc
-            people = [p for p, tr in zip(r["people"], r["tracks"]) if tr["seen"] > 0.3]
+            kept = [(_fill_gaps(p), tr) for p, tr in zip(r["people"], r["tracks"]) if tr["seen"] > 0.3]
+            kept = [(p, tr) for p, tr in kept if p is not None]
+            if self.max_people:  # crowds: keep the people seen longest and largest (RDEMO_MAX_PEOPLE; default all)
+                kept.sort(key=lambda x: -x[1]["seen"] * float(np.ptp(x[1]["kp"][:, :, 1], axis=1).mean()))
+                kept = kept[:self.max_people]
+            people = [p for p, _ in kept]
+            self.last_kp2d.append([(tr["kp"][:n], tr["sc"][:n]) for _, tr in kept])
+            self.last_canon.append([skel.canonicalize([p])[0] for p in people])
+            if progress:
+                progress(len(windows), n_win, "re-performing" if people else "no one in view")
             info = dict(start_s=w0 / FPS, people=[])
             if not people:
                 real = rel = np.zeros((WIN, H, W, 3), np.uint8)
@@ -211,6 +248,8 @@ class Obfuscator:
             windows.append(info)
             real_out.append(real[:n])
             rel_out.append(rel[:n])
+            if progress:
+                progress(len(windows), n_win, "done" if len(windows) == n_win else "perceiving")
         return np.concatenate(real_out), np.concatenate(rel_out), windows
 
 

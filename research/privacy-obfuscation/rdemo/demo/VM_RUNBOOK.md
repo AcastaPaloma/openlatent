@@ -108,6 +108,13 @@ channels first). Use held-out people (test split, e.g. person01-person0X per `pp
 Check each `result.json`: every window with a person should name the true action; `realtime_factor` ~1.5-2 on an
 A100. A window with no tracked person renders black (expected when someone walks out of frame).
 
+## 5b. Sample D: the all-methods showcase
+
+`rdemo/showcase/` (README there): raw + motion map + 2D stick + standard stick pixelated + view-free 3D stick +
+Kimodo, frame-synced, on prepared clips (Pixabay, KTH, synthetic) or an upload. On a VM run
+`PYTHONPATH=. ~/percep/venv311/bin/python -m rdemo.showcase.server` after copying `~/rdemo_local/showcase/` up, or
+rebuild samples with `rdemo.showcase.samples` (needs the user's Pixabay key in `$PIXABAY_KEY`; never commit it).
+
 ## 6. Sample C: comparison videos (needs the datasets)
 
 `rdemo/compare_videos.py` draws, per held-out clip, a side-by-side video and a ghost overlay (the Kimodo

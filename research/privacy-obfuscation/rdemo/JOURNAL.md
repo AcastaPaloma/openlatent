@@ -962,3 +962,26 @@ On the A6000 host under ~/work/data/raw/ (data stays on the VM; nothing redistri
   cached prompt embeddings (wrapped as an nn.Module) when TEXT_ENCODERS_DIR is absent, and runs on the CPU on Macs
   (float64). End to end: 12 s in 55 s, Kimodo performs TMR's prompts from the cache.
 - Half-hourly VM check-in stopped: the VMs are ready to terminate.
+
+## 2026-11-26: showcase (every method side by side) and what it shows on stock footage
+- `rdemo/showcase/` (README there): upload or pick a clip, see six versions frame-synced, each with its measured KTH
+  scores: original 99.2 / 97.5 (identity / action), motion map 64.2 / 93.1, 2D stick 55.7 / 97.7, standard stick
+  pixelated (harness pick) 13.9 / 88.6, view-free 3D stick 45.4 / 90.3, Kimodo re-performance 5.6 / 82.9
+  (provisional). BDQ omitted: its trained weights were never copied off the VMs. Minimal Apple-style page (light and
+  dark), standard-library server, 127.0.0.1 only, uploads stay local. Runs on the laptop.
+- 13 prepared clips: 9 Pixabay (API; key kept outside the repo; author + page link shown, responses cached 24 h per
+  the API terms), 2 KTH (person01, held out), 2 synthetic Kimodo scenes. 10 s each (one Pixabay source is 5 s).
+- Recognised vs what a person sees (closed six-action KTH recogniser, majority over windows):
+  KTH boxing ok, KTH walking ok; synthetic pair 1/2; synthetic runner from above -> boxing; Pixabay jogger ok, road
+  runners jogging/running (close), hiker walking in 1 of 3 windows, boxer -> jogging, walker toward camera ->
+  jogging, street pair -> jogging; dancing / tai chi / skateboarding are outside the six. The recogniser that is 92%
+  on KTH does not transfer to stock footage. Checked it is not the hip path: smoothing or freezing the root changes
+  nothing (the TCN reads body pose). TMR restricted to the six did better on the same windows (boxing for the boxer;
+  walking with the refiner), so the next step is a recogniser trained on varied, perceived motion (GEM-X quality).
+- Perception on stock footage: body-axis gravity tilts a person walking toward the camera 41 deg (level camera gives
+  2 deg); not changed (the body axis fixed the high synthetic cameras), recorded here.
+- Fixes: a NaN frame in perceived joints is now filled over time (it made Kimodo return NaN rotations: "SVD did not
+  converge"); Kimodo retries without the path constraint if its output is not finite; RDEMO_MAX_PEOPLE (showcase
+  default 4, by time seen x size) keeps crowd clips readable (17 people became 17 slivers); the pipeline keeps 2D
+  keypoints and canonical joints per window and reports progress.
+- Laptop speed: 10 s single-person clips in 24-37 s; crowds (4 people kept, all tracked) 2-3 min.

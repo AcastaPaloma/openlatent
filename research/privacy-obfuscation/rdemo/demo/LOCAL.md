@@ -1,6 +1,7 @@
 # Running the robust demo on the laptop (no VMs)
 
-On a new GPU VM instead, follow `VM_RUNBOOK.md`.
+On a new GPU VM instead, follow `VM_RUNBOOK.md`. For every method side by side on prepared clips, see
+`rdemo/showcase/README.md` (`bash rdemo/demo/run_local.sh showcase.server`).
 
 Everything the demo needs was copied off the A100 into `~/rdemo_local` (about 2.5 GB, outside the repo):
 
