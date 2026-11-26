@@ -21,8 +21,12 @@ METHODS = [
     dict(key="raw", title="Original", era="Reference", note="What the camera saw.", identity=99.2, action=97.5),
     dict(key="motion", title="Motion map", era="Fixed filters", note="Only what moves, at very low resolution.",
          identity=64.2, action=93.1),
+    dict(key="bdq", title="BDQ, visible", era="Fixed filters",
+         note="Blur, frame difference, quantise: moving edges only.", identity=None, action=None),
     dict(key="pose2d", title="2D stick figure", era="Skeletons", note="Body keypoints, drawn where the person stood.",
          identity=55.7, action=97.7),
+    dict(key="pose2d_s", title="2D stick, smoothed", era="Skeletons",
+         note="Same keypoints, interpolated and smoothed over time.", identity=None, action=None),
     dict(key="canon2d", title="Standard stick, pixelated", era="Harness pick",
          note="Standard bone lengths, then pixelated.", identity=13.9, action=88.6),
     dict(key="stick3d", title="View-free 3D stick", era="Robust pipeline",
@@ -66,11 +70,27 @@ def motion_map(frames):
     return np.clip(px * (255.0 / top), 0, 255).astype(np.uint8)
 
 
-def people_per_frame(kp2d_windows, T, win=100):
-    """Pipeline.last_kp2d (per window: [(kp (n,17,2), sc (n,17))]) -> per frame: list of (17,3) (x, y, score)."""
+def bdq_vis(frames, sigma=1.0, gap=2, gain=10.0, levels=9):
+    """Fixed BDQ a person can read (harness candidate 'bdq_vis'; sigma in pixels at 120 px): luminance, Gaussian
+    blur, difference over `gap` frames x `gain`, quantised to `levels` (odd: an exact zero level), mid-grey = no change."""
+    cv2 = _cv2()
+    s = sigma * frames.shape[1] / 120
+    g = frames.astype(np.float32).mean(-1) / 255.0
+    b = np.stack([cv2.GaussianBlur(x, (0, 0), s) for x in g])
+    d = np.concatenate([np.zeros_like(b[:gap]), b[gap:] - b[:-gap]]) * gain
+    q = np.round((np.clip(d, -1, 1) + 1) / 2 * (levels - 1)) / (levels - 1)
+    return np.repeat((q * 255).astype(np.uint8)[..., None], 3, -1)
+
+
+def people_per_frame(kp2d_windows, T, win=100, smooth=0.0):
+    """Pipeline.last_kp2d (per window: [(kp (n,17,2), sc (n,17))]) -> per frame: list of (17,3) (x, y, score).
+    smooth > 0: each tracked person's keypoints Gaussian-smoothed over time (sigma in frames), as harness 'pose_smooth'."""
+    from scipy.ndimage import gaussian_filter1d
     out = [[] for _ in range(T)]
     for w, people in enumerate(kp2d_windows):
         for kp, sc in people:
+            if smooth > 0 and len(kp) > 1:
+                kp = gaussian_filter1d(kp, smooth, axis=0, mode="nearest")
             for i in range(len(kp)):
                 t = w * win + i
                 if t < T:

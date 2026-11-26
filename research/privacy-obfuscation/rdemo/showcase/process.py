@@ -3,7 +3,7 @@
     python -m rdemo.showcase.process <video.mp4> <out_dir> [--seconds 12]
     python -m rdemo.showcase.process --samples <samples_dir> <out_root>    every clip in samples_dir/manifest.json
 
-Writes out_dir/{raw,motion,pose2d,canon2d,stick3d,kimodo}.mp4 (same size, 25 fps, same length), poster.jpg and
+Writes out_dir/{raw,motion,bdq,pose2d,pose2d_s,canon2d,stick3d,kimodo}.mp4 (same size, 25 fps, same length), poster.jpg and
 meta.json (duration, size, recognised action per 4 s window and person, timings). Run through
 rdemo/demo/run_local.sh (laptop) or ~/percep/venv311 (GPU VM), cwd research/privacy-obfuscation.
 """
@@ -48,8 +48,9 @@ def process(video, out, seconds=12.0, progress=None, extra=None):
     t_pipe = time.time() - t1
     say(0.92, "Drawing the other methods")
     per_frame = M.people_per_frame(ob.last_kp2d, T, WIN)
-    panels = dict(raw=frames, motion=M.motion_map(frames), pose2d=M.pose2d(per_frame, H, W),
-                  canon2d=M.canon2d(per_frame, H, W), stick3d=real, kimodo=rel)
+    smooth = M.people_per_frame(ob.last_kp2d, T, WIN, smooth=2.0)
+    panels = dict(raw=frames, motion=M.motion_map(frames), bdq=M.bdq_vis(frames), pose2d=M.pose2d(per_frame, H, W),
+                  pose2d_s=M.pose2d(smooth, H, W), canon2d=M.canon2d(per_frame, H, W), stick3d=real, kimodo=rel)
     say(0.95, "Encoding")
     for k, v in panels.items():
         write_video(os.path.join(out, f"{k}.mp4"), v)

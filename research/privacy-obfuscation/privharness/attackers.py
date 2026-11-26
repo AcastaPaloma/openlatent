@@ -14,7 +14,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-DEV = "cuda"
+from ppv.train import DEV  # noqa: E402  (CUDA, Apple MPS or CPU)
 
 
 def keypoint_sequences(frames, items, t=16, stride=2, n_clips=2, log=print):

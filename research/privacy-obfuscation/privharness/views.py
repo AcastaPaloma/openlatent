@@ -23,7 +23,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-DEV = "cuda"
+from ppv.train import DEV, amp  # noqa: E402  (CUDA, Apple MPS or CPU)
 IMNET_MEAN = torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1)
 IMNET_STD = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)
 LIMBS = [(5, 7), (7, 9), (6, 8), (8, 10), (5, 6), (5, 11), (6, 12), (11, 12), (11, 13), (13, 15), (12, 14), (14, 16)]
@@ -97,7 +97,7 @@ class Dino:
             x = torch.from_numpy(flat[i:i + chunk]).to(DEV).permute(0, 3, 1, 2).float() / 255
             x = F.interpolate(x, size=self.size, mode="bilinear", align_corners=False)
             x = (x - IMNET_MEAN.to(DEV)) / IMNET_STD.to(DEV)
-            with torch.autocast("cuda", dtype=torch.bfloat16):
+            with amp():
                 feats.append(self.net(x).float().cpu())
         f = torch.cat(feats).view(len(frames_per_item), k, -1)
         return torch.cat([f.mean(1), f.std(1)], 1).numpy()
@@ -121,7 +121,7 @@ class VideoFeat:
         for i in range(0, len(clips), chunk):
             x = torch.from_numpy(np.stack(clips[i:i + chunk])).to(DEV).permute(0, 4, 1, 2, 3).float() / 255
             x = (x - self.mean) / self.std
-            with torch.autocast("cuda", dtype=torch.bfloat16):
+            with amp():
                 out.append(self.net(x).float().cpu())
         return torch.cat(out).numpy()
 

@@ -18,6 +18,7 @@ Learned (trained adversarially by train.train_anonymizer; all start as or near i
 
 import math
 
+import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -90,7 +91,13 @@ class Fixed(nn.Module):
             idx = (torch.arange(x.shape[2], device=x.device) // kk) * kk
             return x[:, :, idx]
         if k == "bdq_fixed":
-            d = tdiff(blur2d(x, p["sigma"]))  # [-1, 1]
+            # gain / gap (default 1 / 1 = the original fixed BDQ): amplify the difference and take it over `gap`
+            # frames, so motion survives quantisation and a person can read it (showcase "bdq_vis"); odd `levels`
+            # keep an exact zero level that swallows compression noise
+            b = blur2d(x, p["sigma"])
+            gap = int(p.get("gap", 1))
+            d = torch.cat([torch.zeros_like(b[:, :, :gap]), b[:, :, gap:] - b[:, :, :-gap]], 2) if gap > 1 else tdiff(b)
+            d = (d * p.get("gain", 1.0)).clamp(-1, 1)  # [-1, 1]
             n = p["levels"]
             return (torch.round((d + 1) / 2 * (n - 1)) / (n - 1)).clamp(0, 1)
         raise ValueError(k)
@@ -229,7 +236,11 @@ class PersonBox(nn.Module):
         d = self.dilate
         for i in range(0, len(idx), 256):
             chunk = idx[i:i + 256]
-            for k, det in zip(chunk, self.det(list(rgb[chunk].float()))):
+            # full precision: torchvision's roi_align has an autocast rule on CUDA only, so under MPS autocast it
+            # sees bf16 features with fp32 boxes and fails (the detector is frozen; precision costs nothing here)
+            with torch.autocast(device_type=x.device.type, enabled=False):
+                dets = self.det(list(rgb[chunk].float()))
+            for k, det in zip(chunk, dets):
                 keep = (det["labels"] == 1) & (det["scores"] >= self.score)
                 last = min(k + self.every, (k // t + 1) * t)  # boxes cover the frames up to the next keyframe
                 for x0, y0, x1, y1 in det["boxes"][keep].round().long().tolist():
@@ -255,7 +266,7 @@ class Pose(nn.Module):
     learned = False
 
     def __init__(self, every=4, score=0.7, kp_score=2.0, det_size=320, width=1, max_people=None, canonical=None,
-                 anchor="observed"):
+                 anchor="observed", smooth=0.0):
         super().__init__()
         from torchvision.models.detection import KeypointRCNN_ResNet50_FPN_Weights, keypointrcnn_resnet50_fpn
         self.det = keypointrcnn_resnet50_fpn(weights=KeypointRCNN_ResNet50_FPN_Weights.COCO_V1, min_size=det_size, max_size=int(det_size * 1.6)).eval()
@@ -273,6 +284,10 @@ class Pose(nn.Module):
         #   fixed_y   the detected x, a fixed height: removes stature, keeps the horizontal path (speed)
         assert anchor in ("observed", "fixed", "fixed_y"), anchor
         self.anchor = anchor
+        # smooth > 0: instead of holding each keyframe's drawing for `every` frames (a stutter, plus per-detection
+        # jitter), link people across keyframes, interpolate their keypoints linearly in between, and smooth each
+        # joint's path with a Gaussian of `smooth` frames (smoothing.interp_tracks). 0 = the original behaviour.
+        self.smooth = float(smooth)
         self.register_buffer("limbs", torch.tensor([(a, b) for a, b, _ in CANON_TREE] if canonical else COCO_LIMBS), persistent=False)
 
     def canonicalize(self, kp, h):
@@ -330,16 +345,29 @@ class Pose(nn.Module):
         rgb = frames.expand(-1, 3, -1, -1) if c == 1 else frames
         out = torch.zeros(b * t, 1, h, w, device=x.device, dtype=x.dtype)
         idx = [k for k in range(b * t) if (k % t) % self.every == 0]
+        keyed = {}
         # 16 frames per detector call: at 64, two pose jobs on one 40 GB A100 ran out of memory (p10_kth_pose_scenario_xh)
         for i in range(0, len(idx), 16):
             chunk = idx[i:i + 16]
-            for k, det in zip(chunk, self.det(list(rgb[chunk].float()))):
+            # full precision: torchvision's roi_align has an autocast rule on CUDA only, so under MPS autocast it
+            # sees bf16 features with fp32 boxes and fails (the detector is frozen; precision costs nothing here)
+            with torch.autocast(device_type=x.device.type, enabled=False):
+                dets = self.det(list(rgb[chunk].float()))
+            for k, det in zip(chunk, dets):
                 keep = (det["scores"] >= self.score).nonzero()[:, 0][:self.max_people]  # detections come sorted by score
                 # keypoints[..., 2] is a constant visibility flag; the per-keypoint confidence is keypoints_scores
                 kps = torch.cat([det["keypoints"][keep][..., :2], det["keypoints_scores"][keep][..., None]], -1)
+                if self.smooth > 0:
+                    keyed[k] = kps.float().cpu().numpy()
+                    continue
                 canvas = self.draw(list(kps), h, w, x.device).to(x.dtype)
                 last = min(k + self.every, (k // t + 1) * t)
                 out[k:last, 0] = canvas
+        if self.smooth > 0:
+            for clip in range(b):
+                keys = {k - clip * t: keyed[k] for k in keyed if clip * t <= k < (clip + 1) * t}
+                for f, people in enumerate(interp_tracks(keys, t, self.every, self.smooth, link=0.2 * max(h, w))):
+                    out[clip * t + f, 0] = self.draw([torch.from_numpy(p) for p in people], h, w, x.device).to(x.dtype)
         return out.view(b, t, 1, h, w).transpose(1, 2).expand(-1, c, -1, -1, -1)
 
 
@@ -408,6 +436,39 @@ class TaskMask(nn.Module):
         else:
             outside = torch.full_like(x, 0.5)
         return m * inside + (1 - m) * outside
+
+
+def interp_tracks(keyed, T, every, sigma, link):
+    """Keyframe detections {t: (n,17,3) x, y, score} -> per frame, a list of (17,3) people.
+
+    People are linked across consecutive keyframes greedily by mean keypoint distance (< `link` pixels); each track's
+    keypoints and scores are interpolated linearly between its keyframes, held for `every` frames after its last
+    one (as the original drawing was), and its x, y smoothed over time with a Gaussian of `sigma` frames."""
+    from scipy.ndimage import gaussian_filter1d
+    tracks = []  # dict(t=[...], kp=[...])
+    for t in sorted(keyed):
+        dets = list(keyed[t])
+        live = [tr for tr in tracks if tr["t"][-1] < t and t - tr["t"][-1] <= every]
+        pairs = sorted(((np.abs(d[:, :2] - tr["kp"][-1][:, :2]).sum(1).mean(), i, j)
+                        for i, tr in enumerate(live) for j, d in enumerate(dets)), key=lambda z: z[0])
+        used_t, used_d = set(), set()
+        for dist, i, j in pairs:
+            if dist < link and i not in used_t and j not in used_d:
+                live[i]["t"].append(t)
+                live[i]["kp"].append(dets[j])
+                used_t.add(i)
+                used_d.add(j)
+        tracks += [dict(t=[t], kp=[d]) for j, d in enumerate(dets) if j not in used_d]
+    frames = [[] for _ in range(T)]
+    for tr in tracks:
+        ts, K = np.array(tr["t"]), np.stack(tr["kp"])
+        grid = np.arange(ts[0], min(T, ts[-1] + every))
+        P = np.stack([[np.interp(grid, ts, K[:, j, c]) for c in range(3)] for j in range(17)]).transpose(2, 0, 1)
+        if sigma > 0 and len(grid) > 1:
+            P[:, :, :2] = gaussian_filter1d(P[:, :, :2], sigma, axis=0, mode="nearest")
+        for g, p in zip(grid, P):
+            frames[g].append(p.astype(np.float32))
+    return frames
 
 
 class Chain(nn.Module):

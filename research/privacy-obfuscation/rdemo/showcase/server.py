@@ -127,7 +127,7 @@ class H(BaseHTTPRequestHandler):
         if m:
             st = _jobs.get(m.group(1)) or ({"state": "done", "progress": 1.0} if _meta(os.path.join(JOBS, m.group(1))) else {"state": "unknown"})
             return self._send(200, json.dumps(st))
-        m = re.fullmatch(r"/media/(sample|job)/([A-Za-z0-9_]+)/([a-z0-9]+\.(?:mp4|jpg))", p)
+        m = re.fullmatch(r"/media/(sample|job)/([A-Za-z0-9_]+)/([a-z0-9_]+\.(?:mp4|jpg))", p)
         if m:
             kind, sid, name = m.groups()
             if name == "source.mp4" and kind == "sample":
@@ -176,7 +176,10 @@ def _warm():
 def main():
     for d in (SAMPLES, OUT, JOBS):
         os.makedirs(d, exist_ok=True)
-    threading.Thread(target=_warm, daemon=True).start()  # load models while the page opens; uploads wait on the lock
+    # RDEMO_WARM=1: load the models at start (GPU host); otherwise only when a video is uploaded, so browsing the
+    # prepared samples on a laptop costs nothing beyond serving files
+    if os.environ.get("RDEMO_WARM") == "1":
+        threading.Thread(target=_warm, daemon=True).start()  # uploads wait on the lock
     print(f"showcase on http://127.0.0.1:{PORT} ({ROOT})", flush=True)
     ThreadingHTTPServer(("127.0.0.1", PORT), H).serve_forever()
 

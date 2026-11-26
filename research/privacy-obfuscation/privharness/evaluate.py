@@ -39,7 +39,7 @@ def predict(model, dl, n_rows, kind):
     model.to(DEV).eval()
     acc, cnt = None, np.zeros(n_rows)
     for batch in dl:
-        with torch.autocast("cuda", dtype=torch.bfloat16):
+        with __import__("ppv.train", fromlist=["amp"]).amp():
             logits = model(to_input(batch[0])).float()
         p = (logits.softmax(1) if kind == "multiclass" else logits.sigmoid()).cpu().numpy()
         if acc is None:
@@ -109,7 +109,7 @@ def evaluate(root, cand_name, seed=0, epochs=12, attackers=None, tag="", log=pri
         log(f"obfuscated {len(frames)} recordings ({time.time() - t1:.0f}s)")
     f.cpu()
     del f
-    torch.cuda.empty_cache()
+    __import__("ppv.train", fromlist=["empty_cache"]).empty_cache()
 
     preds = {}
 
@@ -183,7 +183,7 @@ def evaluate(root, cand_name, seed=0, epochs=12, attackers=None, tag="", log=pri
                     del mc
                     preds[f"secret/{s.name}/{pname}/frozen/{arch}"] = probs
                     r["frozen"][arch] = score(s, probs, p["test"], cond_metric)
-                torch.cuda.empty_cache()
+                __import__("ppv.train", fromlist=["empty_cache"]).empty_cache()
             profile = json.load(open(os.path.join(root, "profile.json")))
             if s.kind == "multiclass" and video and profile["stats"]["skeleton_rate"] >= 0.5 and not (attackers and "skeleton" not in attackers):
                 t1 = time.time()

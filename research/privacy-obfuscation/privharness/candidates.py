@@ -34,12 +34,18 @@ def catalogue(modality="video"):
                learned=False, needs=["video"]) for f in (8, 16, 32, 64)]
     c += [dict(name="pose", family="stick figure", config={"type": "pose", "every": 4 if modality == "video" else 1, "width": 2},
                learned=False, needs=["skeleton"]),
-          dict(name="pose_canon", family="canonical stick figure", config=canon, learned=False, needs=["skeleton"])]
+          dict(name="pose_canon", family="canonical stick figure", config=canon, learned=False, needs=["skeleton"]),
+          # same detections, keypoints interpolated between keyframes and smoothed over 2 frames (no stutter or jitter)
+          dict(name="pose_smooth", family="stick figure", config={"type": "pose", "every": 4 if modality == "video" else 1,
+               "width": 2, "smooth": 2.0}, learned=False, needs=["skeleton"])]
     c += [dict(name=f"pose_canon_down{f}", family="canonical stick figure", config=_chain(canon, {"type": "down", "factor": f}),
                learned=False, needs=["skeleton"]) for f in (4, 8, 16, 32)]
     # pelvis re-anchored (kimodo_lab H-canon): the observed mid-hip keeps leg length and camera framing
     c += [dict(name=f"pose_canon_{a.replace('_', '')}", family="canonical stick figure, re-anchored",
                config=dict(canon, anchor=a), learned=False, needs=["skeleton"]) for a in ("fixed", "fixed_y")]
+    # fixed BDQ a person can read (rdemo/showcase): blur 1 px at 120 px, difference over 2 frames x10, 9 levels
+    c += [dict(name="bdq_vis", family="BDQ (fixed, visible)", config={"type": "bdq_fixed", "sigma": 1.0, "levels": 9,
+               "gain": 10.0, "gap": 2}, learned=False, needs=["video"])]
     c += [dict(name=f"bdq_a{a}", family="BDQ (learned)", config={"type": "bdq"}, learned=True, needs=["video"],
                adv=dict(alpha=float(a))) for a in (1, 3)]
     c += [dict(name=f"bdq_down{f}", family="learned pool", config=_chain({"type": "bdq"}, {"type": "down", "factor": f}), learned=True,

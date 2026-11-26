@@ -23,7 +23,7 @@ a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 nav { position: sticky; top: 0; z-index: 10; height: 52px; display: flex; align-items: center; justify-content: space-between;
-      padding: 0 max(22px, calc((100vw - 1200px) / 2)); background: var(--bar); backdrop-filter: saturate(180%) blur(20px);
+      padding: 0 max(22px, calc((100vw - 1320px) / 2)); background: var(--bar); backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--line); }
 nav .brand { font-weight: 600; font-size: 19px; letter-spacing: -.01em; }
 .pill { border: 0; border-radius: 980px; padding: 8px 16px; font-size: 14px; font-weight: 500; cursor: pointer;
@@ -31,7 +31,7 @@ nav .brand { font-weight: 600; font-size: 19px; letter-spacing: -.01em; }
 .pill.ghost { background: transparent; color: var(--accent); }
 .pill:focus-visible, .chip:focus-visible, .ctl:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px; }
 
-main { max-width: 1200px; margin: 0 auto; padding: 0 22px 120px; }
+main { max-width: 1320px; margin: 0 auto; padding: 0 22px 120px; }
 header.hero { padding: 56px 0 28px; }
 header.hero h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.06; font-weight: 700; letter-spacing: -.025em; margin: 0; }
 header.hero p { font-size: 19px; line-height: 1.45; color: var(--ink-2); max-width: 720px; margin: 14px 0 0; }
@@ -56,7 +56,8 @@ header.hero p { font-size: 19px; line-height: 1.45; color: var(--ink-2); max-wid
 .stage .sub .ok { color: var(--good); font-weight: 500; }
 .stage .sub .warn { color: var(--warn); font-weight: 500; }
 
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1180px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 980px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
 .tile { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; }
@@ -120,7 +121,7 @@ dialog::backdrop { background: rgba(0,0,0,.35); backdrop-filter: blur(4px); }
 <main>
   <header class="hero">
     <h1>Keep the action.<br>Lose the person.</h1>
-    <p>One clip, six ways to share it. From the original footage to a stand-in that re-performs the action, each step
+    <p>One clip, eight ways to share it. From the original footage to a stand-in that re-performs the action, each step
        hides more of who is in the video. The numbers under each version are measured, not guessed.</p>
   </header>
 
@@ -172,7 +173,7 @@ dialog::backdrop { background: rgba(0,0,0,.35); backdrop-filter: blur(4px); }
 
 <script>
 const $ = (s) => document.querySelector(s);
-const ORDER = ["raw", "motion", "pose2d", "canon2d", "stick3d", "kimodo"];
+const ORDER = ["raw", "motion", "bdq", "pose2d", "pose2d_s", "canon2d", "stick3d", "kimodo"];
 let S = null, current = null, vids = [], playing = false, rate = 1, dur = 0;
 
 const fmt = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
@@ -242,7 +243,9 @@ function show(it) {
     const md = byKey[k];
     const tile = document.createElement("article");
     tile.className = "tile" + (k === "kimodo" ? " release" : "");
-    const idw = Math.min(100, md.identity), acw = Math.min(100, md.action);
+    const known = md.identity != null;
+    const idw = known ? Math.min(100, md.identity) : 0, acw = known ? Math.min(100, md.action) : 0;
+    const val = (v, star) => known ? `${v.toFixed(0)}%${star ? "*" : ""}` : "not measured yet";
     tile.innerHTML = `
       <div class="screen" style="aspect-ratio:${w} / ${h}">
         <video muted playsinline preload="auto" src="${media(it, k + ".mp4")}"></video>
@@ -253,8 +256,8 @@ function show(it) {
         <div class="name">${esc(md.title)}</div>
         <div class="note">${esc(md.note)}</div>
         <div class="meters">
-          <span class="k">Re-identified</span><span class="track id"><i style="width:${idw}%"></i><b style="left:${S.chance.identity}%"></b></span><span class="v">${md.identity.toFixed(0)}%</span>
-          <span class="k">Action kept</span><span class="track act"><i style="width:${acw}%"></i><b style="left:${S.chance.action}%"></b></span><span class="v">${md.action.toFixed(0)}%${md.provisional ? "*" : ""}</span>
+          <span class="k">Re-identified</span><span class="track id"><i style="width:${idw}%"></i><b style="left:${S.chance.identity}%"></b></span><span class="v">${val(md.identity)}</span>
+          <span class="k">Action kept</span><span class="track act"><i style="width:${acw}%"></i><b style="left:${S.chance.action}%"></b></span><span class="v">${val(md.action, md.provisional)}</span>
         </div>
       </div>`;
     g.appendChild(tile);

@@ -985,3 +985,20 @@ On the A6000 host under ~/work/data/raw/ (data stays on the VM; nothing redistri
   default 4, by time seen x size) keeps crowd clips readable (17 people became 17 slivers); the pipeline keeps 2D
   keypoints and canonical joints per window and reports progress.
 - Laptop speed: 10 s single-person clips in 24-37 s; crowds (4 people kept, all tracked) 2-3 min.
+
+## 2026-11-26 (later): BDQ panel, smoothed 2D stick, harness on Apple MPS; laptop re-test stopped
+- Showcase now has 8 panels: + "BDQ, visible" (fixed BDQ: luminance, blur 1 px at 120 px, difference over 2 frames
+  x10, 9 levels; the original fixed/learned BDQ settings quantise ordinary motion to flat grey, which is why BDQ
+  looked blank to people) and + "2D stick, smoothed" (keypoints Gaussian-smoothed over time, sigma 2 frames). Both
+  show "not measured yet": their attacker scores were never obtained.
+- Harness: candidates `bdq_vis` (ppv bdq_fixed gained `gain` / `gap`, defaults unchanged) and `pose_smooth` (Pose
+  `smooth`: people linked across keyframes, keypoints interpolated between detections instead of held for 4 frames,
+  then smoothed; `ppv.anonymizers.interp_tracks`, unit-tested). ppv / privharness now pick CUDA, else Apple MPS, else
+  CPU (`ppv.train.DEV`, `amp()`, `empty_cache()`); Keypoint R-CNN runs in full precision (torchvision roi_align has
+  an autocast rule on CUDA only).
+- KTH re-downloaded and decoded on the laptop (~/work/data/kth, 599 videos, 5.2 GB; harness set ~/work/harness/
+  kth_ilic, 2,391 clips, plan trimmed to retrained attackers + the within protocol). The re-test of pose vs
+  pose_smooth vs bdq_vis was started on the laptop but stopped: disguising the dataset alone (Keypoint R-CNN over
+  ~70k frames on MPS) overloaded the machine. It needs a GPU VM (VM_RUNBOOK; ~1-2 h on one A100 for the three).
+- Showcase server loads models only when a video is uploaded (RDEMO_WARM=1 to preload): browsing the prepared
+  samples costs ~35 MB and no CPU.

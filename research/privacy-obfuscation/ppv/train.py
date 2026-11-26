@@ -17,7 +17,24 @@ from torch.utils.data import DataLoader
 from . import anonymizers, models
 from .clips import Clips, LazyFrames, worker_init
 
-DEV = "cuda"
+DEV = os.environ.get("PPV_DEVICE") or ("cuda" if torch.cuda.is_available() else
+                                       "mps" if torch.backends.mps.is_available() else "cpu")
+
+
+def amp():
+    """Mixed precision where it helps: bfloat16 autocast on CUDA (as every VM run used) and on Apple MPS;
+    PPV_AMP=off disables it (e.g. if an op lacks a bf16 MPS kernel)."""
+    import contextlib
+    if DEV == "cpu" or os.environ.get("PPV_AMP") == "off":
+        return contextlib.nullcontext()
+    return torch.autocast(DEV, dtype=torch.bfloat16)
+
+
+def empty_cache():
+    if DEV == "cuda":
+        torch.cuda.empty_cache()
+    elif DEV == "mps":
+        torch.mps.empty_cache()
 
 
 def to_input(clip):
@@ -26,10 +43,10 @@ def to_input(clip):
     return x.unsqueeze(1) if x.dim() == 4 else x.permute(0, 4, 1, 2, 3)
 
 
-def loader(rows, frames, train, batch, repeats=1, n_test=3, workers=8, seed=0, stride=2):
+def loader(rows, frames, train, batch, repeats=1, n_test=3, workers=int(os.environ.get("PPV_WORKERS", 8)), seed=0, stride=2):
     ds = Clips(rows, frames, train, stride=stride, repeats=repeats, n_test=n_test, seed=seed)
     return DataLoader(ds, batch_size=batch, shuffle=train, drop_last=train, num_workers=workers,
-                      pin_memory=True, persistent_workers=False, worker_init_fn=worker_init)
+                      pin_memory=DEV == "cuda", persistent_workers=False, worker_init_fn=worker_init)
 
 
 def cosine(opt, total, warmup):
@@ -110,7 +127,7 @@ def train_classifier(model, dl, task, epochs, lr=2e-4, wd=0.05, frames_per_clip=
             x, y = to_input(batch[0]), label_of(batch, task)
             if frames_per_clip:
                 x = frame_subsample(x, frames_per_clip)
-            with torch.autocast("cuda", dtype=torch.bfloat16):
+            with amp():
                 logits = model(x)
                 loss = loss_fn(logits, y, kind)
             opt.zero_grad(set_to_none=True)
@@ -144,7 +161,7 @@ def evaluate(model, dl, task, n_rows, priv_kind="multiclass"):
     agg, labels, actions = None, None, torch.zeros(n_rows, dtype=torch.long)
     for batch in dl:
         x = to_input(batch[0])
-        with torch.autocast("cuda", dtype=torch.bfloat16):
+        with amp():
             logits = model(x).float().cpu()
         y = label_of(batch, task).cpu()
         if agg is None:
@@ -275,11 +292,11 @@ def train_anonymizer(f, dl, cfg, n_actions, n_priv, priv_kind="multiclass", log=
             if bi >= n_batches:
                 break
             x, ya, yp = to_input(batch[0]), batch[1].to(DEV), batch[2].to(DEV)
-            with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
+            with torch.no_grad(), amp():
                 zd = f(x)
                 zd = torch.round(zd.float().clamp(0, 1) * 255) / 255
             for B, opt_B in zip(Bs, opts_B):
-                with torch.autocast("cuda", dtype=torch.bfloat16):
+                with amp():
                     lb = loss_fn(adv(B, zd, ya), yp, priv_kind)
                 opt_B.zero_grad(set_to_none=True)
                 lb.backward()
@@ -299,7 +316,7 @@ def train_anonymizer(f, dl, cfg, n_actions, n_priv, priv_kind="multiclass", log=
         s = dict(la=0.0, ent=0.0, lb=0.0, gain=0.0, acc_a=0.0, acc_b=[0.0] * len(Bs), n=0)
         for batch in dl:
             x, ya, yp = to_input(batch[0]), batch[1].to(DEV), batch[2].to(DEV)
-            with torch.autocast("cuda", dtype=torch.bfloat16):
+            with amp():
                 z = f(x)
                 # Released videos are 8-bit. Round to 1/255 here (straight-through gradient) so f
                 # can't hide utility below one quantisation step: p2_unet_a3's epoch-2 output let the
@@ -340,7 +357,7 @@ def train_anonymizer(f, dl, cfg, n_actions, n_priv, priv_kind="multiclass", log=
             # while a fresh R3D trained on its output reached 75.6%.
             for i, (B, opt_B) in enumerate(zip(Bs, opts_B)):
                 for _ in range(b_steps):
-                    with torch.autocast("cuda", dtype=torch.bfloat16):
+                    with amp():
                         pb2 = adv(B, zd, ya)
                         lb = loss_fn(pb2, yp, priv_kind)
                     opt_B.zero_grad(set_to_none=True)
@@ -448,7 +465,7 @@ def materialize(f, frames, window=32, ctx=8, batch=32, out_dir=None):
 
     def run(pending):
         x = to_input(torch.from_numpy(np.stack([p[3] for p in pending])))
-        with torch.autocast("cuda", dtype=torch.bfloat16):
+        with amp():
             y = f(x).float()
         y = (y.clamp(0, 1) * 255).round().to(torch.uint8).cpu()
         for (v, n_win, wi, _, (off, length)), yj in zip(pending, y):
