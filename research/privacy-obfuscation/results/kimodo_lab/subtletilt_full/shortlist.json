@@ -1,0 +1,16 @@
+{
+ "shortlist": [
+  "raw",
+  "black",
+  "pose_canon_fixedy",
+  "pose",
+  "pose_canon_fixed",
+  "blur4",
+  "down4",
+  "pose_canon",
+  "motion_down16",
+  "motion_down64",
+  "bdq_down32",
+  "bdq_down64"
+ ]
+}

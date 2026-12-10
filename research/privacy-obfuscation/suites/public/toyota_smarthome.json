@@ -1,0 +1,44 @@
+{
+ "name": "toyota_smarthome",
+ "table": "tables/toyota_smarthome.csv",
+ "path_column": "path",
+ "media_root": "data/toyota_smarthome",
+ "targets": [
+  {
+   "name": "action",
+   "role": "utility",
+   "kind": "multiclass",
+   "column": "action"
+  },
+  {
+   "name": "identity",
+   "role": "secret",
+   "kind": "multiclass",
+   "column": "subject"
+  }
+ ],
+ "groups": {
+  "source": "recording",
+  "camera": "camera",
+  "session": "session"
+ },
+ "split": {
+  "mode": "stratified",
+  "by": "identity",
+  "test_fraction": 0.25
+ },
+ "decode": {
+  "short_side": 112,
+  "max_long_side": 200,
+  "fps": 6.25,
+  "gray": "auto"
+ },
+ "meta": {
+  "source": "https://project.inria.fr/toyotasmarthome/",
+  "licence": "Toyota Motor Europe / Inria licence: academic research only; access by request form with an institutional e-mail (full licence PDF linked from the request page, not reviewed here). Faces are blurred in the release.",
+  "citation": "Das et al., Toyota Smarthome: Real-World Activities of Daily Living, ICCV 2019",
+  "suite": "public",
+  "regime": "real apartment, unscripted elderly (18 subjects, 60-80 years), 7 Kinect v1 cameras, faces already blurred",
+  "split_note": "every subject on both sides; a recording is one activity's clips within one camera's long video (p_v_c_activity), so consecutive clips of one activity never straddle the split; cross_camera holds out cameras (rooms, viewpoints) and cross_session holds out whole sessions p_v (identity on an unseen day). Making the whole long video the recording would empty cross_utility (see docs/public_suite.md)"
+ }
+}

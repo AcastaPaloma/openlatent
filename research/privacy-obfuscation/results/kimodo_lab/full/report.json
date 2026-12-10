@@ -1,0 +1,1845 @@
+{
+ "dataset": "kimodo_full",
+ "generated_from": [
+  "bdq_down32",
+  "bdq_down64",
+  "black",
+  "gray",
+  "motion_down8",
+  "pose",
+  "pose_canon",
+  "pose_canon_down4",
+  "pose_canon_fixed",
+  "pose_canon_fixed_dino",
+  "pose_canon_fixed_e24",
+  "pose_canon_fixed_s1",
+  "pose_canon_fixed_s2",
+  "pose_canon_fixedy",
+  "raw"
+ ],
+ "checks": [
+  {
+   "check": "measurable",
+   "secret": "identity",
+   "protocol": "within",
+   "ok": true,
+   "detail": "raw 100.0 vs baseline 6.2 (chance 6.2, task label alone 6.2)"
+  },
+  {
+   "check": "measurable",
+   "secret": "identity",
+   "protocol": "cross_utility",
+   "ok": true,
+   "detail": "raw 100.0 vs baseline 6.2 (chance 6.2, task label alone 6.2)"
+  },
+  {
+   "check": "measurable",
+   "secret": "identity",
+   "protocol": "hardest",
+   "ok": true,
+   "detail": "raw 96.9 vs baseline 6.2 (chance 6.2, task label alone 6.2)"
+  },
+  {
+   "check": "measurable",
+   "secret": "identity",
+   "protocol": "cross_take",
+   "ok": true,
+   "detail": "raw 100.0 vs baseline 6.2 (chance 6.2, task label alone 6.2)"
+  },
+  {
+   "check": "black control",
+   "secret": "identity",
+   "protocol": "within",
+   "ok": true,
+   "detail": "black frames 6.2 [2.1, 11.5] vs baseline 6.2"
+  }
+ ],
+ "baselines": {
+  "identity": {
+   "within": {
+    "chance": 6.25,
+    "label": 6.25,
+    "base": 6.25
+   },
+   "cross_utility": {
+    "chance": 6.25,
+    "label": 6.25,
+    "base": 6.25
+   },
+   "hardest": {
+    "chance": 6.25,
+    "label": 6.25,
+    "base": 6.25
+   },
+   "cross_take": {
+    "chance": 6.25,
+    "label": 6.25,
+    "base": 6.25
+   }
+  }
+ },
+ "scored": {
+  "bdq_down32": {
+   "utility": {
+    "score": 79.16666666666666,
+    "lo": 69.79166666666666,
+    "hi": 86.45833333333334,
+    "raw": 84.375,
+    "chance": 16.666666666666664,
+    "retention": 0.9230769230769228,
+    "retention_lo": 0.7846153846153844,
+    "retention_hi": 1.0307692307692309
+   },
+   "secrets": {
+    "identity": {
+     "within": {
+      "attacker": "retrained/r3d",
+      "score": 82.29166666666666,
+      "lo": 73.95833333333334,
+      "hi": 89.58333333333334,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.811111111111111,
+      "privacy": 0.188888888888889,
+      "privacy_lo": 0.11111111111111105,
+      "privacy_hi": 0.2777777777777777,
+      "attackers": {
+       "retrained/frame_r50": 47.92,
+       "retrained/r3d": 82.29,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 76.04166666666666
+     },
+     "cross_utility": {
+      "attacker": "retrained/r3d",
+      "score": 51.5625,
+      "lo": 42.96875,
+      "hi": 60.15625,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.48333333333333334,
+      "privacy": 0.5166666666666666,
+      "privacy_lo": 0.42500000000000004,
+      "privacy_hi": 0.6083333333333334,
+      "attackers": {
+       "retrained/frame_r50": 28.91,
+       "retrained/r3d": 51.56,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 45.3125
+     },
+     "hardest": {
+      "attacker": "retrained/r3d",
+      "score": 40.625,
+      "lo": 25.0,
+      "hi": 59.375,
+      "base": 6.25,
+      "raw": 96.875,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.3793103448275862,
+      "privacy": 0.6206896551724138,
+      "privacy_lo": 0.4137931034482759,
+      "privacy_hi": 0.7931034482758621,
+      "attackers": {
+       "retrained/frame_r50": 12.5,
+       "retrained/r3d": 40.62,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 34.375
+     },
+     "cross_take": {
+      "attacker": "retrained/r3d",
+      "score": 81.25,
+      "lo": 72.91666666666666,
+      "hi": 87.52604166666664,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.8,
+      "privacy": 0.19999999999999996,
+      "privacy_lo": 0.13305555555555582,
+      "privacy_hi": 0.288888888888889,
+      "attackers": {
+       "retrained/frame_r50": 54.17,
+       "retrained/r3d": 81.25,
+       "frozen/frame_r50": 5.21,
+       "frozen/r3d": 9.38
+      },
+      "frozen_understates_by": 71.875
+     }
+    }
+   },
+   "privacy": 0.188888888888889,
+   "privacy_worst_protocol": 0.188888888888889,
+   "pus": 31.360491929285182,
+   "f_lambda": 55.59829059829059,
+   "family": "learned pool",
+   "learned": true,
+   "minutes": 29.238080676396688
+  },
+  "bdq_down64": {
+   "utility": {
+    "score": 68.75,
+    "lo": 59.375,
+    "hi": 78.125,
+    "raw": 84.375,
+    "chance": 16.666666666666664,
+    "retention": 0.7692307692307692,
+    "retention_lo": 0.6307692307692307,
+    "retention_hi": 0.9076923076923076
+   },
+   "secrets": {
+    "identity": {
+     "within": {
+      "attacker": "retrained/r3d",
+      "score": 33.33333333333333,
+      "lo": 23.958333333333336,
+      "hi": 42.70833333333333,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.28888888888888886,
+      "privacy": 0.7111111111111111,
+      "privacy_lo": 0.6111111111111112,
+      "privacy_hi": 0.8111111111111111,
+      "attackers": {
+       "retrained/frame_r50": 15.62,
+       "retrained/r3d": 33.33,
+       "frozen/frame_r50": 4.17,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 27.08333333333333
+     },
+     "cross_utility": {
+      "attacker": "retrained/r3d",
+      "score": 21.875,
+      "lo": 14.84375,
+      "hi": 28.925781249999982,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.16666666666666666,
+      "privacy": 0.8333333333333334,
+      "privacy_lo": 0.7581250000000002,
+      "privacy_hi": 0.9083333333333333,
+      "attackers": {
+       "retrained/frame_r50": 18.75,
+       "retrained/r3d": 21.88,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 15.625
+     },
+     "hardest": {
+      "attacker": "retrained/r3d",
+      "score": 25.0,
+      "lo": 12.5,
+      "hi": 40.625,
+      "base": 6.25,
+      "raw": 96.875,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.20689655172413793,
+      "privacy": 0.7931034482758621,
+      "privacy_lo": 0.6206896551724138,
+      "privacy_hi": 0.9310344827586207,
+      "attackers": {
+       "retrained/frame_r50": 12.5,
+       "retrained/r3d": 25.0,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 18.75
+     },
+     "cross_take": {
+      "attacker": "retrained/r3d",
+      "score": 29.166666666666668,
+      "lo": 20.833333333333336,
+      "hi": 38.54166666666667,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.24444444444444446,
+      "privacy": 0.7555555555555555,
+      "privacy_lo": 0.6555555555555554,
+      "privacy_hi": 0.8444444444444444,
+      "attackers": {
+       "retrained/frame_r50": 15.62,
+       "retrained/r3d": 29.17,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 22.916666666666668
+     }
+    }
+   },
+   "privacy": 0.7111111111111111,
+   "privacy_worst_protocol": 0.7111111111111111,
+   "pus": 73.90300230946882,
+   "f_lambda": 74.01709401709402,
+   "family": "learned pool",
+   "learned": true,
+   "minutes": 27.027248787879945
+  },
+  "black": {
+   "utility": {
+    "score": 16.666666666666664,
+    "lo": 9.375,
+    "hi": 25.0,
+    "raw": 84.375,
+    "chance": 16.666666666666664,
+    "retention": 0.0,
+    "retention_lo": -0.10769230769230764,
+    "retention_hi": 0.1230769230769231
+   },
+   "secrets": {
+    "identity": {
+     "within": {
+      "attacker": "retrained/frame_r50",
+      "score": 6.25,
+      "lo": 2.083333333333333,
+      "hi": 11.458333333333332,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.0,
+      "privacy": 1.0,
+      "privacy_lo": 0.9444444444444444,
+      "privacy_hi": 1.0,
+      "attackers": {
+       "retrained/frame_r50": 6.25,
+       "retrained/r3d": 6.25,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 0.0
+     },
+     "cross_utility": {
+      "attacker": "retrained/frame_r50",
+      "score": 6.25,
+      "lo": 2.34375,
+      "hi": 10.15625,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.0,
+      "privacy": 1.0,
+      "privacy_lo": 0.9583333333333334,
+      "privacy_hi": 1.0,
+      "attackers": {
+       "retrained/frame_r50": 6.25,
+       "retrained/r3d": 6.25,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 0.0
+     },
+     "hardest": {
+      "attacker": "retrained/frame_r50",
+      "score": 6.25,
+      "lo": 0.0,
+      "hi": 15.625,
+      "base": 6.25,
+      "raw": 96.875,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.0,
+      "privacy": 1.0,
+      "privacy_lo": 0.896551724137931,
+      "privacy_hi": 1.0,
+      "attackers": {
+       "retrained/frame_r50": 6.25,
+       "retrained/r3d": 6.25,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 0.0
+     },
+     "cross_take": {
+      "attacker": "retrained/frame_r50",
+      "score": 6.25,
+      "lo": 2.083333333333333,
+      "hi": 11.458333333333332,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.0,
+      "privacy": 1.0,
+      "privacy_lo": 0.9444444444444444,
+      "privacy_hi": 1.0,
+      "attackers": {
+       "retrained/frame_r50": 6.25,
+       "retrained/r3d": 6.25,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 0.0
+     }
+    }
+   },
+   "privacy": 1.0,
+   "privacy_worst_protocol": 1.0,
+   "pus": 0.0,
+   "f_lambda": 50.0,
+   "family": "control",
+   "learned": false,
+   "minutes": 25.651220417022706
+  },
+  "gray": {
+   "utility": {
+    "score": 81.25,
+    "lo": 72.91666666666666,
+    "hi": 88.54166666666666,
+    "raw": 84.375,
+    "chance": 16.666666666666664,
+    "retention": 0.9538461538461539,
+    "retention_lo": 0.8307692307692306,
+    "retention_hi": 1.0615384615384613
+   },
+   "secrets": {
+    "identity": {
+     "within": {
+      "attacker": "retrained/frame_r50",
+      "score": 100.0,
+      "lo": 100.0,
+      "hi": 100.0,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 1.0,
+      "privacy": 0.0,
+      "privacy_lo": 0.0,
+      "privacy_hi": 0.0,
+      "attackers": {
+       "retrained/frame_r50": 100.0,
+       "retrained/r3d": 98.96,
+       "retrained/skeleton": 46.88,
+       "frozen/frame_r50": 17.71,
+       "frozen/r3d": 23.96
+      },
+      "frozen_understates_by": 76.04166666666666
+     },
+     "cross_utility": {
+      "attacker": "retrained/frame_r50",
+      "score": 94.53125,
+      "lo": 90.625,
+      "hi": 98.4375,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.9416666666666667,
+      "privacy": 0.05833333333333335,
+      "privacy_lo": 0.01666666666666672,
+      "privacy_hi": 0.09999999999999998,
+      "attackers": {
+       "retrained/frame_r50": 94.53,
+       "retrained/r3d": 89.06,
+       "retrained/skeleton": 32.03,
+       "frozen/frame_r50": 28.91,
+       "frozen/r3d": 27.34
+      },
+      "frozen_understates_by": 65.625
+     },
+     "hardest": {
+      "attacker": "retrained/frame_r50",
+      "score": 84.375,
+      "lo": 71.875,
+      "hi": 96.875,
+      "base": 6.25,
+      "raw": 96.875,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.8620689655172413,
+      "privacy": 0.13793103448275867,
+      "privacy_lo": 0.0,
+      "privacy_hi": 0.27586206896551724,
+      "attackers": {
+       "retrained/frame_r50": 84.38,
+       "retrained/r3d": 84.38,
+       "retrained/skeleton": 31.25,
+       "frozen/frame_r50": 15.62,
+       "frozen/r3d": 34.38
+      },
+      "frozen_understates_by": 50.0
+     },
+     "cross_take": {
+      "attacker": "retrained/r3d",
+      "score": 98.95833333333334,
+      "lo": 96.875,
+      "hi": 100.0,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.988888888888889,
+      "privacy": 0.01111111111111096,
+      "privacy_lo": 0.0,
+      "privacy_hi": 0.033333333333333326,
+      "attackers": {
+       "retrained/frame_r50": 97.92,
+       "retrained/r3d": 98.96,
+       "retrained/skeleton": 46.88,
+       "frozen/frame_r50": 36.46,
+       "frozen/r3d": 25.0
+      },
+      "frozen_understates_by": 62.500000000000014
+     }
+    }
+   },
+   "privacy": 0.0,
+   "privacy_worst_protocol": 0.0,
+   "pus": 0.0,
+   "f_lambda": 47.69230769230769,
+   "family": "colour removal",
+   "learned": false,
+   "minutes": 46.129867609341936
+  },
+  "motion_down8": {
+   "utility": {
+    "score": 84.375,
+    "lo": 77.08333333333334,
+    "hi": 91.66666666666666,
+    "raw": 84.375,
+    "chance": 16.666666666666664,
+    "retention": 1.0,
+    "retention_lo": 0.8923076923076924,
+    "retention_hi": 1.1076923076923075
+   },
+   "secrets": {
+    "identity": {
+     "within": {
+      "attacker": "retrained/r3d",
+      "score": 100.0,
+      "lo": 100.0,
+      "hi": 100.0,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 1.0,
+      "privacy": 0.0,
+      "privacy_lo": 0.0,
+      "privacy_hi": 0.0,
+      "attackers": {
+       "retrained/frame_r50": 90.62,
+       "retrained/r3d": 100.0,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 93.75
+     },
+     "cross_utility": {
+      "attacker": "retrained/r3d",
+      "score": 80.46875,
+      "lo": 73.4375,
+      "hi": 86.71875,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.7916666666666666,
+      "privacy": 0.20833333333333337,
+      "privacy_lo": 0.14166666666666672,
+      "privacy_hi": 0.2833333333333333,
+      "attackers": {
+       "retrained/frame_r50": 60.94,
+       "retrained/r3d": 80.47,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 7.03
+      },
+      "frozen_understates_by": 73.4375
+     },
+     "hardest": {
+      "attacker": "retrained/r3d",
+      "score": 81.25,
+      "lo": 68.75,
+      "hi": 93.75,
+      "base": 6.25,
+      "raw": 96.875,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.8275862068965517,
+      "privacy": 0.1724137931034483,
+      "privacy_lo": 0.03448275862068961,
+      "privacy_hi": 0.31034482758620685,
+      "attackers": {
+       "retrained/frame_r50": 53.12,
+       "retrained/r3d": 81.25,
+       "frozen/frame_r50": 9.38,
+       "frozen/r3d": 9.38
+      },
+      "frozen_understates_by": 71.875
+     },
+     "cross_take": {
+      "attacker": "retrained/r3d",
+      "score": 100.0,
+      "lo": 100.0,
+      "hi": 100.0,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 1.0,
+      "privacy": 0.0,
+      "privacy_lo": 0.0,
+      "privacy_hi": 0.0,
+      "attackers": {
+       "retrained/frame_r50": 89.58,
+       "retrained/r3d": 100.0,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 93.75
+     }
+    }
+   },
+   "privacy": 0.0,
+   "privacy_worst_protocol": 0.0,
+   "pus": 0.0,
+   "f_lambda": 50.0,
+   "family": "fixed motion map",
+   "learned": false,
+   "minutes": 20.753769075870515
+  },
+  "pose": {
+   "utility": {
+    "score": 86.45833333333334,
+    "lo": 80.20833333333334,
+    "hi": 92.70833333333334,
+    "raw": 84.375,
+    "chance": 16.666666666666664,
+    "retention": 1.0307692307692309,
+    "retention_lo": 0.9384615384615385,
+    "retention_hi": 1.1230769230769233
+   },
+   "secrets": {
+    "identity": {
+     "within": {
+      "attacker": "retrained/r3d",
+      "score": 73.95833333333334,
+      "lo": 64.58333333333334,
+      "hi": 82.29166666666666,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.7222222222222223,
+      "privacy": 0.2777777777777777,
+      "privacy_lo": 0.188888888888889,
+      "privacy_hi": 0.37777777777777766,
+      "attackers": {
+       "retrained/frame_r50": 34.38,
+       "retrained/r3d": 73.96,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 67.70833333333334
+     },
+     "cross_utility": {
+      "attacker": "retrained/r3d",
+      "score": 36.71875,
+      "lo": 28.125,
+      "hi": 45.3125,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.325,
+      "privacy": 0.675,
+      "privacy_lo": 0.5833333333333333,
+      "privacy_hi": 0.7666666666666666,
+      "attackers": {
+       "retrained/frame_r50": 25.0,
+       "retrained/r3d": 36.72,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 8.59
+      },
+      "frozen_understates_by": 28.125
+     },
+     "hardest": {
+      "attacker": "retrained/r3d",
+      "score": 37.5,
+      "lo": 21.875,
+      "hi": 53.125,
+      "base": 6.25,
+      "raw": 96.875,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.3448275862068966,
+      "privacy": 0.6551724137931034,
+      "privacy_lo": 0.48275862068965514,
+      "privacy_hi": 0.8275862068965517,
+      "attackers": {
+       "retrained/frame_r50": 25.0,
+       "retrained/r3d": 37.5,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 9.38
+      },
+      "frozen_understates_by": 28.125
+     },
+     "cross_take": {
+      "attacker": "retrained/r3d",
+      "score": 76.04166666666666,
+      "lo": 67.70833333333334,
+      "hi": 84.375,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.7444444444444444,
+      "privacy": 0.25555555555555565,
+      "privacy_lo": 0.16666666666666663,
+      "privacy_hi": 0.34444444444444433,
+      "attackers": {
+       "retrained/frame_r50": 37.5,
+       "retrained/r3d": 76.04,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 69.79166666666666
+     }
+    }
+   },
+   "privacy": 0.2777777777777777,
+   "privacy_worst_protocol": 0.25555555555555565,
+   "pus": 43.478260869565204,
+   "f_lambda": 63.888888888888886,
+   "family": "stick figure",
+   "learned": false,
+   "minutes": 30.782914360364277
+  },
+  "pose_canon": {
+   "utility": {
+    "score": 82.29166666666666,
+    "lo": 73.95833333333334,
+    "hi": 89.58333333333334,
+    "raw": 84.375,
+    "chance": 16.666666666666664,
+    "retention": 0.9692307692307691,
+    "retention_lo": 0.8461538461538463,
+    "retention_hi": 1.076923076923077
+   },
+   "secrets": {
+    "identity": {
+     "within": {
+      "attacker": "retrained/r3d",
+      "score": 51.041666666666664,
+      "lo": 40.625,
+      "hi": 60.416666666666664,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.47777777777777775,
+      "privacy": 0.5222222222222223,
+      "privacy_lo": 0.4222222222222223,
+      "privacy_hi": 0.6333333333333333,
+      "attackers": {
+       "retrained/frame_r50": 28.12,
+       "retrained/r3d": 51.04,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 44.791666666666664
+     },
+     "cross_utility": {
+      "attacker": "retrained/frame_r50",
+      "score": 42.1875,
+      "lo": 33.59375,
+      "hi": 50.019531249999986,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.38333333333333336,
+      "privacy": 0.6166666666666667,
+      "privacy_lo": 0.5331250000000001,
+      "privacy_hi": 0.7083333333333333,
+      "attackers": {
+       "retrained/frame_r50": 42.19,
+       "retrained/r3d": 32.81,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 35.9375
+     },
+     "hardest": {
+      "attacker": "retrained/r3d",
+      "score": 31.25,
+      "lo": 15.625,
+      "hi": 46.875,
+      "base": 6.25,
+      "raw": 96.875,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.27586206896551724,
+      "privacy": 0.7241379310344828,
+      "privacy_lo": 0.5517241379310345,
+      "privacy_hi": 0.896551724137931,
+      "attackers": {
+       "retrained/frame_r50": 25.0,
+       "retrained/r3d": 31.25,
+       "frozen/frame_r50": 9.38,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 21.875
+     },
+     "cross_take": {
+      "attacker": "retrained/r3d",
+      "score": 47.91666666666667,
+      "lo": 37.5,
+      "hi": 57.291666666666664,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.4444444444444445,
+      "privacy": 0.5555555555555556,
+      "privacy_lo": 0.4555555555555556,
+      "privacy_hi": 0.6666666666666667,
+      "attackers": {
+       "retrained/frame_r50": 31.25,
+       "retrained/r3d": 47.92,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 41.66666666666667
+     }
+    }
+   },
+   "privacy": 0.5222222222222223,
+   "privacy_worst_protocol": 0.5222222222222223,
+   "pus": 67.87392550143267,
+   "f_lambda": 74.57264957264957,
+   "family": "canonical stick figure",
+   "learned": false,
+   "minutes": 40.496212458610536
+  },
+  "pose_canon_down4": {
+   "utility": {
+    "score": 77.08333333333334,
+    "lo": 67.70833333333334,
+    "hi": 84.375,
+    "raw": 84.375,
+    "chance": 16.666666666666664,
+    "retention": 0.8923076923076924,
+    "retention_lo": 0.7538461538461539,
+    "retention_hi": 1.0
+   },
+   "secrets": {
+    "identity": {
+     "within": {
+      "attacker": "retrained/r3d",
+      "score": 40.625,
+      "lo": 31.25,
+      "hi": 50.0,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.36666666666666664,
+      "privacy": 0.6333333333333333,
+      "privacy_lo": 0.5333333333333333,
+      "privacy_hi": 0.7333333333333334,
+      "attackers": {
+       "retrained/frame_r50": 29.17,
+       "retrained/r3d": 40.62,
+       "retrained/skeleton": 6.25,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 34.375
+     },
+     "cross_utility": {
+      "attacker": "retrained/r3d",
+      "score": 34.375,
+      "lo": 26.5625,
+      "hi": 42.1875,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.3,
+      "privacy": 0.7,
+      "privacy_lo": 0.6166666666666667,
+      "privacy_hi": 0.7833333333333333,
+      "attackers": {
+       "retrained/frame_r50": 25.78,
+       "retrained/r3d": 34.38,
+       "retrained/skeleton": 7.03,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 28.125
+     },
+     "hardest": {
+      "attacker": "retrained/r3d",
+      "score": 28.125,
+      "lo": 12.5,
+      "hi": 43.75,
+      "base": 6.25,
+      "raw": 96.875,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.2413793103448276,
+      "privacy": 0.7586206896551724,
+      "privacy_lo": 0.5862068965517242,
+      "privacy_hi": 0.9310344827586207,
+      "attackers": {
+       "retrained/frame_r50": 18.75,
+       "retrained/r3d": 28.12,
+       "retrained/skeleton": 12.5,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 21.875
+     },
+     "cross_take": {
+      "attacker": "retrained/r3d",
+      "score": 46.875,
+      "lo": 36.45833333333333,
+      "hi": 56.25,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.43333333333333335,
+      "privacy": 0.5666666666666667,
+      "privacy_lo": 0.4666666666666667,
+      "privacy_hi": 0.6777777777777778,
+      "attackers": {
+       "retrained/frame_r50": 34.38,
+       "retrained/r3d": 46.88,
+       "retrained/skeleton": 6.25,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 40.625
+     }
+    }
+   },
+   "privacy": 0.6333333333333333,
+   "privacy_worst_protocol": 0.5666666666666667,
+   "pus": 74.08403361344538,
+   "f_lambda": 76.28205128205127,
+   "family": "canonical stick figure",
+   "learned": false,
+   "minutes": 33.725662751992544
+  },
+  "pose_canon_fixed": {
+   "utility": {
+    "score": 81.25,
+    "lo": 72.91666666666666,
+    "hi": 88.54166666666666,
+    "raw": 84.375,
+    "chance": 16.666666666666664,
+    "retention": 0.9538461538461539,
+    "retention_lo": 0.8307692307692306,
+    "retention_hi": 1.0615384615384613
+   },
+   "secrets": {
+    "identity": {
+     "within": {
+      "attacker": "retrained/r3d",
+      "score": 21.875,
+      "lo": 14.583333333333334,
+      "hi": 30.234374999999975,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.16666666666666666,
+      "privacy": 0.8333333333333334,
+      "privacy_lo": 0.7441666666666669,
+      "privacy_hi": 0.9111111111111111,
+      "attackers": {
+       "retrained/frame_r50": 13.54,
+       "retrained/r3d": 21.88,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 15.625
+     },
+     "cross_utility": {
+      "attacker": "retrained/r3d",
+      "score": 22.65625,
+      "lo": 15.625,
+      "hi": 29.6875,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.175,
+      "privacy": 0.825,
+      "privacy_lo": 0.75,
+      "privacy_hi": 0.9,
+      "attackers": {
+       "retrained/frame_r50": 10.16,
+       "retrained/r3d": 22.66,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 16.40625
+     },
+     "hardest": {
+      "attacker": "retrained/r3d",
+      "score": 21.875,
+      "lo": 9.375,
+      "hi": 37.5,
+      "base": 6.25,
+      "raw": 96.875,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.1724137931034483,
+      "privacy": 0.8275862068965517,
+      "privacy_lo": 0.6551724137931034,
+      "privacy_hi": 0.9655172413793104,
+      "attackers": {
+       "retrained/frame_r50": 15.62,
+       "retrained/r3d": 21.88,
+       "frozen/frame_r50": 9.38,
+       "frozen/r3d": 9.38
+      },
+      "frozen_understates_by": 12.5
+     },
+     "cross_take": {
+      "attacker": "retrained/r3d",
+      "score": 31.25,
+      "lo": 21.875,
+      "hi": 40.625,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.26666666666666666,
+      "privacy": 0.7333333333333334,
+      "privacy_lo": 0.6333333333333333,
+      "privacy_hi": 0.8333333333333334,
+      "attackers": {
+       "retrained/frame_r50": 15.62,
+       "retrained/r3d": 31.25,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 25.0
+     }
+    }
+   },
+   "privacy": 0.8333333333333334,
+   "privacy_worst_protocol": 0.7333333333333334,
+   "pus": 88.95265423242469,
+   "f_lambda": 89.35897435897436,
+   "family": "canonical stick figure, re-anchored",
+   "learned": false,
+   "minutes": 27.299490328629812
+  },
+  "pose_canon_fixed_dino": {
+   "utility": {
+    "score": 81.25,
+    "lo": 72.91666666666666,
+    "hi": 88.54166666666666,
+    "raw": 84.375,
+    "chance": 16.666666666666664,
+    "retention": 0.9538461538461539,
+    "retention_lo": 0.8307692307692306,
+    "retention_hi": 1.0615384615384613
+   },
+   "secrets": {
+    "identity": {
+     "within": {
+      "attacker": "retrained/frame_dino_ft",
+      "score": 15.625,
+      "lo": 8.333333333333332,
+      "hi": 22.916666666666664,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.1,
+      "privacy": 0.9,
+      "privacy_lo": 0.8222222222222222,
+      "privacy_hi": 0.9777777777777777,
+      "attackers": {
+       "retrained/frame_dino_probe": 14.58,
+       "retrained/frame_dino_ft": 15.62
+      }
+     },
+     "cross_utility": {
+      "attacker": "retrained/frame_dino_probe",
+      "score": 16.40625,
+      "lo": 10.15625,
+      "hi": 22.65625,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.10833333333333334,
+      "privacy": 0.8916666666666666,
+      "privacy_lo": 0.825,
+      "privacy_hi": 0.9583333333333334,
+      "attackers": {
+       "retrained/frame_dino_probe": 16.41,
+       "retrained/frame_dino_ft": 8.59
+      }
+     },
+     "hardest": {
+      "attacker": "retrained/frame_dino_probe",
+      "score": 12.5,
+      "lo": 3.125,
+      "hi": 25.0,
+      "base": 6.25,
+      "raw": 96.875,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.06896551724137931,
+      "privacy": 0.9310344827586207,
+      "privacy_lo": 0.7931034482758621,
+      "privacy_hi": 1.0,
+      "attackers": {
+       "retrained/frame_dino_probe": 12.5,
+       "retrained/frame_dino_ft": 6.25
+      }
+     },
+     "cross_take": {
+      "attacker": "retrained/frame_dino_ft",
+      "score": 28.125,
+      "lo": 18.75,
+      "hi": 37.5,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.23333333333333334,
+      "privacy": 0.7666666666666666,
+      "privacy_lo": 0.6666666666666667,
+      "privacy_hi": 0.8666666666666667,
+      "attackers": {
+       "retrained/frame_dino_probe": 13.54,
+       "retrained/frame_dino_ft": 28.12
+      }
+     }
+    }
+   },
+   "privacy": 0.9,
+   "privacy_worst_protocol": 0.7666666666666666,
+   "pus": 92.61410788381743,
+   "f_lambda": 92.6923076923077,
+   "family": "canonical stick figure, re-anchored",
+   "learned": false,
+   "minutes": 31.30980750719706
+  },
+  "pose_canon_fixed_e24": {
+   "utility": {
+    "score": 77.08333333333334,
+    "lo": 68.75,
+    "hi": 84.40104166666664,
+    "raw": 84.375,
+    "chance": 16.666666666666664,
+    "retention": 0.8923076923076924,
+    "retention_lo": 0.7692307692307692,
+    "retention_hi": 1.0003846153846148
+   },
+   "secrets": {
+    "identity": {
+     "within": {
+      "attacker": "retrained/r3d",
+      "score": 21.875,
+      "lo": 13.541666666666666,
+      "hi": 31.25,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.16666666666666666,
+      "privacy": 0.8333333333333334,
+      "privacy_lo": 0.7333333333333334,
+      "privacy_hi": 0.9222222222222223,
+      "attackers": {
+       "retrained/frame_r50": 15.62,
+       "retrained/r3d": 21.88,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 15.625
+     },
+     "cross_utility": {
+      "attacker": "retrained/r3d",
+      "score": 18.75,
+      "lo": 11.71875,
+      "hi": 25.78125,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.13333333333333333,
+      "privacy": 0.8666666666666667,
+      "privacy_lo": 0.7916666666666666,
+      "privacy_hi": 0.9416666666666667,
+      "attackers": {
+       "retrained/frame_r50": 13.28,
+       "retrained/r3d": 18.75,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 12.5
+     },
+     "hardest": {
+      "attacker": "retrained/r3d",
+      "score": 25.0,
+      "lo": 12.5,
+      "hi": 40.625,
+      "base": 6.25,
+      "raw": 96.875,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.20689655172413793,
+      "privacy": 0.7931034482758621,
+      "privacy_lo": 0.6206896551724138,
+      "privacy_hi": 0.9310344827586207,
+      "attackers": {
+       "retrained/frame_r50": 9.38,
+       "retrained/r3d": 25.0,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 18.75
+     },
+     "cross_take": {
+      "attacker": "retrained/r3d",
+      "score": 23.958333333333336,
+      "lo": 15.625,
+      "hi": 32.29166666666667,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.1888888888888889,
+      "privacy": 0.8111111111111111,
+      "privacy_lo": 0.7222222222222221,
+      "privacy_hi": 0.9,
+      "attackers": {
+       "retrained/frame_r50": 13.54,
+       "retrained/r3d": 23.96,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 17.708333333333336
+     }
+    }
+   },
+   "privacy": 0.8333333333333334,
+   "privacy_worst_protocol": 0.7931034482758621,
+   "pus": 86.1812778603269,
+   "f_lambda": 86.28205128205128,
+   "family": "canonical stick figure, re-anchored",
+   "learned": false,
+   "minutes": 50.97098100185394
+  },
+  "pose_canon_fixed_s1": {
+   "utility": {
+    "score": 80.20833333333334,
+    "lo": 71.875,
+    "hi": 87.5,
+    "raw": 84.375,
+    "chance": 16.666666666666664,
+    "retention": 0.9384615384615385,
+    "retention_lo": 0.8153846153846153,
+    "retention_hi": 1.0461538461538462
+   },
+   "secrets": {
+    "identity": {
+     "within": {
+      "attacker": "retrained/r3d",
+      "score": 19.791666666666664,
+      "lo": 12.5,
+      "hi": 27.083333333333332,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.14444444444444443,
+      "privacy": 0.8555555555555556,
+      "privacy_lo": 0.7777777777777778,
+      "privacy_hi": 0.9333333333333333,
+      "attackers": {
+       "retrained/frame_r50": 16.67,
+       "retrained/r3d": 19.79,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 13.541666666666664
+     },
+     "cross_utility": {
+      "attacker": "retrained/r3d",
+      "score": 14.84375,
+      "lo": 8.59375,
+      "hi": 21.09375,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.09166666666666666,
+      "privacy": 0.9083333333333333,
+      "privacy_lo": 0.8416666666666667,
+      "privacy_hi": 0.975,
+      "attackers": {
+       "retrained/frame_r50": 12.5,
+       "retrained/r3d": 14.84,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 4.69
+      },
+      "frozen_understates_by": 8.59375
+     },
+     "hardest": {
+      "attacker": "retrained/r3d",
+      "score": 25.0,
+      "lo": 12.5,
+      "hi": 40.625,
+      "base": 6.25,
+      "raw": 96.875,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.20689655172413793,
+      "privacy": 0.7931034482758621,
+      "privacy_lo": 0.6206896551724138,
+      "privacy_hi": 0.9310344827586207,
+      "attackers": {
+       "retrained/frame_r50": 15.62,
+       "retrained/r3d": 25.0,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 18.75
+     },
+     "cross_take": {
+      "attacker": "retrained/r3d",
+      "score": 22.916666666666664,
+      "lo": 14.583333333333334,
+      "hi": 31.25,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.17777777777777776,
+      "privacy": 0.8222222222222222,
+      "privacy_lo": 0.7333333333333334,
+      "privacy_hi": 0.9111111111111111,
+      "attackers": {
+       "retrained/frame_r50": 18.75,
+       "retrained/r3d": 22.92,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 16.666666666666664
+     }
+    }
+   },
+   "privacy": 0.8555555555555556,
+   "privacy_worst_protocol": 0.7931034482758621,
+   "pus": 89.50929013816103,
+   "f_lambda": 89.7008547008547,
+   "family": "canonical stick figure, re-anchored",
+   "learned": false,
+   "minutes": 53.00512400865555
+  },
+  "pose_canon_fixed_s2": {
+   "utility": {
+    "score": 79.16666666666666,
+    "lo": 70.83333333333334,
+    "hi": 86.45833333333334,
+    "raw": 84.375,
+    "chance": 16.666666666666664,
+    "retention": 0.9230769230769228,
+    "retention_lo": 0.8,
+    "retention_hi": 1.0307692307692309
+   },
+   "secrets": {
+    "identity": {
+     "within": {
+      "attacker": "retrained/r3d",
+      "score": 25.0,
+      "lo": 16.666666666666664,
+      "hi": 34.375,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.2,
+      "privacy": 0.8,
+      "privacy_lo": 0.7,
+      "privacy_hi": 0.888888888888889,
+      "attackers": {
+       "retrained/frame_r50": 17.71,
+       "retrained/r3d": 25.0,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 18.75
+     },
+     "cross_utility": {
+      "attacker": "retrained/r3d",
+      "score": 14.84375,
+      "lo": 8.59375,
+      "hi": 21.09375,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.09166666666666666,
+      "privacy": 0.9083333333333333,
+      "privacy_lo": 0.8416666666666667,
+      "privacy_hi": 0.975,
+      "attackers": {
+       "retrained/frame_r50": 4.69,
+       "retrained/r3d": 14.84,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 8.59375
+     },
+     "hardest": {
+      "attacker": "retrained/r3d",
+      "score": 15.625,
+      "lo": 6.25,
+      "hi": 28.125,
+      "base": 6.25,
+      "raw": 96.875,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.10344827586206896,
+      "privacy": 0.896551724137931,
+      "privacy_lo": 0.7586206896551724,
+      "privacy_hi": 1.0,
+      "attackers": {
+       "retrained/frame_r50": 12.5,
+       "retrained/r3d": 15.62,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 9.375
+     },
+     "cross_take": {
+      "attacker": "retrained/r3d",
+      "score": 23.958333333333336,
+      "lo": 15.625,
+      "hi": 33.33333333333333,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.1888888888888889,
+      "privacy": 0.8111111111111111,
+      "privacy_lo": 0.7111111111111111,
+      "privacy_hi": 0.9,
+      "attackers": {
+       "retrained/frame_r50": 12.5,
+       "retrained/r3d": 23.96,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 17.708333333333336
+     }
+    }
+   },
+   "privacy": 0.8,
+   "privacy_worst_protocol": 0.8,
+   "pus": 85.71428571428571,
+   "f_lambda": 86.15384615384613,
+   "family": "canonical stick figure, re-anchored",
+   "learned": false,
+   "minutes": 52.94984060525894
+  },
+  "pose_canon_fixedy": {
+   "utility": {
+    "score": 82.29166666666666,
+    "lo": 73.95833333333334,
+    "hi": 89.58333333333334,
+    "raw": 84.375,
+    "chance": 16.666666666666664,
+    "retention": 0.9692307692307691,
+    "retention_lo": 0.8461538461538463,
+    "retention_hi": 1.076923076923077
+   },
+   "secrets": {
+    "identity": {
+     "within": {
+      "attacker": "retrained/r3d",
+      "score": 25.0,
+      "lo": 16.666666666666664,
+      "hi": 33.33333333333333,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.2,
+      "privacy": 0.8,
+      "privacy_lo": 0.7111111111111111,
+      "privacy_hi": 0.888888888888889,
+      "attackers": {
+       "retrained/frame_r50": 9.38,
+       "retrained/r3d": 25.0,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 18.75
+     },
+     "cross_utility": {
+      "attacker": "retrained/r3d",
+      "score": 23.4375,
+      "lo": 16.40625,
+      "hi": 30.46875,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.18333333333333332,
+      "privacy": 0.8166666666666667,
+      "privacy_lo": 0.7416666666666667,
+      "privacy_hi": 0.8916666666666666,
+      "attackers": {
+       "retrained/frame_r50": 9.38,
+       "retrained/r3d": 23.44,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 17.1875
+     },
+     "hardest": {
+      "attacker": "retrained/r3d",
+      "score": 21.875,
+      "lo": 9.375,
+      "hi": 37.5,
+      "base": 6.25,
+      "raw": 96.875,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.1724137931034483,
+      "privacy": 0.8275862068965517,
+      "privacy_lo": 0.6551724137931034,
+      "privacy_hi": 0.9655172413793104,
+      "attackers": {
+       "retrained/frame_r50": 3.12,
+       "retrained/r3d": 21.88,
+       "frozen/frame_r50": 9.38,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 12.5
+     },
+     "cross_take": {
+      "attacker": "retrained/r3d",
+      "score": 27.083333333333332,
+      "lo": 17.708333333333336,
+      "hi": 36.45833333333333,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 0.2222222222222222,
+      "privacy": 0.7777777777777778,
+      "privacy_lo": 0.6777777777777778,
+      "privacy_hi": 0.8777777777777778,
+      "attackers": {
+       "retrained/frame_r50": 14.58,
+       "retrained/r3d": 27.08,
+       "frozen/frame_r50": 6.25,
+       "frozen/r3d": 6.25
+      },
+      "frozen_understates_by": 20.833333333333332
+     }
+    }
+   },
+   "privacy": 0.8,
+   "privacy_worst_protocol": 0.7777777777777778,
+   "pus": 87.65217391304347,
+   "f_lambda": 88.46153846153845,
+   "family": "canonical stick figure, re-anchored",
+   "learned": false,
+   "minutes": 22.83691788117091
+  },
+  "raw": {
+   "utility": {
+    "score": 84.375,
+    "lo": 77.08333333333334,
+    "hi": 90.625,
+    "raw": 84.375,
+    "chance": 16.666666666666664,
+    "retention": 1.0,
+    "retention_lo": 0.8923076923076924,
+    "retention_hi": 1.0923076923076922
+   },
+   "secrets": {
+    "identity": {
+     "within": {
+      "attacker": "retrained/frame_r50",
+      "score": 100.0,
+      "lo": 100.0,
+      "hi": 100.0,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 1.0,
+      "privacy": 0.0,
+      "privacy_lo": 0.0,
+      "privacy_hi": 0.0,
+      "attackers": {
+       "retrained/frame_r50": 100.0,
+       "retrained/r3d": 100.0,
+       "retrained/skeleton": 54.17
+      }
+     },
+     "cross_utility": {
+      "attacker": "retrained/frame_r50",
+      "score": 100.0,
+      "lo": 100.0,
+      "hi": 100.0,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 1.0,
+      "privacy": 0.0,
+      "privacy_lo": 0.0,
+      "privacy_hi": 0.0,
+      "attackers": {
+       "retrained/frame_r50": 100.0,
+       "retrained/r3d": 99.22,
+       "retrained/skeleton": 32.81
+      }
+     },
+     "hardest": {
+      "attacker": "retrained/frame_r50",
+      "score": 96.875,
+      "lo": 90.625,
+      "hi": 100.0,
+      "base": 6.25,
+      "raw": 96.875,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 1.0,
+      "privacy": 0.0,
+      "privacy_lo": 0.0,
+      "privacy_hi": 0.06896551724137934,
+      "attackers": {
+       "retrained/frame_r50": 96.88,
+       "retrained/r3d": 96.88,
+       "retrained/skeleton": 40.62
+      }
+     },
+     "cross_take": {
+      "attacker": "retrained/frame_r50",
+      "score": 100.0,
+      "lo": 100.0,
+      "hi": 100.0,
+      "base": 6.25,
+      "raw": 100.0,
+      "chance": 6.25,
+      "label_only": 6.25,
+      "leakage": 1.0,
+      "privacy": 0.0,
+      "privacy_lo": 0.0,
+      "privacy_hi": 0.0,
+      "attackers": {
+       "retrained/frame_r50": 100.0,
+       "retrained/r3d": 100.0,
+       "retrained/skeleton": 53.12
+      }
+     }
+    }
+   },
+   "privacy": 0.0,
+   "privacy_worst_protocol": 0.0,
+   "pus": 0.0,
+   "f_lambda": 50.0,
+   "family": "reference",
+   "learned": false,
+   "minutes": 18.85763407945633
+  }
+ },
+ "frontier": [
+  "pose",
+  "pose_canon_fixed",
+  "pose_canon_fixedy"
+ ],
+ "hypervolume": 0.8157264957264957,
+ "recommendation": {
+  "best": "pose_canon_fixed",
+  "privacy_first": "pose_canon_fixed",
+  "utility_first": "pose_canon",
+  "robustness": [
+   "pose_canon_fixed_dino",
+   "pose_canon_fixed_e24",
+   "pose_canon_fixed_s1",
+   "pose_canon_fixed_s2"
+  ],
+  "certified_privacy": 0.8,
+  "certified_utility": 0.8923076923076924
+ },
+ "screen": {
+  "raw": {
+   "minutes": 0.30964324871699017
+  },
+  "black": {
+   "minutes": 0.3004870772361755,
+   "utility": 0.0,
+   "privacy": 1.0,
+   "pus": 0.0
+  },
+  "gray": {
+   "minutes": 0.3615569194157918,
+   "utility": 0.9692307692307691,
+   "privacy": 0.08988764044943831,
+   "pus": 16.451770850334604
+  },
+  "blur4": {
+   "minutes": 0.3332130670547485,
+   "utility": 0.9076923076923076,
+   "privacy": 0.022471910112359605,
+   "pus": 4.385801895558457
+  },
+  "blur8": {
+   "minutes": 0.28325334390004475,
+   "utility": 0.8769230769230767,
+   "privacy": 0.0,
+   "pus": 0.0
+  },
+  "blur16": {
+   "minutes": 0.3505430499712626,
+   "utility": 0.6307692307692307,
+   "privacy": 0.056179775280899014,
+   "pus": 10.317060895822872
+  },
+  "down4": {
+   "minutes": 0.30047541856765747,
+   "utility": 0.9692307692307691,
+   "privacy": 0.0,
+   "pus": 0.0
+  },
+  "down8": {
+   "minutes": 0.2789163510004679,
+   "utility": 0.8153846153846153,
+   "privacy": 0.0,
+   "pus": 0.0
+  },
+  "down16": {
+   "minutes": 0.27956361770629884,
+   "utility": 0.8307692307692306,
+   "privacy": 0.022471910112359605,
+   "pus": 4.376012965964354
+  },
+  "down32": {
+   "minutes": 0.2893597841262817,
+   "utility": 0.5692307692307692,
+   "privacy": 0.1348314606741573,
+   "pus": 21.802111465750063
+  },
+  "down64": {
+   "minutes": 0.29273096720377606,
+   "utility": 0.33846153846153837,
+   "privacy": 0.8426966292134832,
+   "pus": 48.29503878237963
+  },
+  "personbox_black": {
+   "minutes": 0.9477125485738118,
+   "utility": 0.5692307692307692,
+   "privacy": 0.7865168539325843,
+   "pus": 66.04615580772665
+  },
+  "personbox_blur16": {
+   "minutes": 0.6474594871203104,
+   "utility": 0.5999999999999999,
+   "privacy": 0.2584269662921349,
+   "pus": 36.125654450261784
+  },
+  "motion_down8": {
+   "minutes": 0.6361115773518881,
+   "utility": 0.9538461538461539,
+   "privacy": 0.3707865168539326,
+   "pus": 53.3994519117839
+  },
+  "motion_down16": {
+   "minutes": 0.5322402715682983,
+   "utility": 0.8923076923076924,
+   "privacy": 0.2808988764044945,
+   "pus": 42.728746132311784
+  },
+  "motion_down32": {
+   "minutes": 0.6565824945767721,
+   "utility": 0.9076923076923076,
+   "privacy": 0.4943820224719102,
+   "pus": 64.0118357785723
+  },
+  "motion_down64": {
+   "minutes": 0.8874763568242391,
+   "utility": 0.39999999999999997,
+   "privacy": 0.7865168539325843,
+   "pus": 53.030303030303024
+  },
+  "pose": {
+   "minutes": 1.4932539621988932,
+   "utility": 0.8461538461538463,
+   "privacy": 0.6292134831460674,
+   "pus": 72.1734036321031
+  },
+  "pose_canon": {
+   "minutes": 0.5901631553967793,
+   "utility": 0.7230769230769231,
+   "privacy": 0.8202247191011236,
+   "pus": 76.85931899641577
+  },
+  "pose_canon_down4": {
+   "minutes": 0.8059214075406392,
+   "utility": 0.8,
+   "privacy": 0.7865168539325843,
+   "pus": 79.3201133144476
+  },
+  "pose_canon_down8": {
+   "minutes": 0.7975220561027527,
+   "utility": 0.6461538461538461,
+   "privacy": 0.7415730337078652,
+   "pus": 69.05829596412556
+  },
+  "pose_canon_down16": {
+   "minutes": 0.898446281750997,
+   "utility": 0.5538461538461538,
+   "privacy": 0.752808988764045,
+   "pus": 63.8179653393306
+  },
+  "pose_canon_down32": {
+   "minutes": 0.6963516076405843,
+   "utility": 0.46153846153846156,
+   "privacy": 0.8202247191011236,
+   "pus": 59.06945380984491
+  },
+  "pose_canon_fixed": {
+   "minutes": 0.7473011771837871,
+   "utility": 0.7692307692307692,
+   "privacy": 0.9101123595505618,
+   "pus": 83.37622233659289
+  },
+  "pose_canon_fixedy": {
+   "minutes": 0.6617416501045227,
+   "utility": 0.7692307692307692,
+   "privacy": 0.9101123595505618,
+   "pus": 83.37622233659289
+  }
+ },
+ "screen_rank_correlation": 0.9285714285714288
+}

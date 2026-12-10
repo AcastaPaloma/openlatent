@@ -1,0 +1,8 @@
+[11:14:28] rs_hands/raw/identity/s0: 0.281 [0.198, 0.375] chance 0.062 (35s)
+[11:14:48] rs_hands/raw/action/s0: 0.750 [0.667, 0.833] chance 0.167 (56s)
+[11:15:41] rs_hands/silhouette/identity/s0: 0.510 [0.417, 0.604] chance 0.062 (53s)
+[11:15:55] rs_hands/silhouette/action/s0: 0.823 [0.750, 0.896] chance 0.167 (66s)
+[11:16:58] rs_hands/stick/identity/s0: 0.479 [0.385, 0.573] chance 0.062 (63s)
+[11:17:12] rs_hands/stick/action/s0: 0.833 [0.760, 0.906] chance 0.167 (77s)
+[11:18:15] rs_hands/stick_canon/identity/s0: 0.479 [0.385, 0.573] chance 0.062 (63s)
+[11:18:28] rs_hands/stick_canon/action/s0: 0.833 [0.760, 0.906] chance 0.167 (76s)

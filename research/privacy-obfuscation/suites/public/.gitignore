@@ -1,0 +1,3 @@
+# generated per machine by make_tables.py / prep_ntu_depth.py; never commit data or tables built from it
+data/
+tables/

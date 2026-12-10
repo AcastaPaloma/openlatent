@@ -1,0 +1,92 @@
+obfuscated 384 recordings (9s)
+  [action] epoch 1/12 loss 1.060 train_acc 58.7 (10s)
+  [action] epoch 2/12 loss 0.721 train_acc 71.7 (9s)
+  [action] epoch 3/12 loss 0.695 train_acc 71.9 (9s)
+  [action] epoch 4/12 loss 0.541 train_acc 80.6 (9s)
+  [action] epoch 5/12 loss 0.539 train_acc 80.2 (9s)
+  [action] epoch 6/12 loss 0.448 train_acc 82.8 (9s)
+  [action] epoch 7/12 loss 0.376 train_acc 85.6 (9s)
+  [action] epoch 8/12 loss 0.303 train_acc 88.4 (11s)
+  [action] epoch 9/12 loss 0.241 train_acc 91.5 (10s)
+  [action] epoch 10/12 loss 0.206 train_acc 93.1 (10s)
+  [action] epoch 11/12 loss 0.169 train_acc 95.1 (10s)
+  [action] epoch 12/12 loss 0.183 train_acc 94.8 (9s)
+  utility action/r2p1d: 85.42
+  [action] epoch 1/12 loss 2.771 train_acc 5.0 (8s)
+  [action] epoch 2/12 loss 2.683 train_acc 13.7 (9s)
+  [action] epoch 3/12 loss 2.428 train_acc 21.4 (9s)
+  [action] epoch 4/12 loss 2.111 train_acc 35.4 (9s)
+  [action] epoch 5/12 loss 1.920 train_acc 41.5 (10s)
+  [action] epoch 6/12 loss 1.721 train_acc 54.0 (9s)
+  [action] epoch 7/12 loss 1.575 train_acc 56.1 (9s)
+  [action] epoch 8/12 loss 1.422 train_acc 61.1 (10s)
+  [action] epoch 9/12 loss 1.441 train_acc 58.5 (10s)
+  [action] epoch 10/12 loss 1.307 train_acc 64.9 (9s)
+  [action] epoch 11/12 loss 1.327 train_acc 63.4 (9s)
+  [action] epoch 12/12 loss 1.327 train_acc 63.7 (10s)
+  identity/within/retrained frame_r50: 65.62
+  [action] epoch 1/12 loss 2.229 train_acc 32.1 (8s)
+  [action] epoch 2/12 loss 1.245 train_acc 64.2 (8s)
+  [action] epoch 3/12 loss 0.871 train_acc 75.0 (8s)
+  [action] epoch 4/12 loss 0.659 train_acc 81.2 (8s)
+  [action] epoch 5/12 loss 0.469 train_acc 87.8 (8s)
+  [action] epoch 6/12 loss 0.362 train_acc 90.1 (6s)
+  [action] epoch 7/12 loss 0.248 train_acc 95.0 (8s)
+  [action] epoch 8/12 loss 0.217 train_acc 94.8 (8s)
+  [action] epoch 9/12 loss 0.157 train_acc 96.5 (8s)
+  [action] epoch 10/12 loss 0.125 train_acc 97.4 (8s)
+  [action] epoch 11/12 loss 0.098 train_acc 99.0 (8s)
+  [action] epoch 12/12 loss 0.098 train_acc 98.3 (7s)
+  identity/within/retrained r3d: 86.46
+    skeletons 0/64
+  identity/within/retrained skeleton: skipped, people detected in 0.0% of probed frames
+  [action] epoch 1/12 loss 2.767 train_acc 9.0 (6s)
+  [action] epoch 2/12 loss 2.670 train_acc 20.9 (6s)
+  [action] epoch 3/12 loss 2.406 train_acc 21.9 (6s)
+  [action] epoch 4/12 loss 2.095 train_acc 37.3 (7s)
+  [action] epoch 5/12 loss 1.867 train_acc 44.3 (6s)
+  [action] epoch 6/12 loss 1.670 train_acc 52.3 (6s)
+  [action] epoch 7/12 loss 1.473 train_acc 57.4 (6s)
+  [action] epoch 8/12 loss 1.438 train_acc 59.0 (6s)
+  [action] epoch 9/12 loss 1.286 train_acc 61.9 (6s)
+  [action] epoch 10/12 loss 1.266 train_acc 65.2 (6s)
+  [action] epoch 11/12 loss 1.238 train_acc 65.4 (6s)
+  [action] epoch 12/12 loss 1.248 train_acc 65.0 (6s)
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/privharness/evaluate.py", line 236, in <module>
+    evaluate(a.root, a.candidate, a.seed, a.epochs, a.attackers.split(",") if a.attackers else None, a.tag)
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/privharness/evaluate.py", line 164, in evaluate
+    m, probs, _ = fit_predict(arch, p["train"], p["test"], s, anon, epochs)
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/privharness/evaluate.py", line 127, in fit_predict
+    return m, predict(m, dl_te, len(rte), kind), rte
+  File "/usr/lib/python3/dist-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/privharness/evaluate.py", line 43, in predict
+    logits = model(to_input(batch[0])).float()
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/ppv/models.py", line 59, in forward
+    return self.net(f).view(b, t, -1).mean(1)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/timm/models/resnet.py", line 636, in forward
+    x = self.forward_features(x)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/timm/models/resnet.py", line 615, in forward_features
+    x = self.conv1(x)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/conv.py", line 554, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/conv.py", line 549, in _conv_forward
+    return F.conv2d(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.17 GiB. GPU 0 has a total capacity of 39.49 GiB of which 346.69 MiB is free. Process 71257 has 1.07 GiB memory in use. Process 86791 has 10.70 GiB memory in use. Process 98240 has 8.42 GiB memory in use. Process 98305 has 6.03 GiB memory in use. Including non-PyTorch memory, this process has 5.89 GiB memory in use. Process 104153 has 7.01 GiB memory in use. Of the allocated memory 985.49 MiB is allocated by PyTorch, and 4.41 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

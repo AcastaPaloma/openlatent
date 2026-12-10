@@ -1,0 +1,255 @@
+{
+ "dataset": "kimodo_full",
+ "stats": {
+  "modality": "video",
+  "size": [
+   120,
+   160
+  ],
+  "fps": 25.0,
+  "channels": 3,
+  "n_items": 384,
+  "n_train": 288,
+  "n_test": 96,
+  "n_profiled": 384,
+  "frames_per_item": 100.0,
+  "person_rate": 1.0,
+  "mean_people": 1.0,
+  "person_area": 0.09349776608248551,
+  "skeleton_rate": 1.0,
+  "camera_motion": 0.026403522006230418,
+  "targets": {
+   "action": {
+    "kind": "multiclass",
+    "role": "utility",
+    "classes": 6,
+    "min_per_class": 64,
+    "max_per_class": 64,
+    "imbalance": 1.0
+   },
+   "identity": {
+    "kind": "multiclass",
+    "role": "secret",
+    "classes": 16,
+    "min_per_class": 24,
+    "max_per_class": 24,
+    "imbalance": 1.0,
+    "recordings_per_class": 24.0
+   }
+  }
+ },
+ "probes": {
+  "action": {
+   "raw": {
+    "score": 83.33333333333334,
+    "lo": 76.04166666666666,
+    "hi": 89.60937499999999
+   },
+   "lowres": {
+    "score": 68.75,
+    "lo": 59.375,
+    "hi": 78.125
+   },
+   "scene": {
+    "score": 55.208333333333336,
+    "lo": 45.83333333333333,
+    "hi": 64.58333333333334
+   },
+   "person": {
+    "score": 78.125,
+    "lo": 69.79166666666666,
+    "hi": 85.4427083333333
+   },
+   "colour": {
+    "score": 72.91666666666666,
+    "lo": 64.58333333333334,
+    "hi": 82.29166666666666
+   },
+   "body": {
+    "score": 67.70833333333334,
+    "lo": 58.333333333333336,
+    "hi": 76.04166666666666
+   },
+   "posture": {
+    "score": 75.0,
+    "lo": 66.66666666666666,
+    "hi": 83.33333333333334
+   },
+   "motion": {
+    "score": 75.0,
+    "lo": 65.625,
+    "hi": 83.33333333333334
+   },
+   "video": {
+    "score": 84.375,
+    "lo": 77.08333333333334,
+    "hi": 90.625
+   }
+  },
+  "identity": {
+   "raw": {
+    "score": 100.0,
+    "lo": 100.0,
+    "hi": 100.0
+   },
+   "lowres": {
+    "score": 96.875,
+    "lo": 92.70833333333334,
+    "hi": 100.0
+   },
+   "scene": {
+    "score": 28.125,
+    "lo": 19.791666666666664,
+    "hi": 36.48437499999997
+   },
+   "person": {
+    "score": 100.0,
+    "lo": 100.0,
+    "hi": 100.0
+   },
+   "colour": {
+    "score": 87.5,
+    "lo": 80.20833333333334,
+    "hi": 93.75
+   },
+   "body": {
+    "score": 37.5,
+    "lo": 28.125,
+    "hi": 46.875
+   },
+   "posture": {
+    "score": 16.666666666666664,
+    "lo": 9.375,
+    "hi": 23.958333333333336
+   },
+   "motion": {
+    "score": 32.29166666666667,
+    "lo": 22.916666666666664,
+    "hi": 41.66666666666667
+   },
+   "video": {
+    "score": 93.75,
+    "lo": 88.54166666666666,
+    "hi": 97.91666666666666
+   },
+   "label": {
+    "score": 6.25,
+    "lo": 2.083333333333333,
+    "hi": 11.458333333333332
+   }
+  }
+ },
+ "chance": {
+  "action": 16.666666666666664,
+  "identity": 6.25
+ },
+ "raw": {
+  "action": 84.375,
+  "identity": 100.0
+ },
+ "predictability": {
+  "action": {
+   "raw": 0.9846153846153848,
+   "lowres": 0.7692307692307692,
+   "scene": 0.5692307692307692,
+   "person": 0.9076923076923076,
+   "colour": 0.8307692307692306,
+   "body": 0.7538461538461539,
+   "posture": 0.8615384615384615,
+   "motion": 0.8615384615384615,
+   "video": 1.0
+  },
+  "identity": {
+   "raw": 1.0,
+   "lowres": 0.9666666666666667,
+   "scene": 0.23333333333333334,
+   "person": 1.0,
+   "colour": 0.8666666666666667,
+   "body": 0.3333333333333333,
+   "posture": 0.11111111111111109,
+   "motion": 0.27777777777777785,
+   "video": 0.9333333333333333,
+   "label": 0.0
+  }
+ },
+ "implied": {
+  "identity": 0.0
+ },
+ "transfer": {
+  "identity": {
+   "chance": 6.25,
+   "note": "utility classes ['handwaving', 'jogging'] held out",
+   "probes": {
+    "raw": {
+     "score": 92.96875,
+     "lo": 88.28125,
+     "hi": 96.875,
+     "predictability": 0.925
+    },
+    "video": {
+     "score": 75.0,
+     "lo": 67.1875,
+     "hi": 82.03125,
+     "predictability": 0.7333333333333333
+    },
+    "colour": {
+     "score": 66.40625,
+     "lo": 58.59375,
+     "hi": 74.21875,
+     "predictability": 0.6416666666666667
+    },
+    "scene": {
+     "score": 15.625,
+     "lo": 9.375,
+     "hi": 21.875,
+     "predictability": 0.1
+    },
+    "person": {
+     "score": 96.09375,
+     "lo": 92.1875,
+     "hi": 99.21875,
+     "predictability": 0.9583333333333334
+    },
+    "body": {
+     "score": 26.5625,
+     "lo": 18.75,
+     "hi": 34.375,
+     "predictability": 0.21666666666666667
+    },
+    "posture": {
+     "score": 11.71875,
+     "lo": 6.25,
+     "hi": 17.1875,
+     "predictability": 0.058333333333333334
+    },
+    "motion": {
+     "score": 21.09375,
+     "lo": 14.84375,
+     "hi": 28.90625,
+     "predictability": 0.15833333333333333
+    }
+   }
+  }
+ },
+ "cues": {
+  "action": [
+   "person",
+   "posture",
+   "motion",
+   "colour",
+   "lowres",
+   "body",
+   "scene"
+  ],
+  "identity": [
+   "person",
+   "lowres",
+   "colour",
+   "body",
+   "motion",
+   "scene",
+   "posture"
+  ]
+ },
+ "generated": "2026-11-17T08:57:16Z"
+}

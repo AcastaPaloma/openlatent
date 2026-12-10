@@ -1,0 +1,327 @@
+{
+ "rot0": {
+  "roles": {
+   "S": {
+    "images": 60838,
+    "patients": 10795,
+    "ge2": 8713
+   },
+   "A": {
+    "images": 28382,
+    "patients": 10970,
+    "ge2": 2542
+   },
+   "V": {
+    "images": 5305,
+    "patients": 2476,
+    "ge2": 538
+   },
+   "T": {
+    "images": 17578,
+    "patients": 6564,
+    "ge2": 1505
+   }
+  },
+  "N2": {
+   "all": {
+    "auc": 0.5281677941123455,
+    "lo": 0.5172700944741331,
+    "hi": 0.5388073756698682,
+    "n_pos": 2033,
+    "passes": true
+   },
+   "device": {
+    "auc": 0.5070466665489177,
+    "lo": 0.49616351716597445,
+    "hi": 0.5173024250143173,
+    "n_pos": 2033,
+    "passes": true
+   },
+   "demo": {
+    "auc": 0.5314667794475271,
+    "lo": 0.5242631842672636,
+    "hi": 0.538864878060937,
+    "n_pos": 2033,
+    "passes": true
+   },
+   "n_triples": {
+    "A": 4120,
+    "V": 533,
+    "T": 1500
+   },
+   "T_report": {
+    "split": "T",
+    "design": "N2",
+    "positives_requested": 1505,
+    "dropped": 5,
+    "kept": 1500,
+    "tier_hist": {
+     "2": 103,
+     "0": 1133,
+     "1": 233,
+     "3": 31
+    },
+    "patients_without_valid_positive": 0
+   }
+  },
+  "N2_strict": {
+   "all": {
+    "auc": 0.5007697069141862,
+    "lo": 0.49009667468286716,
+    "hi": 0.5107430989424113,
+    "n_pos": 1779,
+    "passes": true
+   },
+   "device": {
+    "auc": 0.5095192775877209,
+    "lo": 0.49801300444477303,
+    "hi": 0.5194872665009079,
+    "n_pos": 1779,
+    "passes": true
+   },
+   "demo": {
+    "auc": 0.5,
+    "lo": 0.5,
+    "hi": 0.5,
+    "n_pos": 1779,
+    "passes": true
+   },
+   "n_triples": {
+    "A": 3903,
+    "V": 413,
+    "T": 1366
+   },
+   "T_report": {
+    "split": "T",
+    "design": "N2",
+    "positives_requested": 1505,
+    "dropped": 5,
+    "kept": 1500,
+    "tier_hist": {
+     "2": 103,
+     "0": 1133,
+     "1": 233,
+     "3": 31
+    },
+    "patients_without_valid_positive": 0
+   }
+  }
+ },
+ "rot1": {
+  "roles": {
+   "S": {
+    "images": 60838,
+    "patients": 10795,
+    "ge2": 8713
+   },
+   "A": {
+    "images": 27724,
+    "patients": 10658,
+    "ge2": 2415
+   },
+   "V": {
+    "images": 6860,
+    "patients": 2710,
+    "ge2": 657
+   },
+   "T": {
+    "images": 16681,
+    "patients": 6642,
+    "ge2": 1513
+   }
+  },
+  "N2": {
+   "all": {
+    "auc": 0.5272440393839396,
+    "lo": 0.5158517880502367,
+    "hi": 0.5373777380612723,
+    "n_pos": 2155,
+    "passes": true
+   },
+   "device": {
+    "auc": 0.5054721927638202,
+    "lo": 0.495652868470777,
+    "hi": 0.5148477236879647,
+    "n_pos": 2155,
+    "passes": true
+   },
+   "demo": {
+    "auc": 0.5227105797234081,
+    "lo": 0.516601902444539,
+    "hi": 0.5292827531074875,
+    "n_pos": 2155,
+    "passes": true
+   },
+   "n_triples": {
+    "A": 3947,
+    "V": 648,
+    "T": 1507
+   },
+   "T_report": {
+    "split": "T",
+    "design": "N2",
+    "positives_requested": 1513,
+    "dropped": 6,
+    "kept": 1507,
+    "tier_hist": {
+     "2": 98,
+     "0": 1140,
+     "1": 234,
+     "3": 35
+    },
+    "patients_without_valid_positive": 0
+   }
+  },
+  "N2_strict": {
+   "all": {
+    "auc": 0.507696305526385,
+    "lo": 0.49816306014821576,
+    "hi": 0.5173426287654547,
+    "n_pos": 1909,
+    "passes": true
+   },
+   "device": {
+    "auc": 0.5127405104052075,
+    "lo": 0.5035708586961324,
+    "hi": 0.521423341119963,
+    "n_pos": 1909,
+    "passes": true
+   },
+   "demo": {
+    "auc": 0.5,
+    "lo": 0.5,
+    "hi": 0.5,
+    "n_pos": 1909,
+    "passes": true
+   },
+   "n_triples": {
+    "A": 3715,
+    "V": 535,
+    "T": 1374
+   },
+   "T_report": {
+    "split": "T",
+    "design": "N2",
+    "positives_requested": 1513,
+    "dropped": 6,
+    "kept": 1507,
+    "tier_hist": {
+     "2": 98,
+     "0": 1140,
+     "1": 234,
+     "3": 35
+    },
+    "patients_without_valid_positive": 0
+   }
+  }
+ },
+ "rot2": {
+  "roles": {
+   "S": {
+    "images": 60838,
+    "patients": 10795,
+    "ge2": 8713
+   },
+   "A": {
+    "images": 27348,
+    "patients": 10676,
+    "ge2": 2420
+   },
+   "V": {
+    "images": 6911,
+    "patients": 2530,
+    "ge2": 598
+   },
+   "T": {
+    "images": 17006,
+    "patients": 6804,
+    "ge2": 1567
+   }
+  },
+  "N2": {
+   "all": {
+    "auc": 0.5394689021092482,
+    "lo": 0.5299102109248242,
+    "hi": 0.5501494726879393,
+    "n_pos": 2150,
+    "passes": true
+   },
+   "device": {
+    "auc": 0.513332179556517,
+    "lo": 0.5032175148729042,
+    "hi": 0.5236671065440779,
+    "n_pos": 2150,
+    "passes": true
+   },
+   "demo": {
+    "auc": 0.5287073012439156,
+    "lo": 0.5219620389399676,
+    "hi": 0.535971852352623,
+    "n_pos": 2150,
+    "passes": true
+   },
+   "n_triples": {
+    "A": 3940,
+    "V": 591,
+    "T": 1559
+   },
+   "T_report": {
+    "split": "T",
+    "design": "N2",
+    "positives_requested": 1567,
+    "dropped": 8,
+    "kept": 1559,
+    "tier_hist": {
+     "0": 1198,
+     "1": 223,
+     "2": 106,
+     "3": 32
+    },
+    "patients_without_valid_positive": 0
+   }
+  },
+  "N2_strict": {
+   "all": {
+    "auc": 0.5135465031600875,
+    "lo": 0.50413905681758,
+    "hi": 0.5229570251813961,
+    "n_pos": 1904,
+    "passes": true
+   },
+   "device": {
+    "auc": 0.5138532435032837,
+    "lo": 0.503889130330441,
+    "hi": 0.5228292845171156,
+    "n_pos": 1904,
+    "passes": true
+   },
+   "demo": {
+    "auc": 0.5,
+    "lo": 0.5,
+    "hi": 0.5,
+    "n_pos": 1904,
+    "passes": true
+   },
+   "n_triples": {
+    "A": 3723,
+    "V": 483,
+    "T": 1421
+   },
+   "T_report": {
+    "split": "T",
+    "design": "N2",
+    "positives_requested": 1567,
+    "dropped": 8,
+    "kept": 1559,
+    "tier_hist": {
+     "0": 1198,
+     "1": 223,
+     "2": 106,
+     "3": 32
+    },
+    "patients_without_valid_positive": 0
+   }
+  }
+ },
+ "passes_all_rotations": true
+}

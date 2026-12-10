@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Robust disguise demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f6f5f1;--ink:#1d1d1b;--muted:#6b6a64;--line:#dcdad2;--card:#fff;--accent:#2f5d50;--bad:#9b3b2f}
+@media (prefers-color-scheme:dark){:root{--bg:#151513;--ink:#ecebe6;--muted:#9c9b94;--line:#33322e;--card:#1e1e1b;--accent:#7fb8a6;--bad:#e08a7c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:40px 24px 80px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:-.01em}p.lead{color:var(--muted);margin:0 0 28px;max-width:70ch}
+.drop{border:1.5px dashed var(--line);border-radius:12px;padding:28px;text-align:center;background:var(--card);cursor:pointer}
+.drop.over{border-color:var(--accent)}.drop b{color:var(--accent)}
+#state{margin:14px 0 0;color:var(--muted);min-height:1.5em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.panel h3{margin:0 0 2px;font-size:14px}.panel .sub{color:var(--muted);font-size:12.5px;margin-bottom:8px;min-height:2.6em}
+.panel.rel{outline:2px solid var(--accent);outline-offset:-1px}
+video{width:100%;border-radius:8px;background:#000;display:block}
+.facts{display:flex;gap:22px;flex-wrap:wrap;margin:18px 0 0;color:var(--muted);font-size:13.5px}.facts b{color:var(--ink);font-variant-numeric:tabular-nums}
+h2{font-size:18px;margin:44px 0 6px}.note{color:var(--muted);font-size:13px;max-width:80ch;margin:0 0 14px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:18px}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}
+th{font-size:12.5px;color:var(--muted);font-weight:600}caption{caption-side:top;text-align:left;font-weight:600;padding:0 0 6px}
+tr.rel td{font-weight:650}.hi{color:var(--bad)}.lo{color:var(--accent)}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>Disguise a video of people</h1>
+<p class="lead">Upload a clip. Every person is found, their motion is lifted to 3D and turned to a fixed, camera-free view, the action is recognised,
+and Kimodo performs that action again along the same path on a neutral body. Only that re-performance is released: no pixels of the room, no body shape,
+no camera angle, and none of the person's own way of moving.</p>
+<label class="drop" id="drop"><input type="file" id="file" accept="video/*" hidden>
+<b>Choose a video</b> or drop it here &middot; up to 30 s is processed</label>
+<div id="state"></div>
+<div class="grid" id="grid" hidden>
+ <div class="panel"><h3>Original</h3><div class="sub">What the camera saw.</div><video id="v0" muted loop playsinline controls></video></div>
+ <div class="panel"><h3>Their real motion, camera-free</h3><div class="sub">Shown for comparison. Not private: how someone moves still identifies them.</div><video id="v1" muted loop playsinline controls></video></div>
+ <div class="panel rel"><h3>Release</h3><div class="sub">Kimodo re-performance of the recognised action. This is what would be shared.</div><video id="v2" muted loop playsinline controls></video></div>
+</div>
+<div class="facts" id="facts"></div>
+<h2>Can attackers tell who it is?</h2>
+<p class="note" id="anote"></p>
+<div id="tables"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id), st=$("state");
+function fmt(v){return v==null?"–":v.toFixed(1)}
+fetch("/attacks.json").then(r=>r.json()).then(a=>{
+ $("anote").textContent=a.note+" A person uploaded here is not in any attacker's gallery, so these are the benchmark numbers, not a guess about your clip.";
+ $("tables").innerHTML=a.sets.map(s=>`<table><caption>${s.name} <span style="color:var(--muted);font-weight:400">(${s.metric}; guessing ${s.chance_identity}${s.chance_action?`, action guessing ${s.chance_action}`:""})</span></caption>
+ <tr><th>What is released</th><th>Action recognised</th><th>Identified by video attacker</th><th>Identified by 3D-joint attacker</th></tr>
+ ${s.rows.map((r,i)=>`<tr class="${i==2?"rel":""}"><td>${r.release}</td><td>${fmt(r.action)}</td><td class="${r.video_attacker>3*s.chance_identity?"hi":"lo"}">${fmt(r.video_attacker)}</td><td class="${r.joint_attacker==null?"":(r.joint_attacker>3*s.chance_identity?"hi":"lo")}">${fmt(r.joint_attacker)}</td></tr>`).join("")}</table>`).join("")});
+async function upload(f){
+ $("grid").hidden=true;$("facts").innerHTML="";st.textContent=`Uploading ${f.name}…`;
+ const r=await fetch("/upload",{method:"POST",body:f});const j=await r.json();if(!j.job){st.textContent=j.error||"Upload refused";return}
+ for(;;){await new Promise(z=>setTimeout(z,1000));const s=await (await fetch("/status/"+j.job)).json();
+  if(s.state=="done"){show(j.job,s);break} if(s.state=="error"){st.textContent="Failed: "+s.error;break}
+  st.textContent=s.state=="processing"?`Processing ${s.seconds.toFixed(1)} s of video…`:s.state+"…"}}
+function show(job,s){
+ ["original","stick_real","release"].forEach((n,i)=>{const v=$("v"+i);v.src=`/out/${job}/${n}.mp4?${Date.now()}`;v.play()});
+ $("grid").hidden=false;
+ const acts=s.windows.map(w=>w.people.map(p=>p.action).join(" + ")||"nobody").join(" → ");
+ const ppl=Math.max(0,...s.windows.map(w=>w.people.length));
+ st.textContent="Done.";
+ $("facts").innerHTML=`<span>Video <b>${s.seconds.toFixed(1)} s</b></span><span>Processed in <b>${s.process_s.toFixed(1)} s</b> (${s.realtime_factor.toFixed(2)}× real time)</span><span>People <b>${ppl}</b></span><span>Recognised <b>${acts}</b></span>`}
+const d=$("drop");$("file").onchange=e=>e.target.files[0]&&upload(e.target.files[0]);
+d.ondragover=e=>{e.preventDefault();d.classList.add("over")};d.ondragleave=()=>d.classList.remove("over");
+d.ondrop=e=>{e.preventDefault();d.classList.remove("over");e.dataTransfer.files[0]&&upload(e.dataTransfer.files[0])};
+</script></body></html>

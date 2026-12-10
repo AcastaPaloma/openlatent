@@ -8,16 +8,462 @@ data; privacy is the best of the identity attackers (frame ResNet-50, R3D-18 vid
 Weak = raw-trained models tested on anonymised data (Ilic et al. protocol).
 Chance: action 16.7, identity 4.0. Sorted by action - privacy (strong).
 
-| run | dataset | anonymizer | split | action (strong) | identity (strong, best) | identity frame / video | action (weak) | identity (weak) | min |
-|---|---|---|---|---|---|---|---|---|---|
-| p1_bdqfixed_s2_l8 | kth | `{type: bdq_fixed, sigma: 2.0, levels: 8}` | ilic | 96.8 | **87.8** | 68.2 / 87.8 | 18.9 | 4.0 | 36 |
-| p1_pix16 | kth | `{type: pixelate, factor: 16}` | ilic | 93.5 | **93.1** | 90.8 / 93.1 | 16.7 | 9.9 | 35 |
-| p1_blur4 | kth | `{type: blur, sigma: 4}` | ilic | 97.0 | **97.5** | 97.5 / 96.3 | 16.7 | 16.6 | 70 |
-| p1_blur8 | kth | `{type: blur, sigma: 8}` | ilic | 94.5 | **95.0** | 95.0 / 94.8 | 16.7 | 8.7 | 70 |
-| p1_pix8 | kth | `{type: pixelate, factor: 8}` | ilic | 96.3 | **97.2** | 96.2 / 97.2 | 16.7 | 14.0 | 70 |
-| p1_diff | kth | `{type: diff, gain: 4.0}` | ilic | 96.5 | **97.5** | 93.0 / 97.5 | 82.9 | 13.5 | 35 |
-| p1_down4 | kth | `{type: down, factor: 4}` | ilic | 97.0 | **98.2** | 97.7 / 98.2 | 79.6 | 37.5 | 106 |
-| p1_pix4 | kth | `{type: pixelate, factor: 4}` | ilic | 97.7 | **99.0** | 98.2 / 99.0 | 58.0 | 23.2 | 70 |
-| p1_blur2 | kth | `{type: blur, sigma: 2}` | ilic | 97.7 | **99.5** | 99.5 / 99.5 | 62.2 | 34.6 | 36 |
-| p1_raw | kth | `{type: raw}` | ilic | 97.5 | **99.5** | 99.5 / 99.0 | 97.2 | 99.3 | 106 |
-| p1_raw_scenario | kth | `{type: raw}` | scenario | 88.7 | **97.7** | 95.2 / 97.7 | 92.8 | 97.7 | 44 |
+Leakage = (privacy - floor) / (raw - floor): 100% as leaky as raw, 0% as a blind guess
+(floor: KTH 4.0 = chance; VP-UCF101 58.7 = cMAP of a constant predictor).
+
+| run | dataset | anonymizer | split | action (strong) | privacy (strong, best) | leakage | privacy frame / video | action (weak) | privacy (weak) | min |
+|---|---|---|---|---|---|---|---|---|---|---|
+| p8_bdq_a1_ens_e15 | charades | `{type: bdq}` | s1 | 4.4 | **3.6** | -0.6% | 3.6 / 3.6 | 4.4 | 1.3 | 179 |
+| p8_bdq_a1_ens_pw | charades | `{type: bdq}` | s1 | 4.4 | **3.6** | -0.6% | 3.6 / 3.6 | 4.4 | 0.7 | 88 |
+| p8_bdq_a1_ens_s1 | charades | `{type: bdq}` | s1 | 4.4 | **3.6** | -0.6% | 3.6 / 3.6 | 4.4 | 2.2 | 133 |
+| p8_bdq_a1_ens_s2 | charades | `{type: bdq}` | s1 | 4.4 | **3.6** | -0.6% | 3.6 / 3.6 | 4.4 | 3.5 | 139 |
+| p8_bdq_a1_ens_s3 | charades | `{type: bdq}` | s1 | 4.4 | **3.6** | -0.6% | 3.6 / 3.6 | 4.4 | 0.7 | 135 |
+| p8_bdq_a3_r18 | charades | `{type: bdq}` | s1 | 4.4 | **3.6** | -0.6% | 3.6 / 3.6 | 4.4 | 0.6 | 113 |
+| p8_bdq_a3_r18_g | charades | `{type: bdq}` | s1 | 4.4 | **3.6** | -0.6% | 3.6 / 3.6 | 4.4 | 0.6 | 92 |
+| p12_ch_pose_canon_e16_s1 | charades | `{type: pose, every: 16, width: 2, canonical: 0.5}` | s1 | 6.7 | **16.2** | 13.5% | 11.6 / 16.2 | 4.6 | 2.2 | 65 |
+| p12_ch_pose_canon_e16_down4 | charades | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 4}]}` | s1 | 6.4 | **16.0** | 13.2% | 11.4 / 16.0 | 4.5 | 1.7 | 69 |
+| p12_ch_pose_canon_e16 | charades | `{type: pose, every: 16, width: 2, canonical: 0.5}` | s1 | 6.5 | **16.8** | 14.2% | 11.5 / 16.8 | 4.6 | 2.2 | 91 |
+| p12_ch_pose_canon | charades | `{type: pose, every: 4, width: 2, canonical: 0.5}` | s1 | 7.0 | **20.1** | 17.8% | 12.7 / 20.1 | 4.7 | 2.1 | 301 |
+| p6_dino_p8_bdq_a1_ens | charades | `{type: bdq}` | s1 | - | **13.3** | 10.2% | - / - | - | - | 32 |
+| p8_bdq_a3_ens_g | charades | `{type: bdq}` | s1 | 5.7 | **19.6** | 17.3% | 9.0 / 19.6 | 4.4 | 3.3 | 95 |
+| p8_bdq_a1_ens | charades | `{type: bdq}` | s1 | 5.8 | **19.6** | 17.3% | 9.3 / 19.6 | 4.4 | 3.3 | 122 |
+| p8_bdq_a1_ens_s1_g | charades | `{type: bdq}` | s1 | 5.7 | **19.9** | 17.6% | 8.7 / 19.9 | 4.4 | 3.2 | 135 |
+| p8_bdq_a3_ens_e15 | charades | `{type: bdq}` | s1 | 5.7 | **20.6** | 18.3% | 9.8 / 20.6 | 4.4 | 2.2 | 178 |
+| p8_bdq_a3_ens_s1 | charades | `{type: bdq}` | s1 | 5.8 | **21.1** | 19.0% | 9.9 / 21.1 | 4.4 | 1.0 | 128 |
+| p8_bdq_a3_ens_pw | charades | `{type: bdq}` | s1 | 5.7 | **21.5** | 19.4% | 9.2 / 21.5 | 4.4 | 2.2 | 97 |
+| p8_bdq_a3_ens_s2 | charades | `{type: bdq}` | s1 | 5.8 | **22.0** | 20.0% | 8.7 / 22.0 | 4.4 | 1.4 | 136 |
+| p8_bdq_a1_ens_s2_g | charades | `{type: bdq}` | s1 | 5.8 | **22.2** | 20.2% | 9.3 / 22.2 | 4.4 | 2.1 | 121 |
+| p8_bdq_a1_ens_s3_g | charades | `{type: bdq}` | s1 | 5.9 | **23.1** | 21.2% | 10.5 / 23.1 | 4.5 | 0.9 | 122 |
+| p6_p8_bdq_a1_ens_e24 | charades | `{type: bdq}` | s1 | 5.9 | **23.4** | 21.5% | 12.9 / 23.4 | 4.5 | 2.7 | 176 |
+| p8_bdq_a3_ens | charades | `{type: bdq}` | s1 | 6.0 | **24.2** | 22.4% | 11.4 / 24.2 | 4.4 | 3.6 | 140 |
+| p12_ch_pose | charades | `{type: pose, every: 4, width: 2}` | s1 | 8.2 | **32.5** | 31.8% | 22.4 / 32.5 | 4.9 | 3.5 | 278 |
+| p8_bdq_a10_ens | charades | `{type: bdq}` | s1 | 6.3 | **32.9** | 32.2% | 14.1 / 32.9 | 4.4 | 1.6 | 135 |
+| p8_down64 | charades | `{type: down, factor: 64}` | s1 | 5.5 | **38.8** | 38.8% | 31.5 / 38.8 | 4.5 | 4.8 | 42 |
+| p8_bdq_a2_ens | charades | `{type: bdq}` | s1 | 6.9 | **41.1** | 41.4% | 24.6 / 41.1 | 4.5 | 1.3 | 131 |
+| p8_bdq_down16_a3_ens | charades | `{type: chain, stages: [{type: bdq}, {type: down, factor: 16}]}` | s1 | 7.1 | **43.2** | 43.7% | 26.2 / 43.2 | 4.6 | 2.2 | 135 |
+| p8_bdq_a05_ens | charades | `{type: bdq}` | s1 | 7.1 | **45.6** | 46.4% | 26.1 / 45.6 | 4.5 | 1.7 | 135 |
+| p8_bdq_a15_ens | charades | `{type: bdq}` | s1 | 7.5 | **49.8** | 51.1% | 30.4 / 49.8 | 4.7 | 2.4 | 140 |
+| p8_bdq_down32_a0 | charades | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | s1 | 6.7 | **53.3** | 55.0% | 36.7 / 53.3 | 4.6 | 1.4 | 86 |
+| p8_bdq_a5_ens | charades | `{type: bdq}` | s1 | 7.8 | **54.8** | 56.7% | 33.5 / 54.8 | 4.7 | 2.4 | 135 |
+| p8_bdq_a3_r18_pw | charades | `{type: bdq}` | s1 | 7.6 | **55.3** | 57.3% | 34.3 / 55.3 | 4.8 | 2.8 | 97 |
+| p8_bdq_a3_r3d | charades | `{type: bdq}` | s1 | 7.5 | **55.4** | 57.4% | 35.0 / 55.4 | 4.6 | 2.8 | 103 |
+| p8_diff_down32 | charades | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 32}]}` | s1 | 6.8 | **58.4** | 60.8% | 44.3 / 58.4 | 4.6 | 2.2 | 44 |
+| p8_bdq_a5_ens_s1 | charades | `{type: bdq}` | s1 | 8.4 | **66.0** | 69.2% | 43.2 / 66.0 | 4.7 | 3.1 | 134 |
+| p8_bdq_down16_a0 | charades | `{type: chain, stages: [{type: bdq}, {type: down, factor: 16}]}` | s1 | 8.0 | **72.5** | 76.6% | 50.5 / 72.5 | 4.5 | 3.0 | 134 |
+| p8_diff_down16 | charades | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 16}]}` | s1 | 7.9 | **75.1** | 79.4% | 55.5 / 75.1 | 4.6 | 3.1 | 65 |
+| p8_bdq_a0 | charades | `{type: bdq}` | s1 | 12.6 | **88.8** | 94.8% | 78.6 / 88.8 | 5.1 | 3.8 | 134 |
+| p8_diff | charades | `{type: diff, gain: 4.0}` | s1 | 12.9 | **89.4** | 95.5% | 78.4 / 89.4 | 7.4 | 4.8 | 71 |
+| p8_down16 | charades | `{type: down, factor: 16}` | s1 | 8.4 | **85.0** | 90.6% | 69.5 / 85.0 | 4.8 | 10.9 | 63 |
+| p11_ch_mask_k25_a0_pw | charades | `{type: taskmask, keep: 0.25, fill: gray}` | s1 | 9.9 | **87.4** | 93.2% | 77.1 / 87.4 | 8.0 | 14.9 | 76 |
+| p8_raw | charades | `{type: raw}` | s1 | 15.8 | **93.5** | 100.0% | 89.3 / 93.5 | 16.2 | 94.0 | 75 |
+| p8_blur8 | charades | `{type: blur, sigma: 8}` | s1 | 9.0 | **86.9** | 92.6% | 71.9 / 86.9 | 4.7 | 8.2 | 77 |
+| p11_ch_mask_k25_a1_pw | charades | `{type: taskmask, keep: 0.25, fill: gray}` | s1 | 8.4 | **87.7** | 93.6% | 77.2 / 87.7 | 5.8 | 13.8 | 109 |
+| p8_personbox | charades | `{type: person_box, mode: black, every: 8, dilate: 6}` | s1 | 10.6 | **90.6** | 96.8% | 83.5 / 90.6 | 10.0 | 77.5 | 129 |
+| p11_ch_saliency_k25 | charades | `{type: taskmask, keep: 0.25, fill: gray, head: saliency}` | s1 | 11.0 | **91.3** | 97.5% | 81.8 / 91.3 | 7.9 | 22.8 | 50 |
+| p14_hmdb_bdq_cond_a3 | hmdb51_vp | `{type: bdq}` | s1 | 64.7 | **73.7** | 90.8% | 73.7 / 72.4 | 11.1 | 66.4 | 38 |
+| p13_hmdb_gray | hmdb51_vp | `{type: gray}` | s1 | 65.6 | **75.0** | 99.0% | 75.0 / 73.7 | 57.2 | 72.8 | 38 |
+| p14_hmdb_bdq_cond_a10 | hmdb51_vp | `{type: bdq}` | s1 | 64.1 | **73.5** | 89.7% | 73.5 / 72.3 | 10.3 | 65.5 | 62 |
+| p7_bdq_a3_ens | hmdb51_vp | `{type: bdq}` | s1 | 63.1 | **72.7** | 85.0% | 72.7 / 70.9 | 11.8 | 67.3 | 124 |
+| p14_hmdb_bdq_cond_a30 | hmdb51_vp | `{type: bdq}` | s1 | 63.0 | **72.7** | 85.1% | 72.7 / 71.5 | 8.6 | 65.5 | 61 |
+| p7_raw | hmdb51_vp | `{type: raw}` | s1 | 64.9 | **75.2** | 100.0% | 74.5 / 75.2 | 65.8 | 75.9 | 49 |
+| p7_diff | hmdb51_vp | `{type: diff, gain: 4.0}` | s1 | 59.9 | **72.8** | 85.3% | 72.8 / 71.4 | 10.3 | 67.0 | 100 |
+| p13_hmdb_gray_headblur16 | hmdb51_vp | `{type: chain, stages: [{type: gray}, {type: person_box, mode: blur, sigma: 16.0, every: 8, dilate: 6, head: 0.33}]}` | s1 | 60.2 | **73.2** | 87.8% | 73.2 / 71.9 | 42.0 | 69.5 | 34 |
+| p13_hmdb_headblur16 | hmdb51_vp | `{type: person_box, mode: blur, sigma: 16.0, every: 8, dilate: 6, head: 0.33}` | s1 | 59.2 | **74.0** | 93.1% | 74.0 / 73.0 | 56.2 | 72.2 | 28 |
+| p7_personbox_blur | hmdb51_vp | `{type: person_box, mode: blur, every: 8, dilate: 6, sigma: 8.0}` | s1 | 45.4 | **69.3** | 64.0% | 69.3 / 69.3 | 28.8 | 66.6 | 129 |
+| p7_down8 | hmdb51_vp | `{type: down, factor: 8}` | s1 | 45.6 | **70.3** | 70.0% | 67.6 / 70.3 | 3.3 | 65.0 | 46 |
+| p7_pix8 | hmdb51_vp | `{type: pixelate, factor: 8}` | s1 | 44.5 | **69.5** | 65.6% | 69.5 / 68.9 | 4.1 | 62.2 | 100 |
+| p7_diff_down8 | hmdb51_vp | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 8}]}` | s1 | 42.6 | **70.3** | 70.4% | 70.3 / 67.3 | 2.6 | 61.5 | 50 |
+| p13_hmdb_personbox_blur16 | hmdb51_vp | `{type: person_box, mode: blur, sigma: 16.0, every: 8, dilate: 6}` | s1 | 41.7 | **69.4** | 65.0% | 69.4 / 69.4 | 34.2 | 66.1 | 51 |
+| p7_personbox | hmdb51_vp | `{type: person_box, mode: black, every: 8, dilate: 6}` | s1 | 38.4 | **68.8** | 60.9% | 67.7 / 68.8 | 27.7 | 67.3 | 130 |
+| p12_hmdb_pose | hmdb51_vp | `{type: pose, every: 4, width: 2}` | s1 | 38.3 | **70.8** | 73.4% | 70.8 / 69.6 | 2.9 | 59.7 | 133 |
+| p12_hmdb_pose_1p | hmdb51_vp | `{type: pose, every: 4, width: 2, max_people: 1}` | s1 | 35.5 | **68.0** | 56.3% | 68.0 / 67.3 | 2.5 | 58.5 | 64 |
+| p7_bdq_down16_a0 | hmdb51_vp | `{type: chain, stages: [{type: bdq}, {type: down, factor: 16}]}` | s1 | 36.0 | **69.1** | 62.7% | 69.1 / 67.0 | 1.9 | 60.7 | 132 |
+| p7_diff_down16 | hmdb51_vp | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 16}]}` | s1 | 34.4 | **69.5** | 65.1% | 69.5 / 66.6 | 2.0 | 61.4 | 50 |
+| p7_bdq_down16_a3_ens | hmdb51_vp | `{type: chain, stages: [{type: bdq}, {type: down, factor: 16}]}` | s1 | 32.9 | **68.9** | 61.6% | 68.9 / 66.3 | 2.1 | 61.2 | 130 |
+| p7_blur8 | hmdb51_vp | `{type: blur, sigma: 8}` | s1 | 32.0 | **68.3** | 58.1% | 66.6 / 68.3 | 1.7 | 62.2 | 99 |
+| p7_down16 | hmdb51_vp | `{type: down, factor: 16}` | s1 | 29.7 | **66.6** | 47.7% | 65.8 / 66.6 | 2.2 | 62.8 | 51 |
+| p12_hmdb_pose_canon | hmdb51_vp | `{type: pose, every: 4, width: 2, canonical: 0.5}` | s1 | 29.1 | **66.9** | 49.4% | 66.9 / 65.3 | 3.7 | 62.1 | 91 |
+| p12_hmdb_pose_1p_canon | hmdb51_vp | `{type: pose, every: 4, width: 2, canonical: 0.5, max_people: 1}` | s1 | 26.5 | **65.8** | 42.7% | 65.8 / 64.5 | 2.3 | 61.3 | 101 |
+| p12_hmdb_pose_e16 | hmdb51_vp | `{type: pose, every: 16, width: 2}` | s1 | 26.1 | **68.4** | 58.7% | 68.4 / 67.7 | 3.3 | 60.0 | 56 |
+| p12_hmdb_const | hmdb51_vp | `{type: const}` | s1 | - | **59.5** | 4.6% | 59.5 / 59.5 | - | 59.5 | 30 |
+| p12_hmdb_mean | hmdb51_vp | `{type: mean}` | s1 | - | **63.6** | 29.3% | 63.6 / 63.2 | - | 61.2 | 26 |
+| p12_hmdb_down16 | hmdb51_vp | `{type: down, factor: 16}` | s1 | - | **67.5** | 53.1% | 65.9 / 67.5 | - | 62.4 | 26 |
+| p12_hmdb_blur8 | hmdb51_vp | `{type: blur, sigma: 8}` | s1 | - | **67.9** | 55.4% | 66.1 / 67.9 | - | 62.6 | 20 |
+| p12_hmdb_personbox | hmdb51_vp | `{type: person_box, mode: black, every: 8, dilate: 6}` | s1 | - | **69.1** | 63.1% | 68.2 / 69.1 | - | 65.3 | 37 |
+| p12_hmdb_diff_down16 | hmdb51_vp | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 16}]}` | s1 | - | **69.3** | 64.3% | 69.3 / 66.5 | - | 61.4 | 26 |
+| p12_hmdb_bdq_a3_ens | hmdb51_vp | `{type: bdq}` | s1 | - | **73.3** | 88.6% | 73.3 / 70.6 | - | 67.3 | 29 |
+| p12_hmdb_raw | hmdb51_vp | `{type: raw}` | s1 | - | **75.6** | 102.8% | 74.4 / 75.6 | - | 76.3 | 29 |
+| p12_hmdb_raw_s1 | hmdb51_vp | `{type: raw}` | s1 | - | **75.8** | 104.0% | 73.3 / 75.8 | - | 75.9 | 15 |
+| p12_kth_pose_canon_e16_down16 | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 16}]}` | ilic | 89.0 | **13.2** | 9.6% | 13.0 / 13.2 | 16.7 | 4.0 | 49 |
+| p12_kth_pose_canon_e16_down16_s1 | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 16}]}` | ilic | 89.3 | **14.2** | 10.7% | 11.7 / 14.2 | 16.7 | 4.0 | 49 |
+| p12_kth_pose_canon_e16_down16_e24 | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 16}]}` | ilic | 88.3 | **13.9** | 10.3% | 12.2 / 13.9 | 16.7 | 4.0 | 58 |
+| p12_kth_pose_canon_e16_down32_s1 | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 32}]}` | ilic | 84.3 | **11.2** | 7.5% | 11.2 / 10.2 | 16.7 | 4.0 | 49 |
+| p12_kth_pose_canon_e16_down32 | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 32}]}` | ilic | 82.6 | **10.9** | 7.2% | 10.9 / 8.9 | 16.7 | 4.0 | 49 |
+| p2_bdq_down64_a0 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 64}]}` | ilic | 81.8 | **10.7** | 7.0% | 7.5 / 10.7 | 16.7 | 4.0 | 116 |
+| p2_bdq_down120_a0 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 120}]}` | ilic | 78.1 | **7.2** | 3.3% | 5.2 / 7.2 | 16.7 | 4.8 | 119 |
+| p12_kth_pose_canon_e16_down32_e24 | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 32}]}` | ilic | 81.9 | **11.0** | 7.4% | 11.0 / 10.4 | 16.7 | 4.2 | 85 |
+| p2_bdq_down64_a5_ens | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 64}]}` | ilic | 80.9 | **10.4** | 6.7% | 7.0 / 10.4 | 16.7 | 4.0 | 70 |
+| p2_bdq_down64_a1_ens_s3 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 64}]}` | ilic | 80.1 | **9.7** | 6.0% | 8.5 / 9.7 | 16.7 | 4.8 | 94 |
+| p2_bdq_down64_a3_ens | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 64}]}` | ilic | 82.9 | **12.5** | 8.9% | 9.4 / 12.5 | 16.7 | 4.0 | 118 |
+| p2_bdq_down120_a1_ens_s2 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 120}]}` | ilic | 77.1 | **7.2** | 3.3% | 5.5 / 7.2 | 16.7 | 3.7 | 117 |
+| p6_bdq_down64_a1_ens_stride4 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 64}]}` | ilic | 81.8 | **12.2** | 8.6% | 6.0 / 12.2 | 16.7 | 4.2 | 37 |
+| p2_bdq_down64_a1_ens | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 64}]}` | ilic | 82.1 | **12.5** | 8.9% | 7.2 / 12.5 | 16.7 | 4.8 | 100 |
+| p2_bdq_down64_a1_ens_s1 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 64}]}` | ilic | 82.6 | **13.4** | 9.8% | 6.9 / 13.4 | 16.7 | 4.2 | 117 |
+| p12_kth_pose_canon_e16_down8 | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 8}]}` | ilic | 89.1 | **20.1** | 16.8% | 13.4 / 20.1 | 16.7 | 4.5 | 49 |
+| p2_bdq_down64_a0_s1 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 64}]}` | ilic | 80.9 | **12.0** | 8.4% | 7.0 / 12.0 | 16.7 | 4.8 | 116 |
+| p12_kth_pose_canon_e16_down8_s1 | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 8}]}` | ilic | 88.3 | **20.4** | 17.2% | 15.1 / 20.4 | 16.7 | 4.0 | 39 |
+| p6_bdq_down64_a1_ens_e24 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 64}]}` | ilic | 82.4 | **14.5** | 11.0% | 7.0 / 14.5 | 16.7 | 4.3 | 140 |
+| p2_bdq_down120_a1_ens | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 120}]}` | ilic | 75.9 | **8.5** | 4.7% | 5.2 / 8.5 | 16.7 | 4.8 | 104 |
+| p2_bdq_down64_a1_ens_s2 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 64}]}` | ilic | 76.9 | **9.9** | 6.1% | 7.2 / 9.9 | 16.7 | 3.8 | 95 |
+| p12_kth_pose_canon_e16_down4_s1 | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 4}]}` | ilic | 90.3 | **23.6** | 20.5% | 21.1 / 23.6 | 36.1 | 4.0 | 33 |
+| p12_kth_pose_canon_e16_e24 | kth | `{type: pose, every: 16, width: 2, canonical: 0.5}` | ilic | 91.6 | **25.1** | 22.1% | 19.9 / 25.1 | 57.9 | 4.3 | 54 |
+| p12_kth_pose_canon_e16_down4 | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 4}]}` | ilic | 91.8 | **25.3** | 22.3% | 16.6 / 25.3 | 29.3 | 5.4 | 34 |
+| p2_bdq_down120_a0_s1 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 120}]}` | ilic | 74.9 | **8.5** | 4.7% | 6.4 / 8.5 | 16.7 | 5.0 | 119 |
+| p2_bdq_down120_a1_ens_s1 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 120}]}` | ilic | 75.8 | **9.5** | 5.8% | 5.0 / 9.5 | 16.7 | 4.0 | 118 |
+| p12_kth_pose_canon_e16_s1 | kth | `{type: pose, every: 16, width: 2, canonical: 0.5}` | ilic | 92.0 | **28.3** | 25.4% | 18.7 / 28.3 | 50.3 | 4.7 | 34 |
+| p2_bdq_down48_a3_ens_s1 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 48}]}` | ilic | 87.5 | **24.7** | 21.7% | 10.4 / 24.7 | 16.7 | 5.5 | 117 |
+| p12_kth_pose_canon_e16 | kth | `{type: pose, every: 16, width: 2, canonical: 0.5}` | ilic | 91.5 | **29.1** | 26.3% | 19.6 / 29.1 | 38.0 | 5.9 | 30 |
+| p2_bdq_down48_a3_ens | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 48}]}` | ilic | 87.3 | **25.3** | 22.3% | 12.5 / 25.3 | 16.7 | 4.3 | 117 |
+| p1_diff_down64_stride4 | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 64}]}` | ilic | 71.6 | **11.4** | 7.7% | 6.0 / 11.4 | 16.7 | 4.2 | 38 |
+| p1_diff_down64_s1 | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 64}]}` | ilic | 70.7 | **10.9** | 7.2% | 6.2 / 10.9 | 16.7 | 4.0 | 37 |
+| p2_bdq_down48_a1_ens_s1 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 48}]}` | ilic | 87.3 | **27.9** | 25.1% | 12.9 / 27.9 | 16.7 | 4.0 | 117 |
+| p2_bdq_down32_a1_ens | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | ilic | 91.8 | **32.4** | 29.8% | 14.2 / 32.4 | 16.7 | 4.3 | 114 |
+| p12_kth_pose_canon_e8 | kth | `{type: pose, every: 8, width: 2, canonical: 0.5}` | ilic | 96.3 | **37.5** | 35.0% | 21.7 / 37.5 | 73.9 | 4.5 | 53 |
+| p1_diff_down64 | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 64}]}` | ilic | 69.9 | **11.0** | 7.4% | 6.2 / 11.0 | 16.7 | 3.8 | 34 |
+| p1_diff_down64_e24 | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 64}]}` | ilic | 71.2 | **12.7** | 9.1% | 6.4 / 12.7 | 16.7 | 4.0 | 131 |
+| p6_bdq_down32_a3_ens_stride4 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | ilic | 92.3 | **35.5** | 32.9% | 17.1 / 35.5 | 16.7 | 4.0 | 70 |
+| p2_bdq_down32_a3_ens_s3 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | ilic | 92.0 | **35.8** | 33.3% | 14.0 / 35.8 | 16.7 | 4.0 | 116 |
+| p2_unet_down64_a0 | kth | `{type: chain, stages: [{type: unet3d}, {type: down, factor: 64}]}` | ilic | 66.1 | **9.9** | 6.1% | 6.5 / 9.9 | 16.7 | 4.0 | 142 |
+| p12_kth_pose_canon_e16_down16_scenario | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 16}]}` | scenario | 73.7 | **18.2** | 14.8% | 14.0 / 18.2 | 16.7 | 4.8 | 29 |
+| p12_kth_pose_e16 | kth | `{type: pose, every: 16, width: 2}` | ilic | 93.3 | **38.1** | 35.7% | 23.7 / 38.1 | 44.5 | 4.0 | 20 |
+| p2_bdq_down32_a3_ens_s1 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | ilic | 92.1 | **37.5** | 35.0% | 19.4 / 37.5 | 16.7 | 4.0 | 115 |
+| p12_kth_pose_canon_e16_down32_scenario_s1 | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 32}]}` | scenario | 68.7 | **14.3** | 10.8% | 12.0 / 14.3 | 16.7 | 4.3 | 49 |
+| p12_kth_pose_canon_e16_scenario | kth | `{type: pose, every: 16, width: 2, canonical: 0.5}` | scenario | 81.7 | **27.5** | 24.6% | 20.3 / 27.5 | 32.5 | 4.0 | 21 |
+| p12_kth_pose_canon_e16_down16_scenario_s1 | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 16}]}` | scenario | 73.0 | **19.2** | 15.9% | 14.2 / 19.2 | 16.7 | 4.2 | 49 |
+| p12_kth_pose_canon_e16_down4_scenario | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 4}]}` | scenario | 79.7 | **25.8** | 22.9% | 18.0 / 25.8 | 16.2 | 4.5 | 38 |
+| p2_bdq_down32_a1_ens_s2 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | ilic | 93.0 | **39.3** | 37.0% | 15.9 / 39.3 | 16.7 | 4.0 | 113 |
+| p2_bdq_down32_a5_ens | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | ilic | 91.8 | **38.3** | 35.9% | 15.4 / 38.3 | 16.7 | 4.3 | 66 |
+| p2_bdq_down32_a3_ens_s2 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | ilic | 92.6 | **39.5** | 37.1% | 14.2 / 39.5 | 16.7 | 4.2 | 115 |
+| p12_kth_pose_e16_scenario | kth | `{type: pose, every: 16, width: 2}` | scenario | 84.8 | **31.7** | 29.0% | 21.3 / 31.7 | 31.8 | 4.0 | 31 |
+| p12_kth_pose_canon_e16_down32_scenario | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 32}]}` | scenario | 66.3 | **13.3** | 9.8% | 11.3 / 13.3 | 16.7 | 4.3 | 49 |
+| p12_kth_pose_scenario | kth | `{type: pose, every: 4, width: 2}` | scenario | 90.8 | **38.0** | 35.6% | 25.3 / 38.0 | 49.2 | 4.0 | 40 |
+| p12_kth_pose_scenario_s1 | kth | `{type: pose, every: 4, width: 2}` | scenario | 90.2 | **37.5** | 35.1% | 28.7 / 37.5 | 49.2 | 4.0 | 58 |
+| p1_diff_down64_tshuffle | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 64}, {type: tshuffle}]}` | ilic | 64.2 | **11.9** | 8.2% | 7.0 / 11.9 | 16.7 | 4.0 | 18 |
+| p12_kth_pose_canon | kth | `{type: pose, every: 4, width: 2, canonical: 0.5}` | ilic | 97.3 | **45.2** | 43.1% | 22.1 / 45.2 | 79.1 | 4.0 | 68 |
+| p2_bdq_down32_a3_ens | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | ilic | 93.0 | **40.8** | 38.5% | 18.2 / 40.8 | 16.7 | 4.0 | 116 |
+| p12_kth_pose_canon_e16_down64 | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 64}]}` | ilic | 60.5 | **8.4** | 4.6% | 7.2 / 8.4 | 16.7 | 4.0 | 49 |
+| p12_kth_pose_canon_e16_down8_scenario | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 8}]}` | scenario | 75.0 | **23.3** | 20.2% | 14.5 / 23.3 | 16.7 | 5.0 | 29 |
+| p12_kth_pose_canon_e16_scenario_s1 | kth | `{type: pose, every: 16, width: 2, canonical: 0.5}` | scenario | 81.0 | **29.7** | 26.9% | 20.5 / 29.7 | 34.2 | 4.0 | 39 |
+| p12_kth_pose_canon_e16_down32_scenario_e24 | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 32}]}` | scenario | 64.7 | **13.7** | 10.1% | 10.7 / 13.7 | 16.7 | 5.3 | 114 |
+| p2_bdq_down32_a3_r3d | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | ilic | 92.8 | **42.1** | 39.9% | 19.7 / 42.1 | 16.7 | 4.0 | 83 |
+| p12_kth_pose_canon_e8_scenario | kth | `{type: pose, every: 8, width: 2, canonical: 0.5}` | scenario | 86.2 | **36.2** | 33.7% | 22.0 / 36.2 | 52.3 | 4.5 | 53 |
+| p2_bdq_down32_a3_r18 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | ilic | 90.6 | **40.6** | 38.4% | 18.9 / 40.6 | 16.7 | 4.8 | 93 |
+| p2_bdq_down32_a1_ens_s1 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | ilic | 91.3 | **41.6** | 39.4% | 15.1 / 41.6 | 16.7 | 4.7 | 115 |
+| p6_bdq_down32_a3_ens_e24 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | ilic | 92.1 | **42.5** | 40.3% | 25.4 / 42.5 | 16.7 | 4.0 | 138 |
+| p12_kth_pose_canon_e16_down4_scenario_s1 | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 4}]}` | scenario | 79.5 | **30.2** | 27.4% | 19.0 / 30.2 | 24.3 | 5.2 | 34 |
+| p2_bdq_a5_ens_warm_s1 | kth | `{type: bdq}` | ilic | 78.9 | **30.3** | 27.5% | 15.4 / 30.3 | 30.8 | 4.7 | 162 |
+| p12_kth_pose_canon_e16_scenario_e24 | kth | `{type: pose, every: 16, width: 2, canonical: 0.5}` | scenario | 79.2 | **31.0** | 28.3% | 22.0 / 31.0 | 42.0 | 4.0 | 114 |
+| p2_bdq_a5_ens | kth | `{type: bdq}` | ilic | 84.4 | **37.0** | 34.5% | 13.2 / 37.0 | 28.8 | 3.8 | 118 |
+| p1_diff_down120 | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 120}]}` | ilic | 54.2 | **6.9** | 3.0% | 3.7 / 6.9 | 16.7 | 4.0 | 37 |
+| p2_bdq_down8_a5_ens | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 8}]}` | ilic | 82.8 | **35.6** | 33.1% | 13.9 / 35.6 | 16.7 | 4.0 | 112 |
+| p2_bdq_down48_a0 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 48}]}` | ilic | 83.3 | **36.3** | 33.8% | 16.4 / 36.3 | 16.7 | 4.0 | 117 |
+| p1_diff_down48 | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 48}]}` | ilic | 83.6 | **37.0** | 34.5% | 24.7 / 37.0 | 16.7 | 4.0 | 36 |
+| p12_kth_pose_canon_scenario | kth | `{type: pose, every: 4, width: 2, canonical: 0.5}` | scenario | 90.5 | **44.2** | 42.1% | 22.2 / 44.2 | 43.8 | 3.8 | 59 |
+| p6_bdq_a5_ens_tshuffle | kth | `{type: chain, stages: [{type: bdq}, {type: tshuffle}]}` | ilic | 76.3 | **29.9** | 27.2% | 13.7 / 29.9 | 28.8 | 4.0 | 39 |
+| p1_diff_down48_s1 | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 48}]}` | ilic | 82.4 | **36.3** | 33.8% | 24.7 / 36.3 | 16.7 | 4.2 | 29 |
+| p2_bdq_down24_a1_ens | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 24}]}` | ilic | 90.8 | **46.2** | 44.1% | 19.4 / 46.2 | 16.7 | 5.5 | 114 |
+| p12_kth_pose | kth | `{type: pose, every: 4, width: 2}` | ilic | 97.8 | **53.3** | 51.7% | 34.8 / 53.3 | 94.6 | 4.0 | 95 |
+| p12_kth_pose_s1 | kth | `{type: pose, every: 4, width: 2}` | ilic | 97.8 | **53.5** | 51.8% | 33.6 / 53.5 | 82.4 | 4.0 | 57 |
+| p2_bdq_down24_a3_ens | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 24}]}` | ilic | 93.0 | **48.8** | 46.9% | 22.9 / 48.8 | 16.7 | 4.7 | 115 |
+| p2_bdq_a3_lr3e-3 | kth | `{type: bdq}` | ilic | 89.1 | **46.2** | 44.1% | 18.7 / 46.2 | 35.8 | 4.0 | 86 |
+| p2_bdq_down16_a5_ens | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 16}]}` | ilic | 96.5 | **54.0** | 52.4% | 23.7 / 54.0 | 16.7 | 4.5 | 116 |
+| p2_bdq_a5_lr3e-3_s1 | kth | `{type: bdq}` | ilic | 90.3 | **48.0** | 46.1% | 26.3 / 48.0 | 26.9 | 4.7 | 92 |
+| p2_bdq_a5_lr3e-3 | kth | `{type: bdq}` | ilic | 76.9 | **35.3** | 32.8% | 15.2 / 35.3 | 32.1 | 5.2 | 92 |
+| p2_bdq_down48_a1_ens | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 48}]}` | ilic | 82.9 | **41.3** | 39.1% | 24.9 / 41.3 | 16.7 | 4.0 | 87 |
+| p12_kth_pose_canon_e16_down64_scenario | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 64}]}` | scenario | 49.7 | **8.3** | 4.5% | 7.2 / 8.3 | 16.7 | 4.3 | 49 |
+| p2_bdq_down64_a0_scenario | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 64}]}` | scenario | 52.5 | **11.8** | 8.2% | 11.8 / 11.2 | 16.7 | 4.0 | 117 |
+| p2_bdq_down32_a1_ens_scenario_s1 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | scenario | 71.0 | **30.7** | 27.9% | 17.7 / 30.7 | 16.7 | 4.2 | 115 |
+| p2_bdq_a10_ens | kth | `{type: bdq}` | ilic | 71.2 | **31.3** | 28.6% | 14.2 / 31.3 | 31.3 | 4.7 | 72 |
+| p2_bdq_a3_lr3e-3_s3 | kth | `{type: bdq}` | ilic | 68.4 | **28.9** | 26.1% | 11.4 / 28.9 | 28.9 | 5.0 | 92 |
+| p2_bdq_down16_a3_ens_scenario_s1 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 16}]}` | scenario | 76.2 | **37.0** | 34.6% | 22.8 / 37.0 | 16.7 | 4.3 | 114 |
+| p2_bdq_down16_a3_ens | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 16}]}` | ilic | 95.8 | **57.0** | 55.5% | 25.6 / 57.0 | 16.7 | 4.2 | 115 |
+| p2_bdq_down24_a3_ens_s1 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 24}]}` | ilic | 93.5 | **54.8** | 53.2% | 26.4 / 54.8 | 16.7 | 4.7 | 115 |
+| p2_bdq_a5_ens_s1 | kth | `{type: bdq}` | ilic | 86.5 | **48.0** | 46.1% | 18.2 / 48.0 | 30.1 | 5.7 | 111 |
+| p6_bdq_down16_a3_ens_e24 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 16}]}` | ilic | 96.0 | **57.5** | 56.0% | 34.6 / 57.5 | 17.1 | 4.0 | 140 |
+| p2_bdq_down4_a5_ens | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 4}]}` | ilic | 90.6 | **52.3** | 50.6% | 29.4 / 52.3 | 23.7 | 5.0 | 61 |
+| p2_bdq_down16_a5_ens_scenario | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 16}]}` | scenario | 74.2 | **36.0** | 33.5% | 25.3 / 36.0 | 16.7 | 4.0 | 115 |
+| p2_bdq_down64_a1_ens_scenario | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 64}]}` | scenario | 50.8 | **12.7** | 9.1% | 9.5 / 12.7 | 16.7 | 4.0 | 113 |
+| p2_bdq_down64_a1_ens_scenario_s2 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 64}]}` | scenario | 53.0 | **14.8** | 11.3% | 11.3 / 14.8 | 16.0 | 4.8 | 99 |
+| p2_bdq_a7_ens_s2 | kth | `{type: bdq}` | ilic | 67.4 | **29.4** | 26.6% | 13.4 / 29.4 | 30.8 | 4.5 | 117 |
+| p2_bdq_down24_a3_ens_scenario | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 24}]}` | scenario | 66.7 | **28.8** | 26.0% | 22.0 / 28.8 | 16.7 | 4.0 | 108 |
+| p2_bdq_a5_ens_warm | kth | `{type: bdq}` | ilic | 61.4 | **23.6** | 20.5% | 11.4 / 23.6 | 28.6 | 5.4 | 185 |
+| p2_bdq_a7_ens_warm | kth | `{type: bdq}` | ilic | 64.7 | **27.1** | 24.2% | 11.4 / 27.1 | 30.3 | 4.0 | 89 |
+| p2_bdq_down64_a1_ens_scenario_s1 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 64}]}` | scenario | 51.5 | **14.0** | 10.5% | 8.7 / 14.0 | 14.5 | 4.3 | 114 |
+| p6_bdq_a5_ens_warm_tshuffle | kth | `{type: chain, stages: [{type: bdq}, {type: tshuffle}]}` | ilic | 56.0 | **18.9** | 15.6% | 8.9 / 18.9 | 27.6 | 4.3 | 36 |
+| p2_bdq_a5_ens_s3 | kth | `{type: bdq}` | ilic | 92.3 | **55.2** | 53.6% | 24.6 / 55.2 | 29.3 | 4.8 | 113 |
+| p2_bdq_down32_a3_ens_scenario_s2 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | scenario | 66.3 | **29.5** | 26.7% | 16.5 / 29.5 | 16.7 | 4.2 | 104 |
+| p1_diff_down32_stride4 | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 32}]}` | ilic | 93.6 | **57.0** | 55.5% | 48.5 / 57.0 | 16.7 | 4.8 | 75 |
+| p2_bdq_down16_a3_ens_scenario | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 16}]}` | scenario | 73.7 | **37.3** | 34.9% | 18.8 / 37.3 | 16.7 | 5.0 | 115 |
+| p2_bdq_down32_a0 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | ilic | 89.5 | **53.2** | 51.5% | 33.8 / 53.2 | 16.7 | 4.0 | 115 |
+| p2_bdq_down16_a1_ens | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 16}]}` | ilic | 94.1 | **57.9** | 56.4% | 27.6 / 57.9 | 16.7 | 5.2 | 115 |
+| p2_bdq_down16_a3_ens_scenario_s2 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 16}]}` | scenario | 74.0 | **38.3** | 36.0% | 21.5 / 38.3 | 16.7 | 4.5 | 96 |
+| p2_bdq_down120_a1_ens_scenario | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 120}]}` | scenario | 45.7 | **10.3** | 6.6% | 5.3 / 10.3 | 16.7 | 4.0 | 88 |
+| p2_bdq_down16_a5_ens_s1 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 16}]}` | ilic | 94.0 | **58.7** | 57.3% | 27.1 / 58.7 | 16.7 | 4.0 | 116 |
+| p2_bdq_a7_ens_scenario_s2 | kth | `{type: bdq}` | scenario | 60.0 | **24.8** | 21.8% | 12.8 / 24.8 | 33.7 | 6.2 | 71 |
+| p2_bdq_down32_a3_ens_scenario | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | scenario | 66.2 | **31.2** | 28.4% | 16.8 / 31.2 | 16.7 | 4.0 | 116 |
+| p2_bdq_down32_a3_ens_s4 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | ilic | 89.8 | **55.2** | 53.6% | 35.1 / 55.2 | 16.7 | 4.3 | 115 |
+| p2_bdq_a10_lr3e-3 | kth | `{type: bdq}` | ilic | 90.8 | **56.5** | 55.0% | 33.8 / 56.5 | 27.8 | 5.4 | 74 |
+| p2_bdq_down16_a3_ens_s1 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 16}]}` | ilic | 95.0 | **61.2** | 59.9% | 26.1 / 61.2 | 16.7 | 4.0 | 114 |
+| p2_bdq_down32_a1_ens_scenario | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | scenario | 55.0 | **22.0** | 18.8% | 19.3 / 22.0 | 16.7 | 5.0 | 115 |
+| p2_bdq_a5_ens_s2 | kth | `{type: bdq}` | ilic | 93.0 | **60.0** | 58.7% | 25.4 / 60.0 | 22.4 | 5.2 | 114 |
+| p2_bdq_a5_ens_b3 | kth | `{type: bdq}` | ilic | 90.3 | **58.0** | 56.6% | 26.8 / 58.0 | 29.9 | 5.2 | 171 |
+| p2_bdq_a7_ens | kth | `{type: bdq}` | ilic | 95.0 | **62.9** | 61.7% | 33.1 / 62.9 | 27.6 | 4.7 | 122 |
+| p2_bdq_a3_scenario | kth | `{type: bdq}` | scenario | 55.8 | **24.7** | 21.6% | 16.8 / 24.7 | 30.5 | 4.0 | 132 |
+| p2_bdq_a1_vadv | kth | `{type: bdq}` | ilic | 93.8 | **62.7** | 61.5% | 29.8 / 62.7 | 39.1 | 5.5 | 133 |
+| p2_bdq_down48_a3_ens_scenario | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 48}]}` | scenario | 56.8 | **26.0** | 23.0% | 15.2 / 26.0 | 16.7 | 4.0 | 136 |
+| p1_diff_down32_tshuffle | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 32}, {type: tshuffle}]}` | ilic | 90.0 | **59.2** | 57.8% | 52.8 / 59.2 | 16.7 | 4.0 | 36 |
+| p1_diff_down32_s1 | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 32}]}` | ilic | 93.5 | **62.9** | 61.7% | 50.0 / 62.9 | 16.7 | 4.0 | 37 |
+| p1_diff_down40 | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 40}]}` | ilic | 87.8 | **57.2** | 55.7% | 47.3 / 57.2 | 16.7 | 4.0 | 37 |
+| p1_diff_down16_scenario | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 16}]}` | scenario | 81.0 | **50.7** | 48.9% | 44.3 / 50.7 | 16.5 | 4.0 | 71 |
+| p2_bdq_down32_a3_ens_scenario_s1 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | scenario | 62.2 | **32.2** | 29.5% | 16.7 / 32.2 | 16.7 | 4.3 | 116 |
+| p1_diff_down32 | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 32}]}` | ilic | 93.6 | **63.9** | 62.7% | 52.8 / 63.9 | 16.7 | 4.0 | 40 |
+| p2_bdq_a3_scenario_s3 | kth | `{type: bdq}` | scenario | 74.2 | **44.7** | 42.6% | 24.2 / 44.7 | 39.7 | 5.7 | 92 |
+| p2_bdq_a1_ens | kth | `{type: bdq}` | ilic | 94.1 | **65.2** | 64.1% | 37.3 / 65.2 | 37.5 | 4.0 | 113 |
+| p2_bdq_a5_ens_b3_s1 | kth | `{type: bdq}` | ilic | 96.3 | **67.4** | 66.4% | 32.6 / 67.4 | 42.0 | 4.2 | 172 |
+| p2_bdq_a7_ens_scenario | kth | `{type: bdq}` | scenario | 53.3 | **24.5** | 21.5% | 14.2 / 24.5 | 17.7 | 4.0 | 114 |
+| p2_bdq_a7_ens_s1 | kth | `{type: bdq}` | ilic | 95.2 | **66.7** | 65.7% | 34.6 / 66.7 | 44.0 | 4.0 | 117 |
+| p2_down4_bdq_a3 | kth | `{type: chain, stages: [{type: down, factor: 4}, {type: bdq}]}` | ilic | 93.1 | **65.1** | 63.9% | 31.9 / 65.1 | 49.5 | 4.8 | 103 |
+| p2_bdq_a3_ens | kth | `{type: bdq}` | ilic | 96.7 | **68.6** | 67.6% | 47.8 / 68.6 | 31.6 | 4.0 | 112 |
+| p2_bdq_a3_lr3e-3_s1 | kth | `{type: bdq}` | ilic | 94.5 | **68.7** | 67.8% | 31.6 / 68.7 | 32.6 | 5.7 | 92 |
+| p2_bdq_a3_scenario_s1 | kth | `{type: bdq}` | scenario | 64.5 | **39.3** | 37.0% | 16.7 / 39.3 | 34.2 | 4.0 | 120 |
+| p2_bdq_a3_lr3e-3_s2 | kth | `{type: bdq}` | ilic | 91.6 | **66.6** | 65.5% | 35.8 / 66.6 | 34.3 | 4.2 | 91 |
+| p2_bdq_a5_ens_scenario | kth | `{type: bdq}` | scenario | 78.7 | **54.0** | 52.4% | 31.7 / 54.0 | 45.2 | 4.8 | 158 |
+| p1_diff_down8_scenario | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 8}]}` | scenario | 86.2 | **61.7** | 60.4% | 50.2 / 61.7 | 16.7 | 3.7 | 36 |
+| p2_bdq_a1 | kth | `{type: bdq}` | ilic | 93.5 | **69.9** | 69.0% | 31.3 / 69.9 | 35.1 | 4.8 | 122 |
+| p2_bdq_a7_ens_scenario_s1 | kth | `{type: bdq}` | scenario | 67.5 | **45.0** | 42.9% | 26.3 / 45.0 | 30.7 | 4.3 | 103 |
+| p2_vae_a1_vadv | kth | `{type: vae_latent}` | ilic | 96.2 | **75.6** | 75.0% | 54.0 / 75.6 | 16.7 | 4.0 | 408 |
+| p2_bdq_a5_ens_warm_scenario | kth | `{type: bdq}` | scenario | 32.7 | **12.5** | 8.9% | 5.3 / 12.5 | 17.8 | 4.3 | 139 |
+| p2_vae_a1_ens_warm | kth | `{type: vae_latent}` | ilic | 93.1 | **74.1** | 73.4% | 51.2 / 74.1 | 16.7 | 4.0 | 316 |
+| p1_diff_down24_scenario | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 24}]}` | scenario | 69.0 | **50.3** | 48.5% | 45.2 / 50.3 | 16.7 | 4.0 | 37 |
+| p2_bdq_a1_scenario | kth | `{type: bdq}` | scenario | 79.2 | **61.2** | 59.9% | 38.0 / 61.2 | 55.5 | 4.0 | 133 |
+| p2_bdq_a3_scenario_s2 | kth | `{type: bdq}` | scenario | 73.7 | **55.7** | 54.1% | 35.2 / 55.7 | 25.2 | 4.2 | 115 |
+| p2_vae_a1_vadv_b3_scenario | kth | `{type: vae_latent}` | scenario | 83.0 | **65.0** | 63.9% | 60.3 / 65.0 | 16.7 | 4.0 | 419 |
+| p1_diff_down48_scenario | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 48}]}` | scenario | 44.0 | **26.5** | 23.6% | 21.0 / 26.5 | 16.7 | 4.0 | 36 |
+| p1_diff_down24 | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 24}]}` | ilic | 94.3 | **77.8** | 77.2% | 59.9 / 77.8 | 16.7 | 5.5 | 35 |
+| p1_diff_down32_scenario | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 32}]}` | scenario | 58.0 | **42.7** | 40.5% | 40.5 / 42.7 | 16.7 | 3.8 | 68 |
+| p2_unet_a05_ens | kth | `{type: unet3d}` | ilic | 94.1 | **78.9** | 78.5% | 44.5 / 78.9 | 47.2 | 4.2 | 84 |
+| p2_vae_a1_ens_b3 | kth | `{type: vae_latent}` | ilic | 97.0 | **81.8** | 81.4% | 58.7 / 81.8 | 16.7 | 4.0 | 298 |
+| p2_vae_a1_ens | kth | `{type: vae_latent}` | ilic | 97.3 | **82.6** | 82.3% | 58.2 / 82.6 | 16.7 | 4.0 | 274 |
+| p2_vae_a05_ens | kth | `{type: vae_latent}` | ilic | 95.7 | **81.3** | 80.9% | 50.5 / 81.3 | 16.7 | 4.0 | 246 |
+| p5_sanity_mean | kth | `{type: mean}` | ilic | 36.6 | **22.4** | 19.3% | 18.7 / 22.4 | - | - | 53 |
+| p1_diff_down64_scenario | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 64}]}` | scenario | 23.3 | **9.5** | 5.8% | 9.5 / 8.8 | 16.7 | 4.0 | 30 |
+| p1_diff_down20 | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 20}]}` | ilic | 95.3 | **82.4** | 82.1% | 64.0 / 82.4 | 16.7 | 5.0 | 39 |
+| p2_unet_a3 | kth | `{type: unet3d}` | ilic | 16.7 | **4.0** | 0.0% | 4.0 / 4.0 | 16.7 | 4.0 | 70 |
+| p2_unet_down64_a1_ens | kth | `{type: chain, stages: [{type: unet3d}, {type: down, factor: 64}]}` | ilic | 16.7 | **4.0** | 0.0% | 4.0 / 4.0 | 16.7 | 4.0 | 63 |
+| p5_sanity_const | kth | `{type: const}` | ilic | 16.7 | **4.0** | 0.0% | 4.0 / 3.8 | - | - | 73 |
+| p2_vae_a1 | kth | `{type: vae_latent}` | ilic | 97.2 | **85.1** | 84.9% | 61.9 / 85.1 | 16.7 | 4.0 | 396 |
+| p1_down64 | kth | `{type: down, factor: 64}` | ilic | 48.7 | **38.1** | 35.7% | 32.1 / 38.1 | 16.7 | 8.4 | 34 |
+| p1_diff_down16 | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 16}]}` | ilic | 94.8 | **84.6** | 84.4% | 70.1 / 84.6 | 16.7 | 4.0 | 36 |
+| p2_vae_a1_vadv_b3_s1 | kth | `{type: vae_latent}` | ilic | 96.7 | **87.0** | 86.9% | 75.3 / 87.0 | 16.7 | 4.2 | 413 |
+| p1_bdqfixed_s2_l8 | kth | `{type: bdq_fixed, sigma: 2.0, levels: 8}` | ilic | 96.8 | **87.8** | 87.7% | 68.2 / 87.8 | 18.9 | 4.0 | 36 |
+| p2_vae_a1_ens_b3_s1 | kth | `{type: vae_latent}` | ilic | 96.8 | **89.5** | 89.5% | 60.9 / 89.5 | 16.7 | 4.0 | 283 |
+| p1_diff_down8 | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 8}]}` | ilic | 95.5 | **88.3** | 88.3% | 73.6 / 88.3 | 16.7 | 5.9 | 39 |
+| p1_bdqfixed_tshuffle | kth | `{type: chain, stages: [{type: bdq_fixed, sigma: 2.0, levels: 8}, {type: tshuffle}]}` | ilic | 95.0 | **89.1** | 89.1% | 65.4 / 89.1 | 17.4 | 4.2 | 36 |
+| p1_fgonly | kth | `{type: fg_only, thresh: 20}` | ilic | 97.3 | **93.5** | 93.7% | 92.3 / 93.5 | 81.6 | 10.5 | 36 |
+| p2_unet_a1_ens | kth | `{type: unet3d}` | ilic | 91.8 | **89.1** | 89.1% | 88.8 / 89.1 | 69.6 | 9.7 | 74 |
+| p2_unet_a1_vadv | kth | `{type: unet3d}` | ilic | 92.8 | **92.3** | 92.5% | 89.6 / 92.3 | 25.8 | 5.9 | 54 |
+| p1_pix16 | kth | `{type: pixelate, factor: 16}` | ilic | 93.5 | **93.1** | 93.3% | 90.8 / 93.1 | 16.7 | 9.9 | 35 |
+| p2_unet_a1_s1 | kth | `{type: unet3d}` | ilic | 96.0 | **96.2** | 96.5% | 94.3 / 96.2 | 17.4 | 6.7 | 72 |
+| p1_blur4 | kth | `{type: blur, sigma: 4}` | ilic | 97.0 | **97.5** | 97.9% | 97.5 / 96.3 | 16.7 | 16.6 | 70 |
+| p1_blur8 | kth | `{type: blur, sigma: 8}` | ilic | 94.5 | **95.0** | 95.3% | 95.0 / 94.8 | 16.7 | 8.7 | 70 |
+| p11_kth_saliency_k25 | kth | `{type: taskmask, keep: 0.25, fill: gray, head: saliency}` | ilic | 98.2 | **98.8** | 99.3% | 97.8 / 98.8 | 97.5 | 68.2 | 36 |
+| p1_down16 | kth | `{type: down, factor: 16}` | ilic | 91.8 | **92.6** | 92.8% | 92.6 / 92.1 | 16.7 | 11.5 | 35 |
+| p1_pix8 | kth | `{type: pixelate, factor: 8}` | ilic | 96.3 | **97.2** | 97.5% | 96.2 / 97.2 | 16.7 | 14.0 | 70 |
+| p1_raw_seq | kth | `{type: raw}` | seq | 99.2 | **100.0** | 100.5% | 100.0 / 100.0 | 99.0 | 100.0 | 73 |
+| p1_diff | kth | `{type: diff, gain: 4.0}` | ilic | 96.5 | **97.5** | 97.9% | 93.0 / 97.5 | 82.9 | 13.5 | 35 |
+| p1_down8 | kth | `{type: down, factor: 8}` | ilic | 96.2 | **97.2** | 97.5% | 97.2 / 94.6 | 19.1 | 10.9 | 36 |
+| p1_down4 | kth | `{type: down, factor: 4}` | ilic | 97.0 | **98.2** | 98.6% | 97.7 / 98.2 | 79.6 | 37.5 | 106 |
+| p2_vae_recon | kth | `{type: vae_latent}` | ilic | 97.5 | **98.7** | 99.1% | 98.7 / 98.0 | 97.3 | 99.3 | 74 |
+| p1_hold4 | kth | `{type: hold, k: 4}` | ilic | 97.7 | **99.0** | 99.5% | 98.8 / 99.0 | 95.2 | 99.5 | 54 |
+| p1_pix4 | kth | `{type: pixelate, factor: 4}` | ilic | 97.7 | **99.0** | 99.5% | 98.2 / 99.0 | 58.0 | 23.2 | 70 |
+| p1_down2 | kth | `{type: down, factor: 2}` | ilic | 97.0 | **98.5** | 98.9% | 98.0 / 98.5 | 96.3 | 78.6 | 35 |
+| p11_kth_mask_k25_a1 | kth | `{type: taskmask, keep: 0.25, fill: gray}` | ilic | 94.8 | **96.7** | 97.0% | 96.7 / 96.7 | 76.6 | 42.3 | 90 |
+| p1_blur2 | kth | `{type: blur, sigma: 2}` | ilic | 97.7 | **99.5** | 100.0% | 99.5 / 99.5 | 62.2 | 34.6 | 36 |
+| p1_raw | kth | `{type: raw}` | ilic | 97.5 | **99.5** | 100.0% | 99.5 / 99.0 | 97.2 | 99.3 | 106 |
+| p1_personbox | kth | `{type: person_box, mode: black, every: 8, dilate: 6}` | ilic | 94.1 | **96.3** | 96.7% | 96.3 / 96.0 | 52.5 | 81.4 | 59 |
+| p11_kth_mask_k25_bdq_a1 | kth | `{type: taskmask, keep: 0.25, fill: gray, inner: {type: bdq}}` | ilic | 80.1 | **82.9** | 82.7% | 66.6 / 82.9 | 19.4 | 4.0 | 86 |
+| p5_sanity_shuffle | kth | `{type: raw}` | ilic | - | **2.8** | -1.2% | 2.8 / 1.8 | - | - | 47 |
+| p1_tshuffle | kth | `{type: tshuffle}` | ilic | 95.5 | **99.0** | 99.5% | 99.0 / 98.0 | 71.7 | 99.2 | 38 |
+| p11_kth_mask_k25_a0 | kth | `{type: taskmask, keep: 0.25, fill: gray}` | ilic | 92.5 | **96.2** | 96.5% | 94.8 / 96.2 | 41.1 | 17.1 | 91 |
+| p10_kth_bdq_down120_a1_ens_scenario_xh | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 120}]}` | scenario | - | **4.0** | -0.0% | 4.0 / 2.0 | - | 4.0 | 13 |
+| p10_kth_bdq_down120_a1_ens | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 120}]}` | ilic | - | **5.0** | 1.1% | 5.0 / 4.9 | - | 4.0 | 18 |
+| p10_kth_bdq_a5_ens_warm_scenario_xh | kth | `{type: bdq}` | scenario | - | **6.0** | 2.1% | 4.0 / 6.0 | - | 5.0 | 14 |
+| p10_kth_bdq_down64_a1_ens | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 64}]}` | ilic | - | **6.0** | 2.1% | 5.3 / 6.0 | - | 4.0 | 18 |
+| p10_kth_bdq_a3_scenario_xh | kth | `{type: bdq}` | scenario | - | **6.5** | 2.6% | 6.5 / 5.5 | - | 5.0 | 24 |
+| p10_kth_pose_canon_e16_down64_scenario_xh | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 64}]}` | scenario | - | **6.5** | 2.6% | 6.0 / 6.5 | - | 4.0 | 26 |
+| p10_kth_bdq_down64_a1_ens_scenario_xh | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 64}]}` | scenario | - | **7.5** | 3.7% | 6.5 / 7.5 | - | 4.0 | 22 |
+| p1_bgmedian_scenario | kth | `{type: bg_median}` | scenario | 56.0 | **64.0** | 62.8% | 64.0 / 62.0 | 27.3 | 19.3 | 69 |
+| p10_kth_bdq_a7_ens_scenario_xh | kth | `{type: bdq}` | scenario | - | **8.0** | 4.2% | 3.5 / 8.0 | - | 4.0 | 12 |
+| p10_kth_bdq_down64_a1_ens_scenario_s1_xh | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 64}]}` | scenario | - | **8.0** | 4.2% | 8.0 / 4.0 | - | 4.0 | 12 |
+| p10_kth_diff_down64_scenario_xh | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 64}]}` | scenario | - | **8.0** | 4.2% | 7.0 / 8.0 | - | 3.0 | 24 |
+| p10_kth_pose_canon_e16_down32_scenario_xh | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 32}]}` | scenario | - | **8.0** | 4.2% | 8.0 / 5.0 | - | 4.0 | 26 |
+| p4_dino_kth_pose_canon_e16_down16 | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 16}]}` | ilic | - | **8.4** | 4.6% | - / - | - | - | 31 |
+| p10_kth_bdq_a7_ens_scenario_s2_xh | kth | `{type: bdq}` | scenario | - | **8.5** | 4.7% | 5.5 / 8.5 | - | 4.0 | 12 |
+| p10_kth_pose_canon_e16_down64 | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 64}]}` | ilic | - | **8.9** | 5.1% | 6.3 / 8.9 | - | 4.1 | 31 |
+| p1_raw_scenario | kth | `{type: raw}` | scenario | 88.7 | **97.7** | 98.1% | 95.2 / 97.7 | 92.8 | 97.7 | 44 |
+| p10_kth_bdq_down64_a1_ens_scenario | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 64}]}` | scenario | - | **9.1** | 5.4% | 7.9 / 9.1 | - | 4.3 | 33 |
+| p10_kth_bdq_down64_a1_ens_scenario_s2_xh | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 64}]}` | scenario | - | **9.5** | 5.8% | 9.5 / 6.0 | - | 4.5 | 8 |
+| p10_kth_diff_down120_scenario_xh | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 120}]}` | scenario | - | **9.5** | 5.8% | 6.0 / 9.5 | - | 5.5 | 13 |
+| p4_dino_kth_pose_canon_e16_down32_scenario | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 32}]}` | scenario | - | **9.5** | 5.8% | - / - | - | - | 31 |
+| p1_blur8_scenario | kth | `{type: blur, sigma: 8}` | scenario | 77.7 | **87.7** | 87.6% | 86.2 / 87.7 | 16.7 | 7.2 | 36 |
+| p10_kth_bdq_a3_scenario_s1_xh | kth | `{type: bdq}` | scenario | - | **10.5** | 6.8% | 8.0 / 10.5 | - | 4.0 | 13 |
+| p10_kth_pose_canon_e16_down16_scenario_xh_s1 | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 16}]}` | scenario | - | **10.5** | 6.8% | 10.5 / 9.5 | - | 4.0 | 27 |
+| p10_kth_pose_canon_e16_down16_scenario_xh_e24 | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 16}]}` | scenario | - | **11.0** | 7.3% | 10.0 / 11.0 | - | 4.0 | 38 |
+| p10_kth_pose_canon_e16_down16_scenario_xh | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 16}]}` | scenario | - | **11.5** | 7.9% | 11.5 / 9.0 | - | 4.0 | 26 |
+| p10_kth_bdq_down32_a3_ens_scenario_s1_xh | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | scenario | - | **12.0** | 8.4% | 9.5 / 12.0 | - | 4.0 | 13 |
+| p10_kth_bdq_down32_a3_ens_scenario_xh | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | scenario | - | **12.0** | 8.4% | 12.0 / 12.0 | - | 4.0 | 24 |
+| p10_kth_pose_canon_e16_down32_scenario_xh_s1 | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 32}]}` | scenario | - | **12.0** | 8.4% | 12.0 / 8.0 | - | 4.0 | 26 |
+| p10_kth_pose_canon_e16_down8_scenario_xh | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 8}]}` | scenario | - | **12.0** | 8.4% | 11.0 / 12.0 | - | 5.5 | 27 |
+| p10_kth_pose_canon_e16_down32 | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 32}]}` | ilic | - | **12.3** | 8.7% | 12.0 / 12.3 | - | 4.0 | 35 |
+| p1_down32 | kth | `{type: down, factor: 32}` | ilic | 78.6 | **91.0** | 91.1% | 91.0 / 89.0 | 16.7 | 10.7 | 37 |
+| p10_kth_pose_canon_e16_down16 | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 16}]}` | ilic | - | **12.5** | 8.9% | 10.3 / 12.5 | - | 4.0 | 12 |
+| p4_dino_bdq_a3_scenario | kth | `{type: bdq}` | scenario | - | **12.8** | 9.2% | - / - | - | - | 27 |
+| p10_kth_pose_canon_e16_down4_scenario_xh | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 4}]}` | scenario | - | **13.0** | 9.4% | 10.0 / 13.0 | - | 5.5 | 26 |
+| p4_dino_bdq_a3_s3 | kth | `{type: bdq}` | ilic | - | **13.0** | 9.5% | - / - | - | - | 18 |
+| p10_kth_pose_canon_e16_down8 | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 8}]}` | ilic | - | **13.2** | 9.6% | 10.9 / 13.2 | - | 4.9 | 28 |
+| p10_kth_pose_canon_e16_scenario_xh | kth | `{type: pose, every: 16, width: 2, canonical: 0.5}` | scenario | - | **13.5** | 9.9% | 8.0 / 13.5 | - | 4.5 | 34 |
+| p10_kth_diff_down64 | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 64}]}` | ilic | - | **13.9** | 10.4% | 11.2 / 13.9 | - | 4.0 | 32 |
+| p10_kth_pose_canon_e16_scenario_xh_s1 | kth | `{type: pose, every: 16, width: 2, canonical: 0.5}` | scenario | - | **14.0** | 10.5% | 12.0 / 14.0 | - | 4.5 | 16 |
+| p4_dino_kth_pose_canon_e16_down16_scenario | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 16}]}` | scenario | - | **14.0** | 10.5% | - / - | - | - | 23 |
+| p10_kth_bdq_a5_ens_warm | kth | `{type: bdq}` | ilic | - | **14.4** | 10.9% | 7.4 / 14.4 | - | 5.0 | 33 |
+| p10_kth_bdq_down32_a3_ens_scenario_xh_e24 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | scenario | - | **15.0** | 11.5% | 15.0 / 8.5 | - | 4.0 | 49 |
+| p10_dino_bdq_down16_a3_ens_scenario_xh | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 16}]}` | scenario | - | **15.5** | 12.0% | - / - | - | - | 12 |
+| p10_kth_pose_canon_e16_down4 | kth | `{type: chain, stages: [{type: pose, every: 16, width: 2, canonical: 0.5}, {type: down, factor: 4}]}` | ilic | - | **15.9** | 12.5% | 15.4 / 15.9 | - | 4.0 | 12 |
+| p10_kth_bdq_down48_a3_ens_scenario_xh | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 48}]}` | scenario | - | **16.0** | 12.6% | 13.0 / 16.0 | - | 4.0 | 8 |
+| p10_kth_bdq_down16_a3_ens_scenario_s2_xh | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 16}]}` | scenario | - | **16.5** | 13.1% | 15.5 / 16.5 | - | 4.0 | 12 |
+| p10_kth_pose_canon_e16_scenario_xh_e24 | kth | `{type: pose, every: 16, width: 2, canonical: 0.5}` | scenario | - | **16.5** | 13.1% | 15.0 / 16.5 | - | 4.0 | 88 |
+| p10_kth_pose_canon_scenario_xh | kth | `{type: pose, every: 4, width: 2, canonical: 0.5}` | scenario | - | **16.5** | 13.1% | 12.0 / 16.5 | - | 4.0 | 27 |
+| p10_kth_bdq_a7_ens_scenario_s1_xh | kth | `{type: bdq}` | scenario | - | **17.0** | 13.6% | 10.0 / 17.0 | - | 4.0 | 7 |
+| p10_kth_pose_canon_e8_scenario_xh | kth | `{type: pose, every: 8, width: 2, canonical: 0.5}` | scenario | - | **17.0** | 13.6% | 12.5 / 17.0 | - | 4.0 | 59 |
+| p10_kth_pose_e16_scenario_xh | kth | `{type: pose, every: 16, width: 2}` | scenario | - | **17.0** | 13.6% | 11.5 / 17.0 | - | 4.5 | 22 |
+| p10_kth_bdq_down48_a3_ens | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 48}]}` | ilic | - | **17.0** | 13.7% | 13.4 / 17.0 | - | 4.0 | 18 |
+| p10_kth_bdq_a3_scenario_s3_xh | kth | `{type: bdq}` | scenario | - | **17.5** | 14.1% | 15.0 / 17.5 | - | 4.0 | 14 |
+| p10_kth_bdq_down16_a3_ens_scenario_xh | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 16}]}` | scenario | - | **17.5** | 14.1% | 15.5 / 17.5 | - | 4.0 | 23 |
+| p10_kth_bdq_down16_a3_ens_scenario_s1_xh | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 16}]}` | scenario | - | **18.0** | 14.7% | 18.0 / 18.0 | - | 4.0 | 13 |
+| p10_kth_diff_down48_scenario_xh | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 48}]}` | scenario | - | **18.0** | 14.7% | 18.0 / 18.0 | - | 4.0 | 13 |
+| p10_kth_bdq_down16_a5_ens_scenario_xh | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 16}]}` | scenario | - | **19.5** | 16.2% | 18.5 / 19.5 | - | 4.0 | 11 |
+| p10_kth_bdq_down32_a3_ens_scenario | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | scenario | - | **19.9** | 16.7% | 13.2 / 19.9 | - | 4.0 | 33 |
+| p10_kth_pose_canon_e16 | kth | `{type: pose, every: 16, width: 2, canonical: 0.5}` | ilic | - | **19.9** | 16.7% | 15.9 / 19.9 | - | 4.3 | 32 |
+| p10_kth_bdq_down24_a3_ens_scenario_xh | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 24}]}` | scenario | - | **20.0** | 16.8% | 17.5 / 20.0 | - | 4.0 | 12 |
+| p10_kth_bdq_down32_a3_ens_s1 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | ilic | - | **20.1** | 16.8% | 13.4 / 20.1 | - | 4.0 | 18 |
+| p10_kth_bdq_down32_a1_ens | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | ilic | - | **20.2** | 16.9% | 16.7 / 20.2 | - | 4.1 | 29 |
+| p10_kth_bdq_a1_scenario_xh | kth | `{type: bdq}` | scenario | - | **21.0** | 17.8% | 14.5 / 21.0 | - | 4.0 | 13 |
+| p10_kth_pose_canon | kth | `{type: pose, every: 4, width: 2, canonical: 0.5}` | ilic | - | **21.4** | 18.3% | 19.4 / 21.4 | - | 3.9 | 38 |
+| p10_kth_pose_scenario_xh | kth | `{type: pose, every: 4, width: 2}` | scenario | - | **21.5** | 18.3% | 17.5 / 21.5 | - | 4.0 | 33 |
+| p10_kth_bdq_a3_scenario_s2_xh | kth | `{type: bdq}` | scenario | - | **23.0** | 19.9% | 13.5 / 23.0 | - | 4.0 | 14 |
+| p6_dino_bdq_down16_a3_ens | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 16}]}` | ilic | - | **23.6** | 20.5% | - / - | - | - | 18 |
+| p10_kth_bdq_a5_ens_scenario_xh | kth | `{type: bdq}` | scenario | - | **24.0** | 20.9% | 24.0 / 24.0 | - | 6.0 | 14 |
+| p4_dino_kth_pose_canon_e16 | kth | `{type: pose, every: 16, width: 2, canonical: 0.5}` | ilic | - | **25.8** | 22.8% | - / - | - | - | 29 |
+| p10_kth_bdq_down32_a3_ens | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | ilic | - | **26.9** | 24.0% | 17.5 / 26.9 | - | 4.0 | 35 |
+| p10_kth_pose | kth | `{type: pose, every: 4, width: 2}` | ilic | - | **27.4** | 24.5% | 23.8 / 27.4 | - | 4.1 | 35 |
+| p1_bgmedian_byaction | kth | `{type: bg_median}` | ilic | 62.5 | **90.6** | 90.7% | 86.6 / 90.6 | 42.0 | 48.5 | 36 |
+| p10_kth_pose_e16 | kth | `{type: pose, every: 16, width: 2}` | ilic | - | **29.1** | 26.3% | 20.4 / 29.1 | - | 4.3 | 18 |
+| p4_dino_kth_pose_canon_e16_scenario | kth | `{type: pose, every: 16, width: 2, canonical: 0.5}` | scenario | - | **29.2** | 26.4% | - / - | - | - | 23 |
+| p1_bgmedian | kth | `{type: bg_median}` | ilic | 59.4 | **89.3** | 89.3% | 83.9 / 89.3 | 42.0 | 48.5 | 36 |
+| p4_dino_bdq_a5 | kth | `{type: bdq}` | ilic | - | **31.4** | 28.7% | - / - | - | - | 18 |
+| p10_kth_bdq_down24_a3_ens | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 24}]}` | ilic | - | **33.1** | 30.5% | 20.9 / 33.1 | - | 4.0 | 18 |
+| p4_dino_bdq_a5_ens | kth | `{type: bdq}` | ilic | - | **35.1** | 32.6% | - / - | - | - | 27 |
+| p10_kth_diff_down48 | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 48}]}` | ilic | - | **35.7** | 33.2% | 25.9 / 35.7 | - | 4.4 | 17 |
+| p4_dino_down64 | kth | `{type: down, factor: 64}` | ilic | - | **36.6** | 34.2% | - / - | - | - | 18 |
+| p10_kth_bdq_down16_a3_ens | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 16}]}` | ilic | - | **38.5** | 36.1% | 20.7 / 38.5 | - | 4.1 | 35 |
+| p10_kth_diff_down32_scenario_xh | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 32}]}` | scenario | - | **40.5** | 38.2% | 29.5 / 40.5 | - | 4.0 | 10 |
+| p10_kth_bdq_a7_ens | kth | `{type: bdq}` | ilic | - | **43.2** | 41.1% | 27.3 / 43.2 | - | 6.0 | 14 |
+| p10_kth_diff_down24_scenario_xh | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 24}]}` | scenario | - | **43.5** | 41.4% | 32.0 / 43.5 | - | 4.0 | 12 |
+| p10_kth_bdq_down16_a3_ens_s1 | kth | `{type: chain, stages: [{type: bdq}, {type: down, factor: 16}]}` | ilic | - | **46.6** | 44.6% | 24.4 / 46.6 | - | 4.1 | 23 |
+| p10_kth_diff_down16_scenario_xh | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 16}]}` | scenario | - | **48.5** | 46.6% | 34.0 / 48.5 | - | 4.0 | 24 |
+| p10_kth_diff_down8_scenario_xh | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 8}]}` | scenario | - | **50.5** | 48.7% | 42.5 / 50.5 | - | 4.0 | 25 |
+| p10_kth_vae_a1_vadv_b3_scenario_xh | kth | `{type: vae_latent, out_gray: true}` | scenario | - | **61.0** | 59.7% | 61.0 / 51.5 | - | 4.0 | 72 |
+| p10_kth_diff_down32 | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 32}]}` | ilic | - | **65.9** | 64.8% | 46.6 / 65.9 | - | 3.5 | 33 |
+| p10_kth_diff_down24 | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 24}]}` | ilic | - | **84.3** | 84.1% | 60.0 / 84.3 | - | 4.0 | 8 |
+| p10_kth_down16_scenario_xh | kth | `{type: down, factor: 16}` | scenario | - | **87.5** | 87.4% | 75.0 / 87.5 | - | 12.0 | 13 |
+| p10_kth_blur8_scenario_xh | kth | `{type: blur, sigma: 8}` | scenario | - | **88.0** | 88.0% | 81.5 / 88.0 | - | 11.5 | 12 |
+| p10_kth_diff_down16 | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 16}]}` | ilic | - | **88.2** | 88.2% | 69.5 / 88.2 | - | 4.1 | 17 |
+| p10_kth_diff_down16_scenario | kth | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 16}]}` | scenario | - | **90.6** | 90.7% | 69.3 / 90.6 | - | 4.8 | 32 |
+| p4_dino_down16 | kth | `{type: down, factor: 16}` | ilic | - | **94.0** | 94.2% | - / - | - | - | 27 |
+| p10_kth_raw_scenario_xh | kth | `{type: raw}` | scenario | - | **97.0** | 97.4% | 93.0 / 97.0 | - | 98.5 | 23 |
+| p4_dino_blur8 | kth | `{type: blur, sigma: 8}` | ilic | - | **97.3** | 97.7% | - / - | - | - | 27 |
+| p10_kth_down16 | kth | `{type: down, factor: 16}` | ilic | - | **99.0** | 99.5% | 99.0 / 98.0 | - | 11.9 | 24 |
+| p4_dino_raw | kth | `{type: raw}` | ilic | - | **99.3** | 99.8% | - / - | - | - | 26 |
+| p10_kth_raw | kth | `{type: raw}` | ilic | - | **99.9** | 100.4% | 99.9 / 99.4 | - | 100.0 | 17 |
+| p10_kth_raw_scenario | kth | `{type: raw}` | scenario | - | **100.0** | 100.5% | 100.0 / 99.7 | - | 100.0 | 32 |
+| p3_raw | ucf101_vp | `{type: raw}` | ilic | 91.8 | **76.6** | 97.2% | 76.6 / 75.4 | 91.0 | 77.1 | 116 |
+| p13_ucf_gray | ucf101_vp | `{type: gray}` | s1 | 90.0 | **76.1** | 94.3% | 76.1 / 74.8 | 79.2 | 74.1 | 66 |
+| p14_ucf_bdq_cond_a10 | ucf101_vp | `{type: bdq}` | s1 | 89.7 | **75.8** | 93.2% | 75.8 / 75.3 | 8.1 | 67.4 | 118 |
+| p14_ucf_bdq_cond_a30 | ucf101_vp | `{type: bdq}` | s1 | 89.2 | **75.7** | 92.2% | 75.7 / 75.4 | 5.9 | 64.4 | 113 |
+| p3_raw_s1 | ucf101_vp | `{type: raw}` | s1 | 90.4 | **77.0** | 99.2% | 77.0 / 75.8 | 90.7 | 77.0 | 60 |
+| p3_bdq_a3_ens | ucf101_vp | `{type: bdq}` | s1 | 87.8 | **74.9** | 87.9% | 74.6 / 74.9 | 1.3 | 63.4 | 167 |
+| p3_bdq_a1 | ucf101_vp | `{type: bdq}` | s1 | 87.8 | **75.2** | 89.8% | 75.0 / 75.2 | 1.7 | 64.6 | 132 |
+| p3_bdq_a3_lr3e-3 | ucf101_vp | `{type: bdq}` | s1 | 87.2 | **74.6** | 86.4% | 74.6 / 74.6 | 1.3 | 61.0 | 139 |
+| p3_diff | ucf101_vp | `{type: diff, gain: 4.0}` | ilic | 88.4 | **76.0** | 94.0% | 76.0 / 74.6 | 8.7 | 66.5 | 121 |
+| p13_ucf_gray_headblur16 | ucf101_vp | `{type: chain, stages: [{type: gray}, {type: person_box, mode: blur, sigma: 16.0, every: 8, dilate: 6, head: 0.33}]}` | s1 | 86.4 | **74.7** | 86.9% | 74.7 / 73.6 | 70.3 | 69.9 | 133 |
+| p3_vae_recon | ucf101_vp | `{type: vae_latent}` | s1 | 86.9 | **76.5** | 96.5% | 76.5 / 74.5 | 84.3 | 76.1 | 245 |
+| p13_ucf_headblur16 | ucf101_vp | `{type: person_box, mode: blur, sigma: 16.0, every: 8, dilate: 6, head: 0.33}` | s1 | 85.4 | **76.0** | 94.1% | 76.0 / 74.6 | 83.6 | 73.8 | 149 |
+| p3_down4 | ucf101_vp | `{type: down, factor: 4}` | ilic | 84.5 | **75.1** | 89.0% | 75.1 / 74.4 | 21.0 | 69.2 | 74 |
+| p3_blur4 | ucf101_vp | `{type: blur, sigma: 4}` | ilic | 79.9 | **73.5** | 80.7% | 72.1 / 73.5 | 3.0 | 64.2 | 66 |
+| p3_vae_a1_ens | ucf101_vp | `{type: vae_latent}` | s1 | 78.0 | **72.2** | 73.3% | 70.3 / 72.2 | 1.6 | 61.0 | 373 |
+| p6_vae_a1_ens_ctx8 | ucf101_vp | `{type: vae_latent}` | s1 | 77.4 | **71.8** | 71.3% | 69.7 / 71.8 | 2.7 | 60.2 | 317 |
+| p11_ucf_mask_k25_a1 | ucf101_vp | `{type: taskmask, keep: 0.25, fill: gray}` | s1 | 79.1 | **74.8** | 87.3% | 74.8 / 74.1 | 17.7 | 68.1 | 149 |
+| p3_personbox_blur | ucf101_vp | `{type: person_box, mode: blur, every: 8, dilate: 6, sigma: 8.0}` | s1 | 75.9 | **73.6** | 81.2% | 73.6 / 72.5 | 57.9 | 66.9 | 201 |
+| p3_diff_down8 | ucf101_vp | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 8}]}` | s1 | 73.4 | **72.5** | 75.1% | 71.9 / 72.5 | 1.6 | 63.1 | 61 |
+| p3_pix8 | ucf101_vp | `{type: pixelate, factor: 8}` | s1 | 72.6 | **72.1** | 72.7% | 71.7 / 72.1 | 2.6 | 62.6 | 65 |
+| p3_down8 | ucf101_vp | `{type: down, factor: 8}` | ilic | 72.2 | **72.1** | 72.9% | 71.9 / 72.1 | 3.1 | 64.3 | 106 |
+| p3_personbox | ucf101_vp | `{type: person_box, mode: black, every: 8, dilate: 6}` | s1 | 70.4 | **73.1** | 78.5% | 73.1 / 71.7 | 55.3 | 66.7 | 256 |
+| p6_vae_a1_ctx8 | ucf101_vp | `{type: vae_latent}` | s1 | 66.1 | **69.9** | 60.9% | 68.2 / 69.9 | 0.9 | 59.0 | 285 |
+| p3_vae_a1 | ucf101_vp | `{type: vae_latent}` | s1 | 66.0 | **70.2** | 62.7% | 67.6 / 70.2 | 1.5 | 60.5 | 331 |
+| p3_diff_down16 | ucf101_vp | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 16}]}` | s1 | 63.7 | **71.0** | 66.8% | 69.9 / 71.0 | 1.9 | 61.7 | 59 |
+| p3_bdq_down16_a3_ens | ucf101_vp | `{type: chain, stages: [{type: bdq}, {type: down, factor: 16}]}` | s1 | 62.0 | **71.3** | 68.2% | 68.8 / 71.3 | 1.6 | 62.6 | 112 |
+| p3_blur8 | ucf101_vp | `{type: blur, sigma: 8}` | ilic | 58.9 | **70.3** | 62.9% | 69.4 / 70.3 | 1.7 | 61.2 | 95 |
+| p3_personbox_blur_down8 | ucf101_vp | `{type: chain, stages: [{type: person_box, mode: blur, every: 8, dilate: 6, sigma: 8.0}, {type: down, factor: 8}]}` | s1 | 59.3 | **71.4** | 69.2% | 70.2 / 71.4 | 3.6 | 62.4 | 191 |
+| p3_pix16 | ucf101_vp | `{type: pixelate, factor: 16}` | s1 | 55.2 | **70.9** | 66.1% | 69.0 / 70.9 | 1.6 | 60.9 | 65 |
+| p3_down16 | ucf101_vp | `{type: down, factor: 16}` | ilic | 53.7 | **70.3** | 63.1% | 68.5 / 70.3 | 2.2 | 61.0 | 53 |
+| p12_ucf_pose | ucf101_vp | `{type: pose, every: 4, width: 2}` | s1 | 55.5 | **74.7** | 86.9% | 73.0 / 74.7 | 1.9 | 63.7 | 252 |
+| p12_ucf_pose_1p | ucf101_vp | `{type: pose, every: 4, width: 2, max_people: 1}` | s1 | 51.6 | **71.4** | 68.9% | 70.1 / 71.4 | 2.1 | 62.2 | 331 |
+| p3_personbox_blur_down16 | ucf101_vp | `{type: chain, stages: [{type: person_box, mode: blur, every: 8, dilate: 6, sigma: 8.0}, {type: down, factor: 16}]}` | s1 | 48.6 | **70.4** | 63.6% | 67.5 / 70.4 | 1.7 | 60.7 | 148 |
+| p3_diff_down32 | ucf101_vp | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 32}]}` | s1 | 42.9 | **68.9** | 55.6% | 67.9 / 68.9 | 0.7 | 58.3 | 114 |
+| p3_blur16 | ucf101_vp | `{type: blur, sigma: 16}` | s1 | 40.0 | **68.7** | 54.6% | 67.3 / 68.7 | 1.1 | 59.4 | 67 |
+| p3_diff_down64 | ucf101_vp | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 64}]}` | s1 | 17.8 | **65.1** | 34.7% | 64.0 / 65.1 | 1.0 | 59.9 | 116 |
+| p12_ucf_const | ucf101_vp | `{type: const}` | s1 | - | **59.3** | 3.3% | 59.3 / 59.3 | - | 59.3 | 145 |
+| p12_ucf_mean | ucf101_vp | `{type: mean}` | s1 | - | **62.6** | 21.5% | 62.6 / 61.6 | - | 59.3 | 79 |
+| p12_ucf_down16 | ucf101_vp | `{type: down, factor: 16}` | s1 | - | **70.0** | 61.4% | 68.7 / 70.0 | - | 62.0 | 34 |
+| p12_ucf_diff_down16 | ucf101_vp | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 16}]}` | s1 | - | **70.2** | 62.6% | 69.6 / 70.2 | - | 60.4 | 28 |
+| p12_ucf_blur8 | ucf101_vp | `{type: blur, sigma: 8}` | s1 | - | **70.8** | 66.1% | 69.7 / 70.8 | - | 61.1 | 37 |
+| p4_dino_ucf_blur8 | ucf101_vp | `{type: blur, sigma: 8}` | s1 | - | **71.4** | 68.9% | - / - | - | - | 43 |
+| p12_ucf_personbox | ucf101_vp | `{type: person_box, mode: black, every: 8, dilate: 6}` | s1 | - | **72.7** | 75.8% | 72.7 / 72.4 | - | 66.7 | 106 |
+| p12_ucf_bdq_a3_ens | ucf101_vp | `{type: bdq}` | s1 | - | **74.8** | 87.6% | 74.7 / 74.8 | - | 59.2 | 39 |
+| p12_ucf_raw | ucf101_vp | `{type: raw}` | s1 | - | **77.1** | 100.0% | 77.1 / 74.9 | - | 77.0 | 23 |
+| p12_ucf_raw_s1 | ucf101_vp | `{type: raw}` | s1 | - | **77.3** | 100.8% | 77.3 / 75.4 | - | 76.9 | 38 |
+| p4_dino_ucf_raw | ucf101_vp | `{type: raw}` | s1 | - | **78.9** | 109.8% | - / - | - | - | 35 |
+| p9_diff_down64 | utdmhad | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 64}]}` | s1 | 62.9 | **55.4** | -% | 55.4 / 53.1 | 3.8 | 12.7 | 19 |
+| p9_bdq_down16_a3_ens | utdmhad | `{type: chain, stages: [{type: bdq}, {type: down, factor: 16}]}` | s1 | 97.2 | **96.2** | -% | 81.2 / 96.2 | 3.8 | 12.7 | 68 |
+| p11_utd_mask_k25_raw_a0 | utdmhad | `{type: taskmask, keep: 0.25, fill: raw}` | s1 | 100.0 | **100.0** | -% | 100.0 / 100.0 | 100.0 | 100.0 | 41 |
+| p9_raw | utdmhad | `{type: raw}` | s1 | 100.0 | **100.0** | -% | 100.0 / 100.0 | 99.5 | 100.0 | 37 |
+| p11_utd_mask_k25_a0 | utdmhad | `{type: taskmask, keep: 0.25, fill: gray}` | s1 | 99.5 | **100.0** | -% | 100.0 / 100.0 | 37.1 | 53.1 | 43 |
+| p11_utd_saliency_k25 | utdmhad | `{type: taskmask, keep: 0.25, fill: gray, head: saliency}` | s1 | 99.5 | **100.0** | -% | 100.0 / 100.0 | 84.5 | 99.1 | 17 |
+| p9_bdq_a3_ens | utdmhad | `{type: bdq}` | s1 | 96.2 | **96.7** | -% | 78.9 / 96.7 | 8.5 | 16.0 | 91 |
+| p9_down16 | utdmhad | `{type: down, factor: 16}` | s1 | 99.1 | **100.0** | -% | 100.0 / 100.0 | 3.8 | 13.1 | 17 |
+| p12_utd_pose | utdmhad | `{type: pose, every: 4, width: 2}` | s1 | 98.1 | **100.0** | -% | 100.0 / 100.0 | 8.5 | 14.1 | 16 |
+| p12_utd_pose_canon | utdmhad | `{type: pose, every: 4, width: 2, canonical: 0.5}` | s1 | 97.7 | **99.5** | -% | 98.1 / 99.5 | 8.9 | 12.7 | 26 |
+| p9_diff_down32 | utdmhad | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 32}]}` | s1 | 97.7 | **99.5** | -% | 96.7 / 99.5 | 3.8 | 12.7 | 18 |
+| p9_blur8 | utdmhad | `{type: blur, sigma: 8}` | s1 | 97.7 | **100.0** | -% | 100.0 / 100.0 | 3.8 | 20.2 | 18 |
+| p11_utd_mask_k25_a1 | utdmhad | `{type: taskmask, keep: 0.25, fill: gray}` | s1 | 96.2 | **100.0** | -% | 100.0 / 100.0 | 4.7 | 27.2 | 43 |
+| p9_bdq_down64_a1_ens | utdmhad | `{type: chain, stages: [{type: bdq}, {type: down, factor: 64}]}` | s1 | 51.2 | **58.7** | -% | 18.8 / 58.7 | 3.3 | 12.7 | 95 |
+| p9_down64 | utdmhad | `{type: down, factor: 64}` | s1 | 92.0 | **99.5** | -% | 99.1 / 99.5 | 3.8 | 12.7 | 19 |
+| p9_bdq_down32_a3_ens | utdmhad | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | s1 | 84.0 | **95.3** | -% | 62.4 / 95.3 | 2.3 | 12.7 | 73 |
+| p9_mean | utdmhad | `{type: mean}` | s1 | 56.8 | **72.8** | -% | 65.3 / 72.8 | 3.8 | 18.3 | 9 |
+| p11_utd_mask_k25_bdq_a1 | utdmhad | `{type: taskmask, keep: 0.25, fill: gray, inner: {type: bdq}}` | s1 | 27.2 | **92.5** | -% | 81.7 / 92.5 | 2.8 | 12.7 | 55 |
+| p10_utd_bdq_down32_a3_ens | utdmhad | `{type: chain, stages: [{type: bdq}, {type: down, factor: 32}]}` | s1 | - | **84.0** | -% | 51.6 / 84.0 | - | 11.8 | 10 |
+| p10_utd_pose_canon | utdmhad | `{type: pose, every: 4, width: 2, canonical: 0.5}` | s1 | - | **86.4** | -% | 84.3 / 86.4 | - | 12.9 | 17 |
+| p10_utd_diff_down32 | utdmhad | `{type: chain, stages: [{type: diff, gain: 4.0}, {type: down, factor: 32}]}` | s1 | - | **96.2** | -% | 96.2 / 94.8 | - | 12.5 | 15 |
+| p10_utd_pose | utdmhad | `{type: pose, every: 4, width: 2}` | s1 | - | **96.5** | -% | 90.6 / 96.5 | - | 12.5 | 11 |
+| p10_utd_down16 | utdmhad | `{type: down, factor: 16}` | s1 | - | **100.0** | -% | 100.0 / 100.0 | - | 21.3 | 9 |
+| p10_utd_raw | utdmhad | `{type: raw}` | s1 | - | **100.0** | -% | 100.0 / 100.0 | - | 100.0 | 12 |

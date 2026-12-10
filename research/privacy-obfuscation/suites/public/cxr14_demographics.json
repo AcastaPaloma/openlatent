@@ -1,0 +1,68 @@
+{
+ "name": "cxr14_demographics",
+ "table": "tables/cxr14.csv",
+ "path_column": "path",
+ "media_root": "data/cxr14",
+ "modality": "image",
+ "targets": [
+  {
+   "name": "findings",
+   "role": "utility",
+   "kind": "multilabel",
+   "column": "findings",
+   "sep": "|",
+   "classes": [
+    "Atelectasis",
+    "Cardiomegaly",
+    "Effusion",
+    "Infiltration",
+    "Mass",
+    "Nodule",
+    "Pneumonia",
+    "Pneumothorax",
+    "Consolidation",
+    "Edema",
+    "Emphysema",
+    "Fibrosis",
+    "Pleural_Thickening",
+    "Hernia"
+   ]
+  },
+  {
+   "name": "sex",
+   "role": "secret",
+   "kind": "multiclass",
+   "column": "sex",
+   "classes": [
+    "F",
+    "M"
+   ]
+  },
+  {
+   "name": "age_band",
+   "role": "secret",
+   "kind": "multiclass",
+   "column": "age_band"
+  }
+ ],
+ "groups": {
+  "source": "patient",
+  "view": "view"
+ },
+ "split": {
+  "column": "split"
+ },
+ "decode": {
+  "short_side": 224,
+  "max_long_side": 224,
+  "gray": "auto"
+ },
+ "meta": {
+  "source": "https://nihcc.app.box.com/v/ChestXray-NIHCC",
+  "licence": "NIH Clinical Center: no restrictions on use; attribution required (link to the NIH download site, cite Wang et al. CVPR 2017, acknowledge the NIH Clinical Center as data provider). Already the programme's sanctioned dataset for re-identification work (research/adversarial data-use gate).",
+  "citation": "Wang et al., ChestX-ray8, CVPR 2017",
+  "suite": "public",
+  "regime": "images, no people to detect, medical utility, demographic secrets on unseen patients",
+  "split_note": "official patient-disjoint train_val_list / test_list; a patient is one recording; cross_view protocol holds out PA or AP"
+ }
+}

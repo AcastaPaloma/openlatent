@@ -1,0 +1,65 @@
+[08:48:16] profiling kimodo_full: 384 of 384 items
+[08:49:54]   features 64/384 (84s)
+[08:56:33]   action: chance 16.7, raw 84.4, cues [('person', 0.91), ('posture', 0.86), ('motion', 0.86), ('colour', 0.83)]
+[08:57:16]   identity: chance 6.2, raw 100.0, cues [('person', 1.0), ('lowres', 0.97), ('colour', 0.87), ('body', 0.33)]
+[08:57:35]   screened raw: {"minutes": 0.31}
+[08:57:53]   screened black: {"minutes": 0.3, "utility": 0.0, "privacy": 1.0, "pus": 0.0}
+[08:58:14]   screened gray: {"minutes": 0.362, "utility": 0.969, "privacy": 0.09, "pus": 16.452}
+[08:58:34]   screened blur4: {"minutes": 0.333, "utility": 0.908, "privacy": 0.022, "pus": 4.386}
+[08:58:51]   screened blur8: {"minutes": 0.283, "utility": 0.877, "privacy": 0.0, "pus": 0.0}
+[08:59:12]   screened blur16: {"minutes": 0.351, "utility": 0.631, "privacy": 0.056, "pus": 10.317}
+[08:59:30]   screened down4: {"minutes": 0.3, "utility": 0.969, "privacy": 0.0, "pus": 0.0}
+[08:59:47]   screened down8: {"minutes": 0.279, "utility": 0.815, "privacy": 0.0, "pus": 0.0}
+[09:00:04]   screened down16: {"minutes": 0.28, "utility": 0.831, "privacy": 0.022, "pus": 4.376}
+[09:00:21]   screened down32: {"minutes": 0.289, "utility": 0.569, "privacy": 0.135, "pus": 21.802}
+[09:00:39]   screened down64: {"minutes": 0.293, "utility": 0.338, "privacy": 0.843, "pus": 48.295}
+[09:01:36]   screened personbox_black: {"minutes": 0.948, "utility": 0.569, "privacy": 0.787, "pus": 66.046}
+[09:02:15]   screened personbox_blur16: {"minutes": 0.647, "utility": 0.6, "privacy": 0.258, "pus": 36.126}
+[09:02:53]   screened motion_down8: {"minutes": 0.636, "utility": 0.954, "privacy": 0.371, "pus": 53.399}
+[09:03:25]   screened motion_down16: {"minutes": 0.532, "utility": 0.892, "privacy": 0.281, "pus": 42.729}
+[09:04:04]   screened motion_down32: {"minutes": 0.657, "utility": 0.908, "privacy": 0.494, "pus": 64.012}
+[09:04:57]   screened motion_down64: {"minutes": 0.887, "utility": 0.4, "privacy": 0.787, "pus": 53.03}
+[09:06:27]   screened pose: {"minutes": 1.493, "utility": 0.846, "privacy": 0.629, "pus": 72.173}
+[09:07:02]   screened pose_canon: {"minutes": 0.59, "utility": 0.723, "privacy": 0.82, "pus": 76.859}
+[09:07:51]   screened pose_canon_down4: {"minutes": 0.806, "utility": 0.8, "privacy": 0.787, "pus": 79.32}
+[09:08:39]   screened pose_canon_down8: {"minutes": 0.798, "utility": 0.646, "privacy": 0.742, "pus": 69.058}
+[09:09:32]   screened pose_canon_down16: {"minutes": 0.898, "utility": 0.554, "privacy": 0.753, "pus": 63.818}
+[09:10:14]   screened pose_canon_down32: {"minutes": 0.696, "utility": 0.462, "privacy": 0.82, "pus": 59.069}
+[09:10:14] shortlist: ['raw', 'black', 'pose_canon_down4', 'pose_canon', 'pose', 'motion_down32', 'motion_down8', 'down64', 'gray', 'pose_canon_down8', 'bdq_down32', 'bdq_down64']
+[10:16:31]   screened pose_canon_fixed: {"minutes": 0.747, "utility": 0.769, "privacy": 0.91, "pus": 83.376}
+[10:17:11]   screened pose_canon_fixedy: {"minutes": 0.662, "utility": 0.769, "privacy": 0.91, "pus": 83.376}
+[10:17:11] shortlist: ['raw', 'black', 'pose_canon_fixed', 'pose_canon_fixedy', 'pose_canon_down4', 'pose', 'motion_down32', 'motion_down8', 'gray', 'pose_canon', 'bdq_down32', 'bdq_down64']
+[10:17:11] evaluate raw: started (pid 71380)
+[10:36:12] evaluate raw: done
+[10:36:22] evaluate black: started (pid 76083)
+[10:36:22] evaluate pose_canon_fixed: started (pid 76084)
+[11:02:13] evaluate black: done
+[11:02:23] evaluate pose_canon_fixedy: started (pid 89953)
+[11:03:53] evaluate pose_canon_fixed: done
+[11:04:03] evaluate pose_canon_down4: started (pid 90529)
+[11:25:25] evaluate pose_canon_fixedy: done
+[11:25:35] evaluate pose: started (pid 98240)
+[11:37:55] evaluate pose_canon_down4: done
+[11:38:06] evaluate motion_down32: started (pid 101188)
+[11:47:36] evaluate motion_down32: FAILED (exit 1), see logs/motion_down32.log
+[11:47:46] evaluate motion_down8: started (pid 104589)
+[11:56:37] evaluate pose: done
+[11:56:47] evaluate gray: started (pid 109072)
+[12:08:37] evaluate motion_down8: done
+[12:08:47] evaluate pose_canon: started (pid 113500)
+[12:42:59] evaluate gray: done
+[12:43:09] evaluate bdq_down32: started (pid 123131)
+[12:49:30] evaluate pose_canon: done
+[12:49:40] evaluate bdq_down64: started (pid 125096)
+[13:12:31] evaluate bdq_down32: done
+[13:16:51] evaluate bdq_down64: done
+[13:17:01] robustness on pose_canon_fixed: attacker seeds 1 and 2, 24-epoch attackers, DINOv2 fine-tune attacker
+[13:17:01] evaluate pose_canon_fixed_s1: started (pid 135252)
+[13:17:01] evaluate pose_canon_fixed_s2: started (pid 135253)
+[14:10:05] evaluate pose_canon_fixed_s2: done
+[14:10:15] evaluate pose_canon_fixed_e24: started (pid 154499)
+[14:10:15] evaluate pose_canon_fixed_s1: done
+[14:10:25] evaluate pose_canon_fixed_dino: started (pid 154562)
+[14:41:56] evaluate pose_canon_fixed_dino: done
+[15:01:18] evaluate pose_canon_fixed_e24: done
+[15:01:28] report: /home/ubuntu/klab/datasets/kimodo_full/report.md

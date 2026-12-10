@@ -1,0 +1,50 @@
+[08:28:23] generation done: 768 motions
+[08:48:14] build done
+[08:48:14] attackers started (pid 12640)
+[09:01:59] subtle generation done
+[09:07:13] main attackers done
+[09:10:18] screen full done
+[09:14:24] subtle build done
+[09:22:57] screen none done
+[09:33:21] screen body done
+[09:39:41] kth downloaded
+[09:42:43] kth prepared
+[09:42:57] kth adapted
+[09:43:25] screen look done
+[09:47:10] attack subtle done
+[09:52:09] main attackers done
+[09:59:45] screen habit done
+[10:02:53] screen subtle_full done
+[10:07:31] canon attackers done
+[10:08:35] subtlereal build done
+[10:14:03] attack subtlereal done
+[10:15:45] screen style done
+[10:30:14] screen subtlereal_full done
+[10:56:00] screen kth done
+[10:56:29] subtlezoom build done
+[11:13:51] resynth done
+[11:18:29] attack rs done
+[11:23:38] screen subtlezoom_full done
+[11:28:16] subtlenarrow build done
+[11:46:29] screen rs_root done
+[11:48:21] SCREEN subtlenarrow_full FAILED
+[12:10:42] screen subtlenarrow_full done
+[12:21:25] screen rs_hands done
+[12:25:34] subtletilt build done
+[12:25:55] SCREEN subtletilt_full FAILED
+[14:26:39] eval kth pose_canon_fixedy done
+[14:26:39] REPORT kth FAILED
+[14:46:27] screen subtletilt_full done
+[15:01:29] search full done
+[15:53:15] v2 generation done
+[16:09:43] v2 PAUSED by request after generation; build partial: full/body done, style 32/864 (resumable: rerun pipeline11.sh)
+[16:34:48] stick re-attack (fixed joint names) done
+[17:24:01] open generation done
+[17:25:46] open traces extracted
+[17:34:20] OPEN TRACE ATTACKERS FAILED
+[17:45:00] open video built
+[17:49:14] open trace attackers done
+[17:50:28] open TMR pass done
+[17:52:09] open TMR pass 2 done
+[18:20:36] open video attackers done
+[18:37:59] screen open_full done

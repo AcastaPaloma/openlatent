@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "research/privacy-obfuscation/kimodo_lab/demo/index.html"
+        ],
+        "createdAt": "2026-11-17T08:16:56.473Z",
+        "reason": "Claude: only hit is .hero, a full-bleed video frame (canvas fills film background by design per DESIGN.md frames); overlay captions inset 10px"
+      }
+    ]
+  }
+}

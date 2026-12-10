@@ -1,0 +1,41 @@
+[12:25:35] profiling kimodo_subtletilt_full: 384 of 384 items
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/privharness/__main__.py", line 165, in <module>
+    main()
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/privharness/__main__.py", line 155, in main
+    search(args.root, args.parallel, args.budget, not args.no_robustness, args.until)
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/privharness/__main__.py", line 70, in search
+    profile.profile(root, log=log)
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/privharness/profile.py", line 201, in profile
+    feats, stats = extract(spec, root, items, log=log)
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/privharness/profile.py", line 68, in extract
+    dets = det(np.concatenate(fr))
+  File "/usr/lib/python3/dist-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/ubuntu/openlatent/research/privacy-obfuscation/privharness/views.py", line 69, in __call__
+    kps = self.kp(xs)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torchvision/models/detection/generalized_rcnn.py", line 105, in forward
+    detections, detector_losses = self.roi_heads(features, proposals, images.image_sizes, targets)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torchvision/models/detection/roi_heads.py", line 761, in forward
+    box_features = self.box_roi_pool(features, proposals, image_shapes)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torchvision/ops/poolers.py", line 314, in forward
+    return _multiscale_roi_align(
+  File "/usr/lib/python3/dist-packages/torchvision/ops/poolers.py", line 189, in _multiscale_roi_align
+    result = torch.zeros(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.50 GiB. GPU 0 has a total capacity of 39.49 GiB of which 424.25 MiB is free. Process 71257 has 1.07 GiB memory in use. Process 86791 has 17.20 GiB memory in use. Process 109072 has 12.12 GiB memory in use. Process 113500 has 4.19 GiB memory in use. Including non-PyTorch memory, this process has 4.47 GiB memory in use. Of the allocated memory 1.03 GiB is allocated by PyTorch, and 2.95 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

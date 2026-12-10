@@ -1,0 +1,23 @@
+{
+ "name": "casia_b",
+ "folder": {
+  "root": "data/casia_b",
+  "pattern": "(?:.*/)?(?P<walk>(?P<subject>\\d{3})-(?P<condition>nm|bg|cl)-(?P<seq>\\d{2}))-(?P<view>\\d{3})\\.avi"
+ },
+ "targets": [
+  {"name": "condition", "role": "utility", "kind": "multiclass", "column": "condition"},
+  {"name": "view", "role": "utility", "kind": "multiclass", "column": "view"},
+  {"name": "identity", "role": "secret", "kind": "multiclass", "column": "subject"}
+ ],
+ "groups": {"source": "walk"},
+ "split": {"mode": "stratified", "by": "identity", "test_fraction": 0.25},
+ "decode": {"short_side": 112, "max_long_side": 200, "fps": null, "gray": "auto"},
+ "meta": {
+  "source": "CASIA Gait Database, Dataset B (CBSR, Institute of Automation, Chinese Academy of Sciences)",
+  "licence": "Not verified: the CBSR pages did not load from here. Historically free for research by application to CBSR; confirm the current terms before use.",
+  "citation": "Yu, Tan, Tan, ICPR 2006",
+  "suite": "public",
+  "regime": "gait: identity lives in body shape and walking style, where the task (carrying a bag / wearing a coat) also lives; 124 identities, 11 simultaneous views",
+  "split_note": "one walk (subject-condition-sequence, all 11 views) is a recording; every subject on both sides; cross_utility holds out one condition, i.e. identity across a change of clothes or bag"
+ }
+}

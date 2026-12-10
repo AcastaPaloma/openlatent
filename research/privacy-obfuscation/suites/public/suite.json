@@ -1,0 +1,135 @@
+{
+ "suite": "public",
+ "doc": "docs/public_suite.md",
+ "validity_gates": {
+  "ingest": "decode failures <= 1% of media; near_duplicates_across_split <= 2% of test items; every class of every multiclass secret on both sides",
+  "measurable": "every secret measurable under 'within' (raw >= baseline + 2 points)",
+  "black_control": "the black control passes for every secret",
+  "robustness": "certified privacy >= headline privacy of the recommendation - 10",
+  "screening": "screening-vs-evaluation rank correlation reported and >= 0.5"
+ },
+ "datasets": [
+  {
+   "rank": 1,
+   "dataset": "NTU RGB+D 60 / 120",
+   "access": "gated: ROSE Lab request + release agreement",
+   "licence": "academic, non-commercial, no redistribution",
+   "runs": [
+    {
+     "description": "ntu60_rgb.json",
+     "prep": "make_tables.py ntu <root> tables/ntu60_rgb.csv --max-action 60 --setups 1-17",
+     "root": "~/work/harness/ntu60_rgb"
+    },
+    {
+     "description": "ntu120_rgb.json",
+     "prep": "make_tables.py ntu <root> tables/ntu120_rgb.csv --cameras 2",
+     "root": "~/work/harness/ntu120_rgb"
+    },
+    {
+     "description": "ntu60_rgb_crossview.json",
+     "prep": null,
+     "root": "~/work/harness/ntu60_rgb_crossview"
+    },
+    {
+     "description": "ntu60_depth.json",
+     "prep": "prep_ntu_depth.py <depth_masked> ~/work/data/ntu_depth8 --every 3 --setups 1-17; make_tables.py ntu <ntu_depth8> tables/ntu60_depth.csv --kind depth --max-action 60",
+     "root": "~/work/harness/ntu60_depth"
+    }
+   ],
+   "regime": "many identities (40 / 106) in one lab; three simultaneous views; cross-setup; depth sensor",
+   "works": "ntu60_rgb: recommendation PUS >= 75 and certified privacy >= 65; cross_setup privacy >= 50. ntu120_rgb: same family recommended, PUS within 15 points of ntu60_rgb. crossview: privacy >= ntu60_rgb's. depth: PUS >= 60",
+   "fails": "ntu60_rgb best PUS < 60 (the KTH result does not transfer to a 40-person lab); crossview privacy far below ntu60_rgb (attackers matching the same performance seen from another camera); depth skeleton rate < 50% (stick figures skipped by R1: a detector limit, recorded, not a method failure)"
+  },
+  {
+   "rank": 2,
+   "dataset": "UAV-Human",
+   "access": "click-through terms, then public Google Drive",
+   "licence": "non-commercial research, no redistribution, no altered dataset without consent",
+   "runs": [
+    {
+     "description": "uav_human.json",
+     "prep": null,
+     "root": "~/work/harness/uav_human"
+    }
+   ],
+   "regime": "outdoor, moving aerial camera, small people, day/night; 119 identities whose clothes change between setups; gender and clothing-colour secrets",
+   "works": "identity privacy >= 60 under within AND >= 50 under cross_setup at utility >= 50; gender privacy >= 50; upper_colour near 100 for every colour-free candidate (gray, motion maps, stick figures)",
+   "fails": "identity privacy high within but < 30 under cross_setup (it hides clothes, not people); or no feasible person-centric family because skeletons are found on < 50% of frames and nothing else reaches privacy 50"
+  },
+  {
+   "rank": 3,
+   "dataset": "NIH ChestX-ray14",
+   "access": "open download (NIH Box)",
+   "licence": "no restrictions; attribution required",
+   "runs": [
+    {
+     "description": "cxr14_demographics.json",
+     "prep": "make_tables.py cxr14 <root> tables/cxr14.csv --entries Data_Entry_2017_v2020.csv --test-list test_list.txt",
+     "root": "~/work/harness/cxr14_demographics"
+    },
+    {
+     "description": "cxr14_patients.json",
+     "prep": "make_tables.py cxr14 <root> tables/cxr14_patients.csv --entries ... --test-list ... --patients 200 --min-images 20",
+     "root": "~/work/harness/cxr14_patients"
+    }
+   ],
+   "regime": "still images, no people to detect, medical multilabel utility, demographic secrets (sex, age band) on unseen patients, patient re-identification; links to the programme's CXR work",
+   "works": "R1 skips every person, skeleton, temporal and learned family (plan.json reasons); black control passes on images; the report states the expected negative: no candidate with privacy >= 50 for sex at utility >= 50",
+   "fails": "a fixed blur/downsample reported with sex privacy >= 60 at utility >= 60 (contradicts research/adversarial T2/T3: no image floor reaches useful leakage at raw utility) until a stronger attacker re-run confirms it"
+  },
+  {
+   "rank": 4,
+   "dataset": "Toyota Smarthome (trimmed)",
+   "access": "request form, institutional e-mail",
+   "licence": "academic research only (full PDF not reviewed)",
+   "runs": [
+    {
+     "description": "toyota_smarthome.json",
+     "prep": "make_tables.py toyota <root> tables/toyota_smarthome.csv",
+     "root": "~/work/harness/toyota_smarthome"
+    }
+   ],
+   "regime": "real apartment, unscripted elderly, 7 cameras, faces already blurred, heavy class imbalance; identity across sessions",
+   "works": "identity PUS >= 60 with certified privacy >= 50; cross_session privacy >= 40",
+   "fails": "faces are already blurred yet raw identity is near 100% and no candidate reaches privacy 40 at utility 50"
+  },
+  {
+   "rank": 5,
+   "dataset": "ETRI-Activity3D",
+   "access": "signed EULA upload; EXPIRES 31 Dec 2026",
+   "licence": "research only, non-commercial, no third parties, faces blurred in figures, discard after expiry",
+   "runs": [
+    {
+     "description": "etri_identity.json",
+     "prep": "make_tables.py etri <root> tables/etri.csv --cameras 2,6",
+     "root": "~/work/harness/etri_identity"
+    },
+    {
+     "description": "etri_age.json",
+     "prep": "(same table)",
+     "root": "~/work/harness/etri_age"
+    }
+   ],
+   "regime": "100 identities in a home-like apartment at robot height; a demographic secret (elderly vs young) scored on people never seen in training",
+   "works": "identity: PUS >= 70. age: profile puts age in posture/motion; either a candidate reaches privacy >= 50 at utility >= 50, or the report says no candidate does (an honest negative is a pass for the harness, not for the obfuscators)",
+   "fails": "age privacy reported high only because raw age is not measurable, or the R4 small-identity warning is the only explanation given for a 2-class demographic secret"
+  },
+  {
+   "rank": 6,
+   "dataset": "CASIA-B (reserve)",
+   "access": "NOT VERIFIED (CBSR application historically)",
+   "licence": "not verified",
+   "runs": [
+    {
+     "description": "casia_b.json",
+     "prep": null,
+     "root": "~/work/harness/casia_b"
+    }
+   ],
+   "regime": "gait: identity and task both live on the walking body; 124 identities, 11 views; cross_utility = identity across a change of clothes or bag",
+   "works": "the frontier is honest: hypervolume low and no candidate claims privacy >= 60 at utility >= 60 unless a robustness re-run confirms it",
+   "fails": "a high-PUS recommendation whose skeleton/gait attacker was skipped"
+  }
+ ],
+ "command": "python -m privharness ingest suites/public/<description> <root> && python -m privharness search <root> --parallel 2"
+}
