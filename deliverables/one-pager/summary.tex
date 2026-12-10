@@ -1,0 +1,99 @@
+% One-page written summary of the OpenLatent final presentation.
+% Build: latexmk -pdf summary.tex   (TeX Live 2024+; fonts: Source Sans Pro)
+% Every number here is the one shown in deliverables/presentation/OpenLatent-final-presentation.pdf;
+% deliverables/README.md maps each to the file in the repository that holds it.
+\documentclass[10pt]{extarticle}
+\usepackage[letterpaper,margin=0.5in,top=0.4in,bottom=0.4in]{geometry}
+\usepackage[default]{sourcesans}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{1F2340}
+\definecolor{slate}{HTML}{5A6078}
+\definecolor{blue}{HTML}{3D4ED8}
+\definecolor{violet}{HTML}{5B34D6}
+\definecolor{red}{HTML}{D9472F}
+\definecolor{gold}{HTML}{B7791F}
+\definecolor{teal}{HTML}{0F8A8A}
+\definecolor{rule}{HTML}{D8DBEA}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\columnsep}{16pt}
+\setlist{nosep,leftmargin=1.05em,labelsep=0.4em,itemsep=1.4pt}
+\renewcommand{\labelitemi}{\textcolor{blue}{\scriptsize$\bullet$}}
+\linespread{1.02}
+
+\newcommand{\sect}[2][blue]{\par\vspace{4pt}{\color{#1}\bfseries\small\MakeUppercase{#2}}\par\vspace{1pt}}
+\newcommand{\num}[2][red]{\textbf{\textcolor{#1}{#2}}}
+
+\begin{document}
+\color{ink}
+
+%------------------------------------------------------------------ header
+{\fontsize{22}{24}\selectfont\bfseries OpenLatent}\hspace{0.6em}{\Large\color{slate} Measuring and removing identity in learned representations}\par
+\vspace{3pt}
+{\small Kuan Yi Wang \,·\, Marianopolis College, Westmount, Quebec \,·\, RBC Borealis Let's SOLVE it \,·\, Final presentation summary, December 2026}\par
+{\small\color{blue} Code, tests and materials: \href{https://github.com/AcastaPaloma/openlatent}{github.com/AcastaPaloma/openlatent}}\par
+\vspace{3pt}{\color{rule}\hrule height 0.8pt}\vspace{5pt}
+
+%------------------------------------------------------------------ question
+\textbf{The question.} Systems increasingly share a learned representation $z = E(x)$ instead of raw data: video features, medical-image embeddings, sensor codes. A private release should \emph{keep the task} (the action, the diagnosis) and \emph{remove the person}. Published defences report near-chance identity (\num{5.5\%} of people found on KTH video, \num{under 7\%} on wearables), but they measure it with a \emph{frozen} attacker trained on raw data. A real adversary retrains on the release. We asked how much identity is left when the attacker may learn, and whether a release can remove it and keep the task.
+
+\begin{multicols}{2}
+%------------------------------------------------------------------ approach
+\sect{What we built}
+\begin{itemize}
+  \item \textbf{OpenLatent}, a deterministic privacy scorer for raw inputs and latents: kNN re-identification, sex and age probes, HSIC identity alignment, and disease probes for utility. Splits are identity-disjoint (hashed person IDs) and the same features always give a byte-identical report, so it doubles as a regression test.
+  \item \textbf{An attacker-retraining audit.} Every release faces at least five fresh attackers trained on its own output, utility is measured on the same data, and the final test set stays sealed, with the pass/fail rule written down in advance.
+  \item \textbf{Data:} KTH action video (25 people), Kimodo \emph{Identity Lab} (16 synthetic people whose body, style and habits we control), CT-RATE chest CT, ChestX-ray14, MotionSense phone IMU.
+  \item \textbf{Releases tested:} cheap \emph{floors} (blur, pixelation, downsampling, noise, label codes); learned video obfuscators (BDQ, 3D U-Net, VAE latent edit) trained against re-initialised adversaries; a chest-CT latent adapter trained with gradient reversal.
+  \item \textcolor{violet}{\textbf{Kimodo re-performance}} (new) keeps only the recognised action and the person's ground path; NVIDIA's Kimodo text-to-motion model performs the action again on a neutral body. No pixel of the body or room is released. 1.45$\times$ real time for one person on one A100.
+\end{itemize}
+
+%------------------------------------------------------------------ findings
+\columnbreak
+\sect[red]{What we found}
+\begin{itemize}
+  \item \textbf{Video filters do not hide people.} A retrained attacker re-identifies \num{92--99\%} of KTH people through blur, pixelation, frame difference and $\times$16 downsampling (chance 4\%). Frozen attackers understate leakage by a median \num{40.6 points} over 151 runs. Re-running Ilic et al.\ (CVPR 2024) reproduced their action accuracy but not their privacy: \num{78.3\%} identity, not 5.5\%.
+  \item \textcolor{violet}{\textbf{Re-performance removed identity.}} On real KTH video, identity fell from \num[violet]{99.3\% to 5.6\%} for the strongest video attacker and from \num[violet]{47.2\% to 3.2\%} for a 3D-joint attacker, with \num[violet]{82.9\%}$^{*}$ of actions still recognised. It was the only release that held against every attacker tried. The Identity Lab shows why: body shape falls from 55\% to 5\% once standardised, but \emph{motion style survives} (42\%).
+  \item \textbf{Chest CT} (sealed: 169 unseen patients, 3 seeds, best of 5 attackers). No arm met the pre-registered rule. The best adapter cut cross-visit linkage from 0.353 to \num[gold]{0.126} at full utility, still 3$\times$ the scanner-metadata floor (0.042).
+  \item \textbf{Wearables and X-ray.} A published IMU autoencoder claiming under 7\% identity is re-identified \num{83--98\%} by retrained attackers; releasing only the predicted activity label gives 4.2\%. Raw, 4$\times$-downsampled and defended chest X-rays are all linked at AUC \num{$\approx$\,0.98}; only a 14-number label code stays lower (0.709).
+\end{itemize}
+\end{multicols}
+
+\vspace{-4pt}
+%------------------------------------------------------------------ figures
+\begin{minipage}[t]{0.485\textwidth}
+  \includegraphics[width=\linewidth]{fig_frozen_vs_retrained.png}\par
+  {\footnotesize\color{slate}\textbf{Fig.\ 1} KTH identity top-1, frozen vs retrained attacker.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+  \includegraphics[width=\linewidth]{fig_kimodo_frontier.png}\par
+  {\footnotesize\color{slate}\textbf{Fig.\ 2} Action kept vs identity, worst attacker. Goal: bottom right.}
+\end{minipage}
+
+\vspace{2pt}{\color{rule}\hrule height 0.6pt}
+
+\begin{multicols}{2}
+\sect[violet]{Takeaways}
+\begin{enumerate}[label=\textcolor{violet}{\bfseries\arabic*.},leftmargin=1.2em]
+  \item \textbf{A privacy claim is only as strong as the attacker behind it.} Report identity against retrained, best-of-$K$ attackers, never a frozen one.
+  \item \textbf{Cheap floors matched most learned defences}, so a new method must be compared with them at equal utility.
+  \item \textbf{How you move is the hardest thing to hide.} Re-performing the motion is what removed it.
+\end{enumerate}
+\vspace{2pt}{\footnotesize\textbf{In the repository:} scorer package, attacker suites, video harness, Kimodo pipeline and demo, CT code, pre-registrations, journals, all result files; 117 CPU tests in CI.}\par
+
+\columnbreak
+\sect[teal]{Applications, limits and next steps}
+\textbf{Uses:} activity monitoring and fall detection in homes and care settings; hospitals sharing embeddings with a measured leakage budget. \textbf{Limits:} privacy is measured against the attackers we tried, so no release here is proven anonymous. \textbf{Next:} fix the shared-segment bug and re-run KTH, test gait-recognition attackers, and run a held-out-person test in the demo.\par
+\vspace{2pt}{\footnotesize\color{slate}$^{*}$Provisional: segments 2--4 of each KTH video reused segment 1's generated motion; the re-run after the fix is pending. Chest X-ray data: ChestX-ray14 (Wang et al., CVPR 2017; NIH Clinical Center).}
+\end{multicols}
+
+\end{document}
