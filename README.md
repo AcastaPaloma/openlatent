@@ -1,7 +1,8 @@
 # OpenLatent
 
-**Measuring and removing identity in learned representations.**
-Kuan Yi Wang, Marianopolis College · RBC Borealis Let's SOLVE it, 2026
+**Measuring and removing identity in learned representations.**\
+Kuan Yi Wang, Abigail Gao, Rachel Wang, Bryan Lin (equal contribution) · University of Waterloo\
+RBC Borealis Let's SOLVE it mentorship program, 2026
 
 [![tests](https://github.com/AcastaPaloma/openlatent/actions/workflows/tests.yml/badge.svg)](https://github.com/AcastaPaloma/openlatent/actions/workflows/tests.yml)
 
@@ -74,10 +75,10 @@ Hugging Face at [`KuanKuanKuan/openlatent-fields`](https://huggingface.co/KuanKu
 ChestX-ray14: Wang et al., *ChestX-ray8: Hospital-scale chest X-ray database and benchmarks*, CVPR 2017; NIH
 Clinical Center.
 
-## Contributors
+## Team
 
-Commit authors: Kuan Yi Wang (harness, video re-audits, attacker suites, Kimodo re-performance), Abigail Gao
-(chest-CT experiment), mini-bryanlin (LLM dataset-onboarding prototype).
+Kuan Yi Wang, Abigail Gao, Rachel Wang and Bryan Lin, University of Waterloo, with equal contribution. Built for
+the RBC Borealis Let's SOLVE it mentorship program.
 
 ---
 

@@ -1,6 +1,7 @@
 # Final deliverables (due December 10, 2026)
 
-OpenLatent · RBC Borealis Let's SOLVE it · Kuan Yi Wang, Marianopolis College
+OpenLatent · RBC Borealis Let's SOLVE it mentorship program\
+Kuan Yi Wang, Abigail Gao, Rachel Wang, Bryan Lin (equal contribution) · University of Waterloo
 
 | Required deliverable | Where it is |
 |---|---|

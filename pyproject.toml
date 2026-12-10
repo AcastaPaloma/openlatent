@@ -3,7 +3,10 @@ name = "openlatent"
 version = "0.1.0"
 description = "Deterministic privacy and utility scoring for raw inputs and learned latents"
 authors = [
-    { name = "Kuan Yi Wang", email = "kuanyi.wang0807@gmail.com" }
+    { name = "Kuan Yi Wang", email = "kuanyi.wang0807@gmail.com" },
+    { name = "Abigail Gao" },
+    { name = "Rachel Wang" },
+    { name = "Bryan Lin" },
 ]
 requires-python = ">=3.12"
 dependencies = [

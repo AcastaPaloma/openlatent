@@ -1,6 +1,6 @@
 # CT experiment
 
-Chest-CT obfuscation against cross-visit patient linkage (CT-RATE, frozen CT-FM encoder). Led by Abigail Gao.
+Chest-CT obfuscation against cross-visit patient linkage (CT-RATE, frozen CT-FM encoder).
 
 Start with `ct-status.md` (where things stand, in plain terms), then:
 
