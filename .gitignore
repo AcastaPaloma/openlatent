@@ -4,6 +4,7 @@ __pycache__/
 .pytest_cache/
 /data/
 /runs/
+.DS_Store
 
 # local-only notes (LaTeX write-ups)
 research/privacy-obfuscation/private/
@@ -12,3 +13,13 @@ research/privacy-obfuscation/results/runs/smoke_*/
 # Kimodo Identity Lab demo data (pulled from the VM by kimodo_lab/demo/fetch.sh)
 research/privacy-obfuscation/kimodo_lab/demo/data/
 research/privacy-obfuscation/kimodo_lab/out/
+
+# model weights and latent arrays live on Hugging Face / local disk only, never in git
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.onnx
+*.npz
+*.npy
