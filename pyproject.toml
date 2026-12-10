@@ -25,6 +25,9 @@ build-backend = "uv_build"
 dev = [
     "pytest>=9.1.1",
 ]
+research-tests = [
+    "lightgbm>=4.7.0",
+]
 
 [project.scripts]
 openlatent = "openlatent.cli:main"
